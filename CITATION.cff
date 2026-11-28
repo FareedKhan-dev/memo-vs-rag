@@ -1,0 +1,58 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below, together with the paper whose method it builds."
+type: software
+title: "MeMo vs RAG: a trained memory model for a frozen LLM, built from its paper and tested against retrieval"
+abstract: "A full rebuild of MeMo (Memory as a Model) on MuSiQue: a Generator turns the corpus into question and answer pairs in five steps, a 1.5B Memory is fine-tuned on them, and a frozen Executive answers by questioning the Memory through a three-stage protocol. Every claim is tested on 200 test questions under predictions sealed by hash, against retrieval run through the same protocol."
+authors:
+  - family-names: Khan
+    given-names: Fareed
+repository-code: "https://github.com/FareedKhan-dev/memo-vs-rag"
+license: MIT
+version: "1.0.0"
+date-released: "2026-11-28"
+keywords:
+  - llm-memory
+  - memory-model
+  - retrieval-augmented-generation
+  - multi-hop-qa
+  - musique
+references:
+  - type: article
+    title: "MeMo: Memory as a Model"
+    authors:
+      - family-names: Quek
+        given-names: Ryan Wei Heng
+      - family-names: Lee
+        given-names: Sanghyuk
+      - family-names: Leong
+        given-names: Alfred Wei Lun
+      - family-names: Verma
+        given-names: Arun
+      - family-names: Prakash
+        given-names: Alok
+      - family-names: Chen
+        given-names: Nancy F.
+      - family-names: Low
+        given-names: Bryan Kian Hsiang
+      - family-names: Rus
+        given-names: Daniela
+      - family-names: Solar-Lezama
+        given-names: Armando
+    year: 2026
+    url: "https://arxiv.org/abs/2605.15156"
+    identifiers:
+      - type: other
+        value: "arXiv:2605.15156"
+  - type: article
+    title: "MuSiQue: Multihop Questions via Single-hop Question Composition"
+    authors:
+      - family-names: Trivedi
+        given-names: Harsh
+      - family-names: Balasubramanian
+        given-names: Niranjan
+      - family-names: Khot
+        given-names: Tushar
+      - family-names: Sabharwal
+        given-names: Ashish
+    year: 2022
+    journal: "Transactions of the Association for Computational Linguistics"

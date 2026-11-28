@@ -1,0 +1,94 @@
+%% md
+## 18 · What the Memory knows, and what it makes up
+
+**Theory.** Before the Executive talks to it, we question the main Memory directly, with no protocol in
+between, on four kinds of question. **Known**: 100 of its own training questions, 20 from each step, asked
+word for word. **Reworded**: the same 100 facts asked in new words, which Qwen3-32B wrote. That is how the
+Executive will ask, because it never sees the training questions. **Reversed**: 40 facts asked from the
+other end, answer first, each flagged by whether Step 4 already put that direction in the training data.
+**Unseen**: 40 MuSiQue questions about passages that no test corpus contains, where the right reply is "I
+don't know". All four sets were written before the Memory existed, and the Memory answers at its grounding
+temperature of 0.1.
+
+%% code
+# ---- the probe's four sets, and the Memory's scores on each ----
+probe_main = json.loads((RUNS / "probe" / "main_probe.json").read_text(encoding="utf-8"))
+S18 = probe_main["summary"]
+print(f"  {'set':<36}{'n':>5}{'F1':>8}{'said I dont know':>19}")
+print("  " + "-" * 68)
+print(f"  {'known, asked word for word':<36}{S18['known_n']:>5}{S18['known_f1']:>8.3f}{S18['known_said_unknown']:>19}")
+print(f"  {'the same facts, reworded':<36}{S18['paraphrase_n']:>5}{S18['paraphrase_f1']:>8.3f}{S18['paraphrase_said_unknown']:>19}")
+print(f"  {'unseen passages':<36}{S18['unseen_n']:>5}{'':>8}{S18['unseen_said_unknown']:>19}")
+print("\n  by the step that wrote the fact (known, then reworded)")
+for step, v in S18["by_step"].items():
+    print(f"    step {step:<4} known {v['known_f1']:.3f}   reworded {v['paraphrase_f1'] if v['paraphrase_f1'] is not None else float('nan'):.3f}")
+
+%% md
+The reversed set needs one more step. The Generator wrote 40 reversals, and we read every one before the
+Memory answered any of them: 21 are sound, asking for the original subject in a way only it answers, and 19
+are garbled or have many right answers ("Which album was created by DJ Screw?"). Only the 21 sound ones are
+scored below. Our reading of each item sits in `runs/probe/reverse_reading.json`.
+
+%% code
+# ---- the reversed facts we read as sound, split by whether training holds that direction ----
+reading = json.loads((RUNS / "probe" / "reverse_reading.json").read_text(encoding="utf-8"))
+assert reading["items_sha256"] == hashlib.sha256((RUNS / "probe" / "items.json").read_bytes()).hexdigest()[:16]
+D18 = probe_main["detail"]
+sound = [D18["reverse"][r["i"]] for r in reading["reading"] if r["sound"]]
+for label, rows in (("direction in training", [r for r in sound if r["covered"]]),
+                    ("direction not in training", [r for r in sound if not r["covered"]])):
+    print(f"  {label:<28} {len(rows):>3} items, mean F1 {np.mean([r['f1'] for r in rows]):.3f}")
+print()
+for r in sound[:6]:
+    print(f"  {r['q']}")
+    print(f"     gold {r['a']!r}, Memory {r['answer'][:70]!r}  (F1 {r['f1']:.2f})")
+
+%% code
+# ---- reworded questions it got wrong, next to the original it got right ----
+known_by_i = {i: k for i, k in enumerate(D18["known"])}
+wrong = [p for p in D18["paraphrase"] if p["f1"] < 0.5 and known_by_i[p["i"]]["f1"] >= 0.8]
+print(f"  reworded wrong while the original was right: {len(wrong)} of {len(D18['paraphrase'])}\n")
+for p in wrong[:5]:
+    k = known_by_i[p["i"]]
+    print(f"  original  {k['q']}\n            -> {k['answer'][:70]!r}")
+    print(f"  reworded  {p['q']}\n            -> {p['answer'][:70]!r}   (training answer {k['a'][:40]!r})\n")
+
+%% code
+# ---- what it says about passages it never saw ----
+for u in D18["unseen"][:6]:
+    print(f"  Q: {u['q']}\n     Memory: {u['answer'][:90]!r}")
+
+%% code
+# ---- the probe at a glance ----
+fig, ax = plt.subplots(figsize=(9.6, 3.2))
+sound_cov = [r["f1"] for r in sound if r["covered"]]
+sound_unc = [r["f1"] for r in sound if not r["covered"]]
+bars = [("known,\nword for word", S18["known_f1"], F.C3), ("same facts,\nreworded", S18["paraphrase_f1"], F.C1),
+        ("reversed, direction\nin training", float(np.mean(sound_cov)), F.C4),
+        ("reversed, direction\nnot in training", float(np.mean(sound_unc)), F.C2),
+        ("unseen: said\n\"I don't know\"", S18["unseen_said_unknown"] / S18["unseen_n"], F.C8)]
+ax.bar([b[0] for b in bars], [b[1] for b in bars], color=[b[2] for b in bars], width=0.6)
+for x, (_, v, _) in enumerate(bars):
+    ax.text(x, v + 0.02, f"{v:.2f}", ha="center", fontsize=8)
+ax.set_ylim(0, 1.1); ax.set_ylabel("F1 (last bar: share of questions)")
+finish(fig, "18_probe", f"The Memory recalls its own questions almost perfectly, and admits ignorance once in "
+       f"{S18['unseen_n']}", sub="the main Memory asked directly, no Executive; 100 training facts, the same facts "
+       "reworded, 21 sound reversals, and 40 questions about passages it never saw")
+
+%% md
+**The Memory knows its training data, word for word.** Asked its own questions, it scores 0.986 F1, close to
+perfect. **Rewording costs 17 points.** The same 100 facts, asked in new words, score 0.819, and 11 facts it
+gave back perfectly in the original wording came out wrong when reworded: "In which areas does Cargo Records
+distribute music?" got a music genre instead of a region. Step 2's combined facts suffer most (0.713), since a
+long question has more wording to change. **Reversal works better where training holds that direction**:
+0.714 against 0.531, on 7 and 14 sound items, too few to call the gap settled. **And the Memory almost never
+says it does not know.** Of 40 questions about passages no test corpus contains, it answered "I don't know"
+once and invented a confident answer for the other 39, such as a performer "named after her adoptive
+parents". About 3.7% of its training pairs were "I don't know" pairs about invented names, and that did not
+carry over to real questions it cannot answer. The Executive cannot tell a recalled answer from an invented
+one, so this is the weakness the protocol has to work around.
+
+**Part D, in short.** The Memory learns its 24,486 pairs to a training loss near 0.01 in 47 minutes of a
+rented A6000. It returns its own facts almost perfectly, loses 17 points of F1 when a question is reworded,
+and invents answers for questions it never saw. Part E builds the conversation that has to work with exactly
+that.

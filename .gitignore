@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.uv-cache/
+.cache/
+*.egg-info/
+
+# model downloads and the GPU machine's key
+.hf-home/
+.ssh/
+
+# notebooks and editors
+.ipynb_checkpoints/
+notebook/build/
+.vscode/
+.idea/
+.DS_Store
+
+# secrets and controls
+.env
+*.key
+api_key.txt
+runs/STOP
+runs/models.sqlite-wal
+runs/models.sqlite-shm
+runs/models.sqlite-journal
+
+# large outputs that a paid run writes and that are not shipped: trained weights, logs, embedding matrices
+runs/memories/
+runs/logs/
+runs/index/*.npy
+runs/gpu/vm*.json

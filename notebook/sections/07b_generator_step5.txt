@@ -1,0 +1,177 @@
+%% md
+## 12 · Step 5: questions that cross documents
+
+**Theory.** Step 5 is where the paper's result comes from. It reads the pairs of several documents at once
+and writes questions whose answers chain facts across them: if one document says who directed a film and
+another says where that director was born, it asks where the director of that film was born. Removing it from
+the paper's pipeline drops MuSiQue accuracy from 42.90 to 24.17, and it writes about four in five of the
+paper's training pairs. The paper's Algorithm 1 makes a few passes over a group's pairs. The authors' code
+does something far costlier: every pair is sent as an anchor against batches of the other documents' pairs,
+thousands of calls per group, the main reason their data took 150 GPU-hours. We follow Algorithm 1 as
+written: up to six passes per group, each pass told what the earlier ones wrote, stopping once a pass adds
+fewer than three new pairs (decision D19).
+
+%% code
+# ---- the Step 5 instruction, and what later passes are told ----
+print(gen_prompts.CROSS.split("\n\nRules")[0] + "\n")
+print(gen_prompts.CROSS_MORE)
+
+%% code @source memokit.synth.steps:cross
+# ---- Step 5 on the group of our three-hop question: its evidence and its own distractors ----
+surfaced_by = defaultdict(list)
+for line in (RUNS / "synth" / "base" / "step4.jsonl").read_text(encoding="utf-8").splitlines():
+    p = json.loads(line)
+    surfaced_by[p["origin"]].append(p)
+members = G[chain_q.qid]
+src_pairs = [verified_by[p] + surfaced_by[p] for p in members]
+print(f"  group of question {chain_q.qid}: " + " | ".join(P[p].title for p in members))
+print(f"  {sum(map(len, src_pairs))} pairs in, from {len(members)} documents\n")
+s5 = steps.cross(gen, chain_q.qid, members, src_pairs, passes=6)
+for p in s5[:6]:
+    print(f"  Q: {p['q']}\n     A: {p['a']}\n")
+print(f"  {len(s5)} cross-document pairs written")
+golds = [evaluate.normalize(g) for g in chain_q.answers]
+hits = [p for p in s5 if any(g and g in evaluate.normalize(p["a"]) for g in golds)]
+print(f"  pairs whose answer contains this test question's answer ({chain_q.answer!r}): {len(hits)}")
+for p in hits[:3]:
+    print(f"    Q: {p['q']}")
+
+%% md
+Two things in that output deserve a count over all 200 groups. Several "cross-document" pairs above join facts
+from one document only, Sylvester's etymology or Fastrada's wedding. And three pairs carry this very test
+question's answer, "Medieval Latin", because the group holds the passage the chain ends in. The next cell
+counts both: a pair **crosses documents** when some source other than its best-matching one adds at least two
+of its content words, and it **carries the test answer** when its answer contains a gold answer of the test
+question its group was built from.
+
+%% code
+# ---- over every Step 5 pair: does it really cross documents, and does it carry its group's test answer? ----
+pairs_main = [json.loads(x) for x in (RUNS / "synth" / "main" / "pairs.jsonl").read_text(encoding="utf-8").splitlines()]
+s5_all = [p for p in pairs_main if p["step"] == "5"]
+gold_of = {x.qid: x.answers for x in test}
+spread, carries, groups_hit = Counter(), 0, set()
+for p in s5_all:
+    words = schemas.content_words(p["q"] + " " + p["a"])
+    vocab = [set(schemas.content_words(P[s].render())) for s in p["sources"]]
+    best = max(range(len(vocab)), key=lambda i: sum(w in vocab[i] for w in words))
+    rest = set(words) - vocab[best]
+    spread[min(3, sum(1 for i, v in enumerate(vocab) if i != best and len(rest & v) >= 2))] += 1
+    if any(evaluate.normalize(g) and evaluate.normalize(g) in evaluate.normalize(p["a"]) for g in gold_of[p["origin"]]):
+        carries += 1
+        groups_hit.add(p["origin"])
+single = spread[0]
+print(f"  Step 5 pairs kept: {len(s5_all):,}")
+print(f"  one document holds nearly all their words: {single:,} ({single / len(s5_all):.1%})")
+print(f"  a second document adds words: {len(s5_all) - single:,}; by how many extra documents: "
+      f"{dict(sorted((k, v) for k, v in spread.items() if k))}")
+print(f"  answer contains the group's own test answer: {carries:,} ({carries / len(s5_all):.1%}), "
+      f"in {len(groups_hit)} of {len(G)} groups")
+answers_1to4 = " || ".join(evaluate.normalize(p["a"]) for p in pairs_main if p["step"] != "5")
+reached = sum(1 for x in test if any(evaluate.normalize(g) and evaluate.normalize(g) in answers_1to4 for g in x.answers))
+print(f"  for comparison, test answers already inside some Step 1 to 4 answer: {reached} of {len(test)}")
+
+%% md
+**Step 5 crosses documents less often than its name says.** 2,003 of the 4,702 Step 5 pairs (42.6%) draw
+nearly all their words from a single document, so they are consolidations like Step 2's. The
+other 2,699 do join two or more documents. **A test answer inside a pair's answer is common, and on its own it
+proves little.** 851 Step 5 pairs (18.1%), in 123 of the 200 groups, hold their group's own test answer. That
+is expected, since a group holds the passage each chain ends in, and section 14 shows that groups built
+without the questions do it nearly as often. Steps 1 to 4 already put 186 of the 200 test answers into some training
+answer, because each chain's last fact is a plain fact in its last passage. What would matter is a training question
+that asks what the test question asks; section 29 looks for those by meaning (H8).
+
+%% code
+# ---- every group's Step 5, replayed: how many passes it took and how many pairs it wrote ----
+passes, written = [], []
+for gid in sorted(G):
+    before = len(gen.log)
+    out5 = steps.cross(gen, gid, G[gid], [verified_by[p] + surfaced_by[p] for p in G[gid]], passes=6)
+    passes.append(sum(1 for r in gen.log[before:] if r["role"] == "step5"))
+    written.append(len(out5))
+print(f"  groups {len(passes)}, calls {sum(passes)}, passes per group: " + ", ".join(
+    f"{k}: {v}" for k, v in sorted(Counter(passes).items())))
+print(f"  pairs written per group before the check: median {int(np.median(written))}, "
+      f"range {min(written)} to {max(written)}, total {sum(written):,}")
+fig, axes = plt.subplots(1, 2, figsize=(10.4, 3.0))
+pc = Counter(passes)
+axes[0].bar(sorted(pc), [pc[k] for k in sorted(pc)], color=F.C2, width=0.6)
+axes[0].set_xlabel("passes before a pass added fewer than 3 new pairs (at most 6)"); axes[0].set_ylabel("groups")
+axes[1].hist(written, bins=20, color=F.C2)
+axes[1].set_xlabel("Step 5 pairs written for a group"); axes[1].set_ylabel("groups")
+finish(fig, "12_passes", f"{sum(x < 6 for x in passes)} of {len(passes)} groups stopped before the sixth pass",
+       sub=f"Step 5 over the 200 per-question groups: {sum(passes)} calls, {sum(written):,} pairs before the check and dedup")
+
+%% md
+**Step 5 stops on its own long before six passes for most groups.** 163 of the 200 groups ended early, when a
+pass added fewer than three new pairs, and the median group took 3 passes. Together the 714 calls wrote 6,150
+pairs before the check, a median of 25 per group, with a few groups at 0 and one at 120. The authors' scheme
+would have made thousands of calls per group; ours made 3.6 on average.
+
+%% md
+## 13 · The whole Generator, in numbers
+
+**Theory.** After Step 5, three more things happen to the pairs before training. About one pair in twenty is
+added on purpose about invented people and places, with the answer "I don't know", so the Memory learns that
+it may not know something (the plan's addition 9). Every pair is scanned for words that name its own source
+("the passage", "document 3") or for our internal IDs, and dropped if it has any. And questions that repeat
+another question word for word are removed. Each surviving pair gets a **support** score: the share of its
+answer's content words that appear in its source passages. A low score flags a pair for reading. It does not
+prove it wrong, since an age or a duration computed from two dates scores low and can still be right.
+
+%% code
+# ---- what the main Generator run produced, step by step, and what was dropped ----
+st_main = json.loads((RUNS / "synth" / "main" / "stats.json").read_text(encoding="utf-8"))
+order = ["1a", "1b", "2", "4", "5", "unknown"]
+names = {"1a": "Step 1a, stated facts", "1b": "Step 1b, derived facts", "2": "Step 2, combined", "4": "Step 4, reversed",
+         "5": "Step 5, across documents", "unknown": "I don't know, invented"}
+print(f"  {'pairs kept':<30}{'count':>8}{'share':>8}")
+print("  " + "-" * 46)
+for k in order:
+    n = st_main["by_step"].get(k, 0)
+    print(f"  {names[k]:<30}{n:>8,}{n / st_main['pairs']:>8.1%}")
+print(f"  {'total':<30}{st_main['pairs']:>8,}")
+print(f"\n  dropped: {st_main['dropped']}")
+print(f"  support below 0.5: {st_main['low_support']:,} pairs ({st_main['low_support'] / st_main['pairs']:.1%})")
+print(f"  Step 5 check: {st_main['check']['step_5'][0]:,} kept, {st_main['check']['step_5'][1]:,} dropped")
+print(f"  replies that parsed as JSON on the first try: {min(st_main['json_first_try'].values()):.1%} at worst, by step")
+
+%% code
+# ---- our data next to the paper's: pairs per test question, and the share Step 5 writes ----
+ours_per_q = st_main["pairs"] / len(test)
+paper_per_q = 664_762 / 1_000
+ours_s5 = st_main["by_step"].get("5", 0) / st_main["pairs"]
+print(f"  {'':<34}{'ours':>10}{'paper':>10}")
+print(f"  {'pairs per test question':<34}{ours_per_q:>10.1f}{paper_per_q:>10.1f}")
+print(f"  {'share written by Step 5':<34}{ours_s5:>10.1%}{1 - 0.195:>10.1%}")
+print(f"\n  the paper writes {paper_per_q / ours_per_q:.1f} times as many pairs per question as we do")
+
+%% code
+# ---- what the Memory learns, by step, next to the paper's split ----
+fig, ax = plt.subplots(figsize=(9.6, 2.6))
+colors = [F.C1, F.C3, F.C4, F.C7, F.C2, F.MUTED]
+left = 0.0
+for k, c in zip(order, colors):
+    share = st_main["by_step"].get(k, 0) / st_main["pairs"]
+    ax.barh(1, share, left=left, color=c, height=0.55)
+    if share > 0.04:
+        ax.text(left + share / 2, 1, f"{names[k].split(',')[0]}\n{share:.0%}", ha="center", va="center", fontsize=7.5, color="white")
+    left += share
+ax.barh(0, 0.195, color=F.MUTED, height=0.55)
+ax.barh(0, 0.805, left=0.195, color=F.C2, height=0.55)
+ax.text(0.0975, 0, "Steps 1 to 4\n19.5%", ha="center", va="center", fontsize=7.5, color="white")
+ax.text(0.195 + 0.4025, 0, "Step 5, across documents\n80.5%", ha="center", va="center", fontsize=7.5, color="white")
+ax.set_yticks([0, 1], ["the paper's\nMuSiQue data", f"our main set\n{st_main['pairs']:,} pairs"])
+ax.set_xlim(0, 1); ax.set_xticks([]); ax.grid(False)
+finish(fig, "13_composition", f"Step 5 writes {ours_s5:.0%} of our pairs, against about 80% of the paper's",
+       sub="share of the training pairs each step contributes; the paper's split comes from its leave-one-out table, "
+           "where removing Step 5 keeps 0.195 of the MuSiQue pairs")
+
+%% md
+**Our main Memory learns 24,486 pairs, 5.4 times fewer per test question than the paper's.** Steps 1a and 1b
+give half of them (50.4%), Step 4 gives 15.1%, Step 2 11.5%, and Step 5 19.2%, where the paper's Step 5 writes
+about 80%. That gap is the price of decision D19: the authors' code runs Step 5 thousands of times per group,
+and ours made 714 calls over 200 groups, 3.6 passes each, for $0.82. The cleanup dropped 3,854 repeated
+questions and 301 pairs that named their source or one of our IDs. Only 405 answers (1.7%) are mostly absent
+from their sources, and that count includes derived facts that are right. The "I don't know" pairs came out
+at 3.7%, under the 5% we aimed for. The Generator wrote 1,591 of them, and the check that an invented name
+appears nowhere in the corpus rejected 684, a sign of how often a "made-up" name turns out to be real.

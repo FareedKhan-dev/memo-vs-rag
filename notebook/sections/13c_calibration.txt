@@ -1,0 +1,52 @@
+%% md
+## 23 · Calibration: the authors' own Memory under our protocol
+
+**Theory.** We rebuilt the protocol from the paper and our own prompts, so before trusting any comparison we
+check it against the paper's numbers. The authors released their 1.5B MuSiQue Memory. We serve it on the GPU
+and run our protocol on the same 200 test questions twice: with the paper's own Executive, Qwen2.5-32B-Instruct
+(the official 4-bit build, run on the same card), and with our main Executive, Haiku. The authors' Memory was
+trained on bare questions, so it is asked the bare question, with no system line. The paper reports 42.90%
+for this Memory with its Executive, judged by an LLM, so the judge decides H7 and the paper's figure is the
+target, within seven points.
+
+%% code
+# ---- the authors' Memory with two Executives, against the paper's 42.90 ----
+sealed = {}   # each sealed hypothesis's verdict, filled in by the section that measures it
+calib = [t for t in ("calib-authors-q25awq", "calib-authors-haiku") if (EVAL / f"{t}.jsonl").exists()]
+show(scorecard(calib + ["memo-main-haiku"]))
+if "calib-authors-q25awq" in calib:
+    j7 = results("calib-authors-q25awq").judge.dropna().astype(float).mean()
+    sealed["H7"] = (None, None, "met" if abs(j7 - 0.429) <= 0.07 else "not met")
+    print(f"\n  H7  judge accuracy {j7:.3f} against the paper's 0.429: a gap of {j7 - 0.429:+.3f}  {sealed['H7'][2]}")
+c, m = paired("calib-authors-haiku", "memo-main-haiku")
+print(f"\n  the authors' Memory minus ours, both with Haiku: {c['diff']:+.3f} [{c['low']:+.3f}, {c['high']:+.3f}], "
+      f"McNemar p {m['p']:.3f}")
+print(f"  pairs learned: the authors' Memory 664,762 (the paper's count), ours "
+      f"{json.loads((RUNS / 'gpu' / 'main_phase.json').read_text(encoding='utf-8'))['done_json']['main']['pairs']:,}")
+
+%% code
+# ---- the calibration in one picture: the authors' Memory with two Executives, our Memory beside it ----
+cal = scorecard(["calib-authors-q25awq", "calib-authors-haiku", "memo-main-haiku"])
+fig, ax = plt.subplots(figsize=(7.8, 3.2))
+xs = np.arange(len(cal))
+for off, col, c in ((-0.18, "EM", F.C1), (0.18, "judge", F.C4)):
+    ax.bar(xs + off, cal[col].values, width=0.36, color=c, label="exact match" if col == "EM" else "judge accuracy")
+    for x, v in zip(xs + off, cal[col].values):
+        ax.text(x, v + 0.01, f"{v:.3f}", ha="center", fontsize=7.5, color=F.INK2)
+ax.axhline(0.429, color=F.C8, lw=1.2, ls="--", label="the paper's 42.90, judged")
+ax.set_xticks(xs, ["authors' Memory,\nthe paper's Executive", "authors' Memory,\nHaiku", "our Memory,\nHaiku"])
+ax.set_ylim(0, 0.74); ax.set_ylabel("share of the 200 questions")
+ax.legend(frameon=False, fontsize=8, ncol=3, loc="upper center")
+finish(fig, "23_calibration", f"Under our protocol the authors' Memory scores {cal.judge.iloc[0]:.3f} on the judge, "
+       f"{100 * (cal.judge.iloc[0] - 0.429):+.1f} points from the paper's figure",
+       sub="the authors' released 1.5B MuSiQue Memory with the paper's own Executive and with Haiku, beside our Memory")
+
+%% md
+**Our protocol, given the paper's Executive and the authors' Memory, lands inside the sealed band around the
+paper's number.** The judge scores that run 0.490 against the paper's 0.429, a gap of 6.1 points inside the 7
+that H7 allows, so H7 is met. Three differences remain that we cannot remove: the paper's judge was
+Gemini-2.5-Flash-Lite and ours is Haiku, our Executive is the official 4-bit build of the paper's Qwen2.5-32B,
+and these are 200 of the paper's 1,000 questions. With Haiku as the Executive, the authors' Memory answers 36.5%
+exactly, 5.0 points more than ours, a gap these 200 questions cannot resolve (interval -1.5 to +11.5). Both
+are 1.5B models, but theirs learned 27 times as many pairs, from groups built around all 1,000 test
+questions, ours included, and its training epoch was picked on those same questions.

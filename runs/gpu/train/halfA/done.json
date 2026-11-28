@@ -1,0 +1,10 @@
+{
+  "pairs": 12287,
+  "tokens": 773674,
+  "answer_tokens": 267728,
+  "steps": 768,
+  "seconds": 1434.1,
+  "attn": "kernels-community/flash-attn2",
+  "epochs": 12,
+  "peak_mem_gb": 41.49
+}

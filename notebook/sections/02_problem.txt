@@ -1,0 +1,110 @@
+%% md
+## 1 · The problem: a frozen model that must learn a new corpus
+
+**Theory.** A language model knows what was in its training data and nothing after it. A company that wants
+the model to answer from its own documents has three usual options, and each has a cost.
+
+- **Put the documents in the prompt.** The model reads everything, every time. The cost of each answer grows
+  with the corpus, and most of what it reads is irrelevant to the question.
+- **Retrieve a few passages per question (RAG).** An index finds the passages that look closest to the
+  question, and the model reads only those. It is cheap, but a question that needs two facts from two
+  documents often finds only one of them, because the second fact does not look like the question.
+- **Fine-tune the model itself.** The knowledge moves into the weights, but closed models cannot be
+  fine-tuned, open ones forget what they knew, and every new model version needs the training again.
+
+**MeMo** ([Memory as a Model, arXiv 2605.15156](https://arxiv.org/abs/2605.15156)) takes a fourth path. A
+small model, the **Memory**, is fine-tuned on question and answer pairs that another model, the
+**Generator**, writes from the corpus. The large model, the **Executive**, is never trained. It answers a
+user's question by asking the Memory short questions in plain language, through a fixed three-stage
+protocol. Because the Executive only talks to the Memory, any model can play that part, and swapping it for
+a newer one needs no retraining. We build the whole system from the paper and test its claims.
+
+%% code
+# ---- the architecture we build, offline and online ----
+arch = {
+    "corpus": (1.0, 4.4, "corpus\n(MuSiQue passages)", "data"),
+    "gen": (3.6, 4.4, "Generator: 5 steps\n(Qwen3-32B)", "llm"),
+    "pairs": (6.2, 4.4, "reflections:\nquestion, answer", "data"),
+    "sft": (8.8, 4.4, "fine-tune\n(answer-only loss)", "code"),
+    "memory": (8.8, 2.6, "Memory\n(Qwen2.5-1.5B)", "memory"),
+    "q": (1.0, 2.6, "user question", "data"),
+    "exec": (4.9, 2.6, "Executive (frozen)\n3 stages, 1+7+8 turns", "llm"),
+    "answer": (4.9, 1.05, "answer", "output"),
+}
+edges = [("corpus", "gen", None), ("gen", "pairs", "Steps 1 to 5"), ("pairs", "sft", None), ("sft", "memory", "weights"),
+         ("q", "exec", None), ("exec", "memory", "short\nquestions", "curved"), ("memory", "exec", "answers", "dashed curved"),
+         ("exec", "answer", None)]
+draw_flow(arch, edges, "01_architecture", "The Executive never sees the corpus, only the Memory's answers",
+          sub="offline, a Generator writes question and answer pairs and a small model learns them; "
+              "online, a frozen model asks that small model in plain language", size=(10.6, 5.3))
+
+%% md
+The paper reports MeMo against retrieval on three benchmarks. We work on one of them, MuSiQue, whose
+questions need two to four facts chained together. These are the paper's own MuSiQue numbers (Table 2 and
+Appendix E), judged correct or not by an LLM judge. They are the bar our build is measured against.
+
+%% code
+# ---- the paper's MuSiQue results (Table 2: 14B Memory; Table 9: 1.5B Memory), accuracy % by an LLM judge ----
+paper = pd.DataFrame(
+    [("no context", 17.03, 41.80), ("BM25", 20.00, 23.20), ("NV-Embed-V2 (dense RAG)", 37.47, 46.60),
+     ("HippoRAG2 (graph RAG)", 42.17, 57.00), ("MeMo, 14B Memory", 48.30, 60.20), ("perfect retrieval", 62.83, 73.00)],
+    columns=["system", "Executive Qwen2.5-32B", "Executive Gemini-3-Flash"]).set_index("system")
+print(paper.to_string(float_format=lambda x: f"{x:6.2f}"))
+print(f"\n  1.5B Memory with the Qwen Executive (Table 9, the size we train): 42.90")
+print(f"  MeMo minus dense RAG, Qwen Executive: {paper.loc['MeMo, 14B Memory'].iloc[0] - paper.loc['NV-Embed-V2 (dense RAG)'].iloc[0]:+.2f} points")
+
+%% md
+**Theory.** Three choices in the paper's setup matter for everything that follows, and the notebook comes
+back to each.
+
+- **Step 5 is most of the data.** The fifth Generator step writes questions whose answers join facts from
+  several documents. Without it, the paper's MuSiQue score falls from 42.90 to 24.17, and the training set
+  shrinks to a fifth of its size.
+- **Step 5 groups come from the test questions.** The paper builds one document group per test question: its
+  evidence passages plus that question's own distractors. The Memory never sees a question or an answer,
+  but it is told which documents belong together. A real corpus arrives with no questions, so we also build
+  groups from the corpus alone.
+- **The protocol is multi-turn; the RAG baselines are single-shot.** MeMo's Executive talks to the Memory
+  for up to 16 turns. Every RAG baseline in the paper retrieves once. So we also run RAG through the same
+  three-stage protocol, to separate what the Memory adds from what the conversation adds.
+
+We wrote down what we expected before scoring any test question. The targets below are those predictions,
+sealed by a SHA-256 hash after the 20-question pilot and before the first test answer.
+
+%% code
+# ---- the sealed predictions: the file, its hash, and the one erratum written before any MeMo answer ----
+import hashlib
+import re
+
+notes = config.NOTES
+sealed = (notes / "hypotheses.md").read_bytes()
+seal_line = (notes / "hypotheses.sha256").read_text(encoding="utf-8").splitlines()
+sealed_sha = hashlib.sha256(sealed).hexdigest()
+assert sealed_sha == seal_line[0].split()[0], "the hypotheses file changed after it was sealed"
+print(f"  hypotheses.md  sha256 {sealed_sha[:16]}...  matches the seal ({seal_line[1]})")
+err = (notes / "hypotheses_erratum.md").read_bytes()
+err_line = (notes / "hypotheses_erratum.sha256").read_text(encoding="utf-8").splitlines()
+assert hashlib.sha256(err).hexdigest() == err_line[0].split()[0]
+print(f"  erratum        sha256 {err_line[0][:16]}...  ({err_line[1]})\n")
+import textwrap
+
+rows = [r for r in sealed.decode("utf-8").splitlines() if re.match(r"^\| \**H\d", r)]
+for r in rows:
+    cells = [c.strip().strip("*") for c in r.strip("|").split("|")]
+    print(textwrap.fill(cells[1], width=104, initial_indent=f"  {cells[0]:<14}", subsequent_indent=" " * 16))
+
+%% code
+# ---- the targets as code: every scorecard below checks itself against these ----
+TARGETS = {
+    "H1 MeMo minus no context (EM, points)": 15.0,
+    "H2 MeMo minus agentic RAG at 1N (EM): interval above": 0.0,
+    "H3 MeMo minus dense RAG at 1N (EM, points)": 5.0,
+    "H4 dense loss 0N to 1N minus MeMo loss: interval above": 0.0,
+    "H5a Sonnet MeMo minus Haiku MeMo (EM, points)": 5.0,
+    "H5b Sonnet gain minus Haiku gain: interval below": 0.0,
+    "H6 described TIES minus coded TIES: interval above": 0.0,
+    "H7 authors' Memory, judge accuracy within this of 42.90": 7.0,
+    "H8 EM gap, with against without a near copy, at most": 10.0,
+}
+for k, v in TARGETS.items():
+    print(f"  {k:<58}{v:>6.1f}")

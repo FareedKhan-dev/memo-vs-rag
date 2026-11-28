@@ -1,0 +1,6 @@
+{"t": 1795793035.1072571, "event": "create", "vm": 1, "usd_per_hour": 0.4, "card": "RTX A6000, spot"}
+{"t": 1795793461.7866154, "event": "delete", "vm": 1}
+{"t": 1795793949.6113408, "event": "create", "vm": 2, "usd_per_hour": 0.4, "card": "RTX A6000, spot"}
+{"t": 1795801462.4084983, "event": "delete", "vm": 2}
+{"t": 1795836231.3714888, "event": "create", "vm": 3, "usd_per_hour": 0.4, "card": "RTX A6000, spot"}
+{"t": 1795867715.5010576, "event": "delete", "vm": 3}

@@ -1,0 +1,168 @@
+%% md
+**Part F, in short.** The Memory adds 26 points over no context, and agentic RAG answers 9.5 points more than
+MeMo, a difference the study resolves. Removing the protocol or the per-question groups cost MeMo 9.0 and 7.0
+points, and every merge fell 10.5 to 17.5 points short of the union Memory. Noise, the Executive swap, Step 5,
+the epoch count and the merge method moved scores by amounts 200 questions cannot separate from chance. Near
+copies of test questions are rare, and we agree with the judge on 146 of the 150 verdicts we read.
+
+# Part G. Closing
+
+## 30 · What is claimed, and what is not
+
+Each sealed prediction, its verdict, and the section that measured it. The verdicts are computed in the cells
+above, under the rules written down before any test answer existed.
+
+%% code
+# ---- the sealed predictions and their verdicts ----
+where = {"H1": 24, "H2": 24, "H3": 24, "H4": 25, "H5a": 26, "H5b": 26, "H6": 28, "H7": 23, "H8": 29}
+claims_text = {r.split("|")[1].strip().strip("*"): r.split("|")[2].strip() for r in
+               (notes / "hypotheses.md").read_text(encoding="utf-8").splitlines() if re.match(r"^\| \**H\d", r)}
+for h in where:
+    key = next(k for k in claims_text if k.split()[0] == h)
+    v = sealed.get(h, (None, None, "not run"))[2]
+    print(textwrap.fill(f"{claims_text[key]}: {v}", width=104, initial_indent=f"  {h:<5}", subsequent_indent=" " * 7))
+    print(f"       measured in: section {where[h]}")
+
+%% code
+# ---- every sealed contrast with its 95% interval, coloured by its verdict ----
+hs = [h for h in ("H1", "H2", "H3", "H4", "H5a", "H5b", "H6") if sealed.get(h) and sealed[h][0]]
+tone = lambda v: F.C3 if v.startswith("met") else F.C8 if v.startswith("not met") else F.MUTED
+fig, ax = plt.subplots(figsize=(7.8, 3.2))
+for y, h in enumerate(hs):
+    c, _, v = sealed[h]
+    ax.plot([c["low"], c["high"]], [y, y], color=tone(v), lw=2.2, solid_capstyle="round")
+    ax.plot(c["diff"], y, "o", color=tone(v), ms=7)
+    ax.text(0.37, y, v.split(":")[0].split(",")[0], va="center", fontsize=8, color=F.INK2)
+ax.axvline(0, color=F.INK2, lw=1)
+ax.set_yticks(range(len(hs)), hs); ax.invert_yaxis(); ax.grid(axis="y", visible=False)
+ax.set_xlim(-0.2, 0.47); ax.set_xlabel("difference in exact match, with its 95% interval")
+kinds = Counter("met" if v.startswith("met") else "not met" if v.startswith("not met") else "unresolved"
+                for _, _, v in sealed.values())
+finish(fig, "30_verdicts", f"Of the {len(sealed)} sealed predictions, {kinds['met']} are met, {kinds['not met']} are not "
+       f"and {kinds['unresolved']} are unresolved at 200 questions",
+       sub="each contrast as sealed, H4 and H5b as differences of differences, H7 and H8 left out as they are not EM contrasts")
+
+%% md
+**What the verdicts say.** The Memory works: with it, Haiku answers 26 points more questions than alone
+(H1), and the authors' own Memory, run under our protocol with the paper's Executive, lands 6.1 points from
+the paper's number (H7), so our protocol is a fair copy of theirs. But a frozen Executive asking a trained
+Memory answered fewer questions than the same Executive asking a search engine through the same three stages
+(H2, the primary contrast, which went the other way at p 0.004). Every other sealed contrast is too small to
+resolve with 200 questions, except H8, whose sealed rule compared one question against 199.
+
+**What is not claimed.**
+
+- **That MeMo cannot beat retrieval.** Our Memory is a 1.5B model that learned 24,486 pairs. The authors'
+  Memory of the same size learned 27 times as many and scored 5 points more with the same Executive, a gap
+  these 200 questions cannot resolve (section 23), and the paper's best results use a 14B Memory. A larger
+  Memory with more data might close the gap.
+- **That noise does not hurt MeMo.** H4 sits on the edge of its interval, and the 1N Memory also learned
+  more pairs than the 0N one.
+- **That a stronger Executive never helps.** Sonnet matched Haiku on questions neither of them could answer
+  alone. Where an Executive already knows much of the benchmark, as Gemini did in the paper, a swap can help.
+- **That the per-question groups can be used in a deployment.** They are built from the test questions.
+  Groups built from the corpus alone, which a deployment would have to use, cost 7 points.
+- **That the judge grades like a person.** We agreed with 146 of the 150 verdicts we read, and all four
+  disagreements were the judge accepting a wrong answer. EM, which needs no judge, decided every contrast.
+- **That any of this transfers beyond MuSiQue.** One benchmark of Wikipedia passages, which the Executives
+  partly know already, and one sample of 200 questions.
+
+%% md
+**Bugs found while building, and what they taught.** Every one of these showed up in a real run, and each
+fix is in the code above.
+
+| Bug | How it showed up | Fix |
+|---|---|---|
+| A retried Generator call replayed its first, failed answer from the cache | the same bad rewrite came back three times | each retry is a new draw with its own cache key (`first_draw`) |
+| The Qwen API answered bursts with Cloudflare 429 pages | the first pilot run lost calls in storms | one cooldown shared by every caller, and at most 16 to 20 calls in flight |
+| Two Generator processes ran at once after a restart | the ledger showed double the expected calls | stop the interpreter as well as its launcher before restarting |
+| The newest vLLM needed a newer GPU driver than the machine image had | "NVIDIA driver on your system is too old" | vLLM 0.32 and PyTorch built for CUDA 12.9 on the 570 driver |
+| A media library built for CUDA 13 stopped vLLM from starting | `libnvrtc.so.13: cannot open shared object file` | it is removed in the machine setup, since nothing here decodes media |
+| Stopping a vLLM server left its engine process holding GPU memory | the next training ran out of memory | servers start in their own process group, and the whole group is stopped |
+| A failed VM create was hidden by a pipe, and the next step deleted the old VM | "This name is not available" in the log | every VM gets a unique name, and no destructive step follows a pipe |
+| The reranker took 2.2 s per question on the A6000 | agentic RAG would have needed hours of GPU | only two rows of its output head, batches by length, and 10 candidates for agentic queries |
+| Every model call summed the whole ledger to check its budget | the first evaluation wave ran on one CPU core, at 4.4 Claude calls a second | an index on the ledger, sums reused for 5 seconds, and no budget check on our own Memory servers (D29); the next wave ran at 42 a second |
+| A wave's Memory servers were never stopped, and the next wave started beside them | every Memory call of the second wave got HTTP 404, which the protocol read as "I don't know" | the server's own pid recorded, servers stopped by name, a server counted as ready only when it answers with its own name, and a missing model now stops the run (D30) |
+| The Memory was trained for too few optimizer steps | 8 steps over 2 epochs on the pilot set | 12 epochs, a step closed at the first packed row past 8,192 tokens (about 12,200 in practice), chosen on the pilot (D20, D28) |
+
+%% md
+## 31 · Reproducing this
+
+Everything needed to rerun the study, and what it cost. The manifest pins the data, the models, the seeds and
+the code; the bill is read from the two ledgers; and the cache shows how much of this notebook a rerun would
+replay for free.
+
+%% code
+# ---- the manifest: data, models, seeds and code, by hash ----
+import platform
+
+
+def sha(path, n=16):
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()[:n]
+
+
+manifest = {
+    "data": {"musique_dev": sha(config.MUSIQUE_DEV), "author_ids": sha(config.AUTHOR_IDS)},
+    "test": {"questions": len(test), "sample_seed": SAMPLE_SEED, "hops": dict(Counter(q.hops for q in test))},
+    "models": {"generator": config.Q32B, "memory_base": config.BASE_MEMORY, "executive": config.HAIKU,
+               "swaps": [config.SONNET, config.Q32B], "embedder": config.EMBEDDER, "reranker": config.RERANKER,
+               "calibration": [config.AUTHORS_MEMORY, config.CALIB_EXECUTIVE]},
+    "training": {"epochs": config.EPOCHS, "tokens_per_step": config.TOKENS_PER_STEP, "pack_len": config.PACK_LEN,
+                 "lr": config.LR, "seed": config.SEED},
+    "hypotheses_sha256": sealed_sha,
+    "code": {p.relative_to(ROOT).as_posix(): sha(p) for p in sorted((ROOT / "memokit").rglob("*.py"))
+             if "__pycache__" not in str(p)},   # keyed by path: the package has several __init__.py and prompts.py
+    "python": platform.python_version(),
+}
+print(json.dumps({k: v for k, v in manifest.items() if k != "code"}, indent=1))
+print(f"  code files hashed: {len(manifest['code'])}")
+(RUNS / "manifest.json").write_text(json.dumps(manifest, indent=1), encoding="utf-8")
+
+%% code
+# ---- the bill, by stage, from the ledgers ----
+rows = pd.read_sql("SELECT provider, model, role, run, cached, cost FROM ledger", con)
+live = rows[rows.cached == 0].assign(stage=lambda d: d.apply(stage, axis=1))
+bill = live.groupby(["stage", "provider"]).cost.sum().round(4)
+print(bill.to_string())
+print(f"\n  model calls: {live.cost.sum():.3f} USD, the rented GPU: {gpu.spent():.3f} USD")
+print(f"  GPU and Qwen API together: {gpu.spent() + gpu.api_spent():.3f} of {config.CLOUD_TOTAL_USD:.2f} USD")
+print(f"  Claude: {store.spent('claude'):.3f} of {config.CLAUDE_BUDGET_USD:.2f} USD")
+# the first attempt at the merging wave (D30) was paid for and thrown away: its window on the laptop's clock (PKT)
+from datetime import datetime, timedelta, timezone
+pkt = timezone(timedelta(hours=5))
+w0, w1 = datetime(2026, 11, 28, 13, 40, 50, tzinfo=pkt).timestamp(), datetime(2026, 11, 28, 13, 48, 30, tzinfo=pkt).timestamp()
+lost = pd.read_sql("SELECT COUNT(*) AS calls, SUM(cost) AS usd FROM ledger WHERE provider = 'claude' AND cached = 0 "
+                   "AND t BETWEEN ? AND ?", con, params=(w0, w1))
+print(f"  of which the discarded first attempt at the merging wave: {lost.usd[0]:.2f} USD over {lost.calls[0]:,} Claude calls")
+spend = bill.unstack(fill_value=0.0).rename(columns={"claude": "Claude", "qwen-api": "Qwen API"})
+spend = spend.drop(columns=[c for c in spend if c not in ("Claude", "Qwen API")])
+spend["rented GPU"] = 0.0
+spend.loc["GPU stage"] = [0.0, 0.0, gpu.spent()]
+spend = spend[spend.sum(axis=1) > 0.001]
+fig, ax = plt.subplots(figsize=(8.2, 3.0))
+left = np.zeros(len(spend))
+for col, c in (("Claude", F.C7), ("Qwen API", F.C2), ("rented GPU", F.C4)):
+    ax.barh(spend.index, spend[col].values, left=left, color=c, height=0.55, label=col)
+    left += spend[col].values
+for y, total in enumerate(left):
+    ax.text(total + 0.15, y, f"{total:.2f} USD", va="center", fontsize=8, color=F.INK2)
+ax.invert_yaxis(); ax.set_xlim(0, left.max() * 1.25); ax.set_xlabel("USD")
+ax.legend(frameon=False, fontsize=8, loc="lower right"); ax.grid(axis="y", visible=False)
+finish(fig, "31_bill", f"The study cost {left.sum():.2f} USD in all: {spend['Claude'].sum():.2f} of Claude, "
+       f"{spend['Qwen API'].sum():.2f} of the Qwen API and {gpu.spent():.2f} of rented GPU",
+       sub="every paid call from the ledger, by stage, and the GPU's hours from its own ledger")
+
+%% code
+# ---- the cache: what a rerun of this notebook replays instead of paying for ----
+c = pd.read_sql("SELECT provider, COUNT(*) AS answers FROM cache GROUP BY provider", con)
+print(c.to_string(index=False))
+nb_rows = pd.read_sql("SELECT cached FROM ledger WHERE run = 'notebook' AND t >= ?", con, params=(NB_T0,))
+print(f"\n  this run of the notebook made {len(nb_rows):,} model calls, all from the cache: "
+      f"{bool((nb_rows.cached == 1).all())}")
+
+%% md
+**The study cost $22.52 in model calls and $4.45 of rented GPU, under both caps.** The GPU and the Qwen
+API together came to $8.51 of their $10 cap, and Claude to $18.46 of $20. The Claude total includes
+$2.83 spent on the first attempt at the merging wave, whose answers were thrown away when its Memory servers
+turned out to be the wrong ones (D30). The cache answered every one of the 5,761 model calls this notebook
+makes, so running it again from the top costs nothing.

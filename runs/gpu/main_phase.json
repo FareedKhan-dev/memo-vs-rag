@@ -1,0 +1,107 @@
+{
+  "done": [
+    "up",
+    "setup",
+    "train",
+    "merge",
+    "evaluate",
+    "retrieval",
+    "calibrate",
+    "down",
+    "judge"
+  ],
+  "fingerprints": {
+    "ckpt/main/epoch12": "cb62e7fc45670fe2",
+    "ckpt/main/epoch4": "e59f6aa49bfce673",
+    "ckpt/zero/epoch12": "cb064acf51bef357",
+    "ckpt/nostep5/epoch12": "86da7baecde07074",
+    "ckpt/corpus/epoch12": "77398b8b3d34b710",
+    "ckpt/halfA/epoch12": "7ac7d588ed1e59e6",
+    "ckpt/halfB/epoch12": "68cbac8e28b2368d",
+    "ckpt/seq/epoch12": "72cd47984cdf7a6f",
+    "ckpt/ties/merged": "549f5eff713b5047",
+    "ckpt/linear/merged": "809d45604a6464e2",
+    "ckpt/ascoded/merged": "f756c02cca29a618"
+  },
+  "trained": [
+    "main",
+    "nostep5",
+    "halfA",
+    "halfB",
+    "seq",
+    "zero",
+    "corpus"
+  ],
+  "done_json": {
+    "main": {
+      "pairs": 24486,
+      "tokens": 1524581,
+      "answer_tokens": 520548,
+      "steps": 1512,
+      "seconds": 2827.3,
+      "attn": "kernels-community/flash-attn2",
+      "epochs": 12,
+      "peak_mem_gb": 41.51
+    },
+    "nostep5": {
+      "pairs": 19784,
+      "tokens": 1006363,
+      "answer_tokens": 267789,
+      "steps": 996,
+      "seconds": 1841.9,
+      "attn": "kernels-community/flash-attn2",
+      "epochs": 12,
+      "peak_mem_gb": 41.04
+    },
+    "halfA": {
+      "pairs": 12287,
+      "tokens": 773674,
+      "answer_tokens": 267728,
+      "steps": 768,
+      "seconds": 1434.1,
+      "attn": "kernels-community/flash-attn2",
+      "epochs": 12,
+      "peak_mem_gb": 41.49
+    },
+    "halfB": {
+      "pairs": 12199,
+      "tokens": 750907,
+      "answer_tokens": 252820,
+      "steps": 744,
+      "seconds": 1390.5,
+      "attn": "kernels-community/flash-attn2",
+      "epochs": 12,
+      "peak_mem_gb": 41.51
+    },
+    "seq": {
+      "pairs": 12199,
+      "tokens": 750907,
+      "answer_tokens": 252820,
+      "steps": 744,
+      "seconds": 1390.9,
+      "attn": "kernels-community/flash-attn2",
+      "epochs": 12,
+      "peak_mem_gb": 41.51
+    },
+    "zero": {
+      "pairs": 14285,
+      "tokens": 1055155,
+      "answer_tokens": 403051,
+      "steps": 1044,
+      "seconds": 1964.8,
+      "attn": "kernels-community/flash-attn2",
+      "epochs": 12,
+      "peak_mem_gb": 41.76
+    },
+    "corpus": {
+      "pairs": 25739,
+      "tokens": 1646790,
+      "answer_tokens": 572264,
+      "steps": 1632,
+      "seconds": 3053.7,
+      "attn": "kernels-community/flash-attn2",
+      "epochs": 12,
+      "peak_mem_gb": 41.59
+    }
+  }
+}

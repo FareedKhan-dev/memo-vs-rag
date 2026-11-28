@@ -1,0 +1,67 @@
+{
+ "data": {
+  "musique_dev": "15fa63794d18a94c",
+  "author_ids": "0508c3dac842757e"
+ },
+ "test": {
+  "questions": 200,
+  "sample_seed": 0,
+  "hops": {
+   "2": 104,
+   "3": 63,
+   "4": 33
+  }
+ },
+ "models": {
+  "generator": "Qwen/Qwen3-32B",
+  "memory_base": "Qwen/Qwen2.5-1.5B-Instruct",
+  "executive": "claude-haiku-5-5",
+  "swaps": [
+   "claude-sonnet-5-5",
+   "Qwen/Qwen3-32B"
+  ],
+  "embedder": "Qwen/Qwen3-Embedding-8B",
+  "reranker": "Qwen/Qwen3-Reranker-4B",
+  "calibration": [
+   "Glow-AI/QWEN2.5-1.5b_instruct-MSQ1000_step1-5_with_N_neg_batchsize256_best_epoch",
+   "Qwen/Qwen2.5-32B-Instruct-AWQ"
+  ]
+ },
+ "training": {
+  "epochs": 12,
+  "tokens_per_step": 8192,
+  "pack_len": 4096,
+  "lr": 2e-05,
+  "seed": 42
+ },
+ "hypotheses_sha256": "a109f832baa9fe049db908b1866d0a3f4238cccd5c816a6f7c8d17e8e409cfb5",
+ "code": {
+  "memokit/__init__.py": "7f95874e99b26a7f",
+  "memokit/clients.py": "601dbb1bfe50aec6",
+  "memokit/config.py": "0e6abff49772c525",
+  "memokit/corpus.py": "1c2daf62f5292af1",
+  "memokit/evaluate.py": "8a70f975c3a816c5",
+  "memokit/executive/__init__.py": "e3b0c44298fc1c14",
+  "memokit/executive/helpers.py": "dfb51518958e6bf6",
+  "memokit/executive/prompts.py": "4aac6e9a7bfcff84",
+  "memokit/executive/protocol.py": "098976b63bc9752e",
+  "memokit/experiments.py": "3a630ff792d3b358",
+  "memokit/figures.py": "1de7957622502c27",
+  "memokit/gpu.py": "2c49a84abf0bb867",
+  "memokit/memory/__init__.py": "e3b0c44298fc1c14",
+  "memokit/memory/data.py": "0b3fa4ab60d63642",
+  "memokit/memory/merge.py": "ff8ea72dff99b394",
+  "memokit/retrieval/__init__.py": "e3b0c44298fc1c14",
+  "memokit/retrieval/agentic.py": "3ba18aa27f462397",
+  "memokit/retrieval/bm25.py": "835e27525518a604",
+  "memokit/retrieval/dense.py": "92e35ad1cb65ac52",
+  "memokit/study.py": "49e0245a71bd2213",
+  "memokit/synth/__init__.py": "e3b0c44298fc1c14",
+  "memokit/synth/groups.py": "ab9d7fb432e6b1fd",
+  "memokit/synth/pipeline.py": "6808d7799f1d47cc",
+  "memokit/synth/prompts.py": "ca4b9ead93d58400",
+  "memokit/synth/schemas.py": "5018ec6521551239",
+  "memokit/synth/steps.py": "fa112ae33ea5b4ff"
+ },
+ "python": "3.12.14"
+}

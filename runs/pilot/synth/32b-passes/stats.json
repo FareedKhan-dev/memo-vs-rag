@@ -1,0 +1,59 @@
+{
+  "documents": 111,
+  "groups": 20,
+  "cross_mode": "passes",
+  "pairs": 2297,
+  "by_step": {
+    "1a": 743,
+    "1b": 615,
+    "2": 287,
+    "4": 221,
+    "5": 300,
+    "unknown": 131
+  },
+  "dropped": {
+    "duplicate question": 1299,
+    "names its source or an id": 39
+  },
+  "check": {
+    "steps_1_2": [
+      1377,
+      474,
+      424
+    ],
+    "step_4": [
+      1335,
+      331
+    ],
+    "step_5": [
+      367,
+      55
+    ]
+  },
+  "calls": {
+    "step1a": 111,
+    "step1b": 111,
+    "step2": 110,
+    "step3check": 669,
+    "step3rewrite": 189,
+    "step4": 111,
+    "step5": 54,
+    "unknown": 20
+  },
+  "json_first_try": {
+    "step1a": 1.0,
+    "step1b": 1.0,
+    "step2": 1.0,
+    "step3check": 1.0,
+    "step3rewrite": 1.0,
+    "step4": 1.0,
+    "step5": 1.0,
+    "unknown": 1.0
+  },
+  "low_support": 50,
+  "usd": 0.2697,
+  "live_calls": 2666,
+  "minutes": 37.9,
+  "reasoning_tokens": 2582,
+  "output_tokens": 517787
+}

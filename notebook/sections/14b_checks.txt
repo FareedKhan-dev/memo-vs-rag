@@ -1,0 +1,146 @@
+%% md
+## 29 · Checks on the result: near copies, the Executive's own knowledge, and the judge
+
+**Theory.** Three things could make MeMo look better or worse than it is. **Near copies**: Step 5 reads each
+test question's own group, so it may write a training question that is nearly the test question, answer
+included; H8 asks whether MeMo does as well on test questions without such a copy as on those with one.
+**The Executive's prior**: the final answer may come from the Executive's own knowledge when the facts run
+out, and it must say so in `source`, so we can count how often that happened and how often it was right.
+**The judge**: we read 150 of its verdicts ourselves, spread over the systems, and count how often we agree.
+
+%% code
+# ---- H8: test questions with and without a near copy in the main Memory's training data ----
+near = json.loads((RUNS / "index" / "near_copy.json").read_text(encoding="utf-8"))["near"]
+gold_of = {q.qid: q.answers for q in test}
+
+
+def has_copy(qid, thr=0.9):
+    return any(n["sim"] >= thr and any(evaluate.normalize(g) and evaluate.normalize(g) in evaluate.normalize(n["a"])
+                                       for g in gold_of[qid]) for n in near[qid])
+
+
+memo = results("memo-main-haiku").set_index("qid")
+copy_q = [q for q in memo.index if has_copy(q)]
+free_q = [q for q in memo.index if not has_copy(q)]
+best = [near[q][0]["sim"] for q in memo.index]
+print(f"  nearest training question, cosine similarity: median {np.median(best):.3f}, at least 0.9 for "
+      f"{sum(b >= 0.9 for b in best)} test questions")
+print(f"  with a near copy (similarity at least 0.9 and the gold answer in its answer): {len(copy_q)}")
+em_copy, em_free = memo.loc[copy_q].em.mean(), memo.loc[free_q].em.mean()
+print(f"  MeMo EM with a copy {em_copy:.3f}, without {em_free:.3f}")
+v8 = "met" if abs(em_copy - em_free) <= 0.10 else "not met"
+sealed["H8"] = (None, None, f"{v8}, on a split of {len(copy_q)} against {len(free_q)} questions")
+print(f"  H8  {sealed['H8'][2]}")
+for q in copy_q[:3]:
+    print(f"\n  test  {Q[q].question}\n  train {near[q][0]['q']}  ({near[q][0]['sim']:.3f})")
+
+%% code
+# ---- exploratory, not sealed: the same split at looser similarity thresholds ----
+print(f"  {'similarity at least':<22}{'with a copy':>12}{'EM':>8}{'without':>10}{'EM':>8}")
+print("  " + "-" * 60)
+sweep = {}
+for thr in (0.9, 0.85, 0.8, 0.75):
+    cq = [q for q in memo.index if has_copy(q, thr)]
+    fq = [q for q in memo.index if q not in set(cq)]
+    sweep[thr] = (len(cq), memo.loc[cq].em.mean(), len(fq), memo.loc[fq].em.mean())
+    print(f"  {thr:<22}{len(cq):>12}{sweep[thr][1]:>8.3f}{len(fq):>10}{sweep[thr][3]:>8.3f}")
+fig, ax = plt.subplots(figsize=(7.4, 3.0))
+th = list(sweep)
+ax.plot(th, [sweep[t][1] for t in th], "o-", color=F.C2, lw=2, label="test questions with a near copy")
+ax.plot(th, [sweep[t][3] for t in th], "o-", color=F.C1, lw=2, label="test questions without one")
+for t in th:
+    ax.annotate(f"{sweep[t][0]}", (t, sweep[t][1]), textcoords="offset points", xytext=(0, 7), ha="center",
+                fontsize=8, color=F.INK2)
+ax.invert_xaxis(); ax.set_xticks(th); ax.set_ylim(0, 1.15)
+ax.set_xlabel("similarity a training question needs to count as a near copy"); ax.set_ylabel("MeMo exact match")
+ax.legend(frameon=False, fontsize=8, loc="upper right")
+finish(fig, "29_near_copies", f"At a similarity of 0.75, MeMo answers {sweep[0.75][1]:.0%} of the {sweep[0.75][0]} questions "
+       f"with a near copy and {sweep[0.75][3]:.0%} of the rest",
+       sub="exploratory below the sealed 0.9, with the number of questions that have a copy above each point")
+
+%% md
+**Near copies are rare, and they help MeMo where they exist.** Only 1 of the 200 test questions has a
+training question at a similarity of 0.9 or more whose answer holds the gold answer, a question about the
+first mosque in the Marshall Islands, and MeMo got it right. H8's sealed rule compares MeMo on that one
+question with the other 199 (1.000 against 0.312), so its verdict of not met rests on a single question. The
+exploratory sweep says more: at a similarity of 0.75, 20 questions have such a copy, and MeMo answers 55.0% of
+them exactly against 28.9% of the other 180. Copies like these lift MeMo's overall score by about 2.6 points,
+which changes none of the comparisons above.
+
+%% code
+# ---- how often the final answer came from the Executive's own knowledge, and how often that was right ----
+print(f"  {'system':<24}{'own knowledge':>15}{'EM when own':>13}{'EM otherwise':>14}")
+print("  " + "-" * 66)
+for t in ("memo-main-haiku", "agentic-haiku-1N", "single-main-haiku", "memo-main-sonnet", "memo-main-32b"):
+    if not (EVAL / f"{t}.jsonl").exists():
+        continue
+    rs = experiments.load(t, EVAL)
+    own = [r for r in rs if (r.get("source") or "").startswith("own")]
+    rest = [r for r in rs if not (r.get("source") or "").startswith("own")]
+    print(f"  {t:<24}{len(own) / len(rs):>15.1%}{np.mean([r['em'] for r in own]) if own else float('nan'):>13.3f}"
+          f"{np.mean([r['em'] for r in rest]):>14.3f}")
+
+%% md
+**Every Executive falls back on its own knowledge, and the fallback is rarely right.** Haiku gave 32.0% of its
+MeMo answers and 20.5% of its agentic RAG answers from its own knowledge, and those answers were exactly right
+10.9% and 7.3% of the time. The single-turn run fell back most, on 39.5% of the questions. Qwen3-32B almost
+never did (4.0%), and none of those answers was right.
+
+%% code
+# ---- the questions the Executive cannot answer alone: what each system does on them ----
+alone = results("direct-haiku").set_index("qid").em
+fails_alone = [q for q in qids if alone[q] == 0]
+knows_alone = [q for q in qids if alone[q] == 1]
+print(f"  Haiku with no context: right on {len(knows_alone)}, wrong on {len(fails_alone)} of {len(qids)} questions\n")
+print(f"  {'system':<24}{'EM where Haiku alone fails':>28}{'EM where it is right':>22}")
+print("  " + "-" * 74)
+for t in ("memo-main-haiku", "agentic-haiku-1N", "dense-haiku-1N", "bm25-haiku-1N", "perfect-haiku"):
+    if (EVAL / f"{t}.jsonl").exists():
+        d = results(t).set_index("qid").em
+        print(f"  {t:<24}{d.loc[fails_alone].mean():>28.3f}{d.loc[knows_alone].mean():>22.3f}")
+
+%% md
+**On the 189 questions Haiku cannot answer alone, the gap to agentic RAG widens.** There MeMo answers 29.1%
+exactly, against 40.2% for agentic RAG and 34.9% for dense RAG. On the 11 that Haiku already knows, MeMo
+answers 72.7%, the most of any system, but 11 questions are too few to read much into.
+
+%% code
+# ---- the judge, read by hand: 150 of its verdicts against the gold answers ----
+audit = json.loads((RUNS / "analysis" / "judge_audit_sample.json").read_text(encoding="utf-8"))
+reading = json.loads((RUNS / "analysis" / "judge_audit_reading.json").read_text(encoding="utf-8"))
+agree = sum(r["verdict"] == "agree" for r in reading)
+print(f"  {len(audit)} verdicts from {len({a['system'] for a in audit})} systems, "
+      f"{sum(a['judge'] != a['em'] for a in audit)} of them where EM and the judge disagree")
+print(f"  we agree with the judge on {agree} of {len(reading)} ({agree / len(reading):.1%})")
+for v in (True, False):
+    sub = [r for a, r in zip(audit, reading) if a["judge"] == v]
+    print(f"    judge said {'right' if v else 'wrong'}: we agree on {sum(r['verdict'] == 'agree' for r in sub)} of {len(sub)}")
+print("\n  where we disagree with the judge:")
+for a, r in zip(audit, reading):
+    if r["verdict"] == "disagree":
+        print(f"    {a['system']:<16} pred {a['pred'][:34]!r:<38} gold {a['golds'][0][:24]!r}")
+        print(f"    {'':<16} {r['note']}")
+fig, ax = plt.subplots(figsize=(7.4, 2.2))
+bars = []
+for v in (True, False):
+    sub = [r for a, r in zip(audit, reading) if a["judge"] == v]
+    bars.append((f"judge said {'right' if v else 'wrong'}", sum(r["verdict"] == "agree" for r in sub),
+                 sum(r["verdict"] == "disagree" for r in sub)))
+for y, (lab, ag, dis) in enumerate(bars):
+    ax.barh(y, ag, color=F.C3, height=0.5, label="we agree" if y == 0 else None)
+    ax.barh(y, dis, left=ag, color=F.C8, height=0.5, label="we would overturn it" if y == 0 else None)
+    ax.text(ag + dis + 1.5, y, f"{ag} of {ag + dis}", va="center", fontsize=8, color=F.INK2)
+ax.set_yticks(range(len(bars)), [b[0] for b in bars]); ax.invert_yaxis(); ax.grid(axis="y", visible=False)
+ax.set_xlim(0, 130); ax.set_xlabel("verdicts read by hand"); ax.legend(frameon=False, fontsize=8, loc="lower right")
+finish(fig, "29_judge", f"We agree with {agree} of the {len(reading)} verdicts we read, and each of the "
+       f"{len(reading) - agree} we would overturn is the judge being lenient",
+       sub="150 verdicts from 15 systems, half of them drawn where EM and the judge disagree")
+
+%% md
+**The judge is a little lenient and never too strict.** We agree with 146 of the 150 verdicts we read
+(97.3%), above the 95% the plan set: all 43 of its "wrong" verdicts, and 103 of its 107 "right" ones. The four
+we would overturn each accept an answer that is not the gold: a year the question already names, 26,000
+students for nearly 25,000, a reply hedged between two regions, and the actor for the character he played.
+Half the sample was drawn where EM and the judge disagree, the verdicts that decide anything, so agreement
+over all verdicts is likely higher. Judge accuracy therefore runs slightly high for every system, which
+matters only where we compare with the paper's judge-scored numbers.

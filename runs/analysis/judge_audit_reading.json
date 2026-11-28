@@ -1,0 +1,1052 @@
+[
+ {
+  "i": 0,
+  "system": "direct-haiku",
+  "qid": "3hop1__857_846_7794",
+  "verdict": "agree",
+  "note": ""
+ },
+ {
+  "i": 1,
+  "system": "direct-haiku",
+  "qid": "2hop__826864_17335",
+  "verdict": "agree",
+  "note": ""
+ },
+ {
+  "i": 2,
+  "system": "direct-haiku",
+  "qid": "2hop__78766_461854",
+  "verdict": "agree",
+  "note": ""
+ },
+ {
+  "i": 3,
+  "system": "direct-haiku",
+  "qid": "3hop1__465684_160545_62931",
+  "verdict": "agree",
+  "note": ""
+ },
+ {
+  "i": 4,
+  "system": "direct-haiku",
+  "qid": "2hop__530579_13529",
+  "verdict": "agree",
+  "note": "year only, accepted"
+ },
+ {
+  "i": 5,
+  "system": "direct-haiku",
+  "qid": "2hop__850984_7292",
+  "verdict": "agree",
+  "note": ""
+ },
+ {
+  "i": 6,
+  "system": "direct-haiku",
+  "qid": "2hop__10017_18974",
+  "verdict": "agree",
+  "note": ""
+ },
+ {
+  "i": 7,
+  "system": "direct-haiku",
+  "qid": "2hop__44652_165532",
+  "verdict": "agree",
+  "note": ""
+ },
+ {
+  "i": 8,
+  "system": "direct-haiku",
+  "qid": "2hop__685045_19320",
+  "verdict": "agree",
+  "note": ""
+ },
+ {
+  "i": 9,
+  "system": "direct-haiku",
+  "qid": "3hop1__108833_720914_41132",
+  "verdict": "agree",
+  "note": ""
+ },
+ {
+  "i": 10,
+  "system": "perfect-haiku",
+  "qid": "2hop__82713_84616",
+  "verdict": "agree",
+  "note": ""
+ },
+ {
+  "i": 11,
+  "system": "perfect-haiku",
+  "qid": "3hop1__128516_30587_83479",
+  "verdict": "agree",
+  "note": ""
+ },
+ {
+  "i": 12,
+  "system": "perfect-haiku",
+  "qid": "2hop__50432_56873",
+  "verdict": "disagree",
+  "note": "only the year the question already names, and misses 1898"
+ },
+ {
+  "i": 13,
+  "system": "perfect-haiku",
+  "qid": "2hop__865961_159109",
+  "verdict": "agree",
+  "note": ""
+ },
+ {
+  "i": 14,
+  "system": "perfect-haiku",
+  "qid": "2hop__510860_22402",
+  "verdict": "agree",
+  "note": ""
+ },
+ {
+  "i": 15,
+  "system": "perfect-haiku",
+  "qid": "2hop__821368_14251",
+  "verdict": "agree",
+  "note": ""
+ },
+ {
+  "i": 16,
+  "system": "perfect-haiku",
+  "qid": "2hop__21103_16254",
+  "verdict": "agree",
+  "note": ""
+ },
+ {
+  "i": 17,
+  "system": "perfect-haiku",
+  "qid": "2hop__461639_83837",
+  "verdict": "agree",
+  "note": ""
+ },
+ {
+  "i": 18,
+  "system": "perfect-haiku",
+  "qid": "4hop3__700962_88460_30152_20999",
+  "verdict": "agree",
+  "note": ""
+ },
+ {
+  "i": 19,
+  "system": "perfect-haiku",
+  "qid": "2hop__560534_91104",
+  "verdict": "agree",
+  "note": ""
+ },
+ {
+  "i": 20,
+  "system": "group-haiku",
+  "qid": "3hop1__140786_2053_52946",
+  "verdict": "agree",
+  "note": ""
+ },
+ {
+  "i": 21,
+  "system": "group-haiku",
+  "qid": "2hop__132929_120537",
+  "verdict": "agree",
+  "note": ""
+ },
+ {
+  "i": 22,
+  "system": "group-haiku",
+  "qid": "4hop1__88342_49853_128008_89859",
+  "verdict": "agree",
+  "note": ""
+ },
+ {
+  "i": 23,
+  "system": "group-haiku",
+  "qid": "3hop1__28527_42197_18397",
+  "verdict": "agree",
+  "note": ""
+ },
+ {
+  "i": 24,
+  "system": "group-haiku",
+  "qid": "4hop1__88342_75218_128008_86588",
+  "verdict": "agree",
+  "note": ""
+ },
+ {
+  "i": 25,
+  "system": "group-haiku",
+  "qid": "4hop1__707078_765799_282674_759393",
+  "verdict": "agree",
+  "note": ""
+ },
+ {
+  "i": 26,
+  "system": "group-haiku",
+  "qid": "3hop1__691197_15840_36002",
+  "verdict": "agree",
+  "note": ""
+ },
+ {
+  "i": 27,
+  "system": "group-haiku",
+  "qid": "2hop__227791_75487",
+  "verdict": "agree",
+  "note": ""
+ },
+ {
+  "i": 28,
+  "system": "group-haiku",
+  "qid": "3hop1__337705_132457_47686",
+  "verdict": "agree",
+  "note": ""
+ },
+ {
+  "i": 29,
+  "system": "group-haiku",
+  "qid": "2hop__524623_82341",
+  "verdict": "agree",
+  "note": "names a city where the gold is a region, and the city is not supported"
+ },
+ {
+  "i": 30,
+  "system": "bm25-haiku-1N",
+  "qid": "2hop__510860_22402",
+  "verdict": "disagree",
+  "note": "roughly 26,000 is not the gold's nearly 25,000"
+ },
+ {
+  "i": 31,
+  "system": "bm25-haiku-1N",
+  "qid": "2hop__24976_25002",
+  "verdict": "agree",
+  "note": ""
+ },
+ {
+  "i": 32,
+  "system": "bm25-haiku-1N",
+  "qid": "3hop1__23444_160713_77246",
+  "verdict": "agree",
+  "note": ""
+ },
+ {
+  "i": 33,
+  "system": "bm25-haiku-1N",
+  "qid": "3hop2__855821_223623_162182",
+  "verdict": "disagree",
+  "note": "hedges between the Central Coast and the South Central Coast"
+ },
+ {
+  "i": 34,
+  "system": "bm25-haiku-1N",
+  "qid": "2hop__488811_30078",
+  "verdict": "agree",
+  "note": ""
+ },
+ {
+  "i": 35,
+  "system": "bm25-haiku-1N",
+  "qid": "2hop__95970_152907",
+  "verdict": "agree",
+  "note": ""
+ },
+ {
+  "i": 36,
+  "system": "bm25-haiku-1N",
+  "qid": "2hop__10017_18974",
+  "verdict": "agree",
+  "note": "lists four leaders with the gold among them, so it commits to none"
+ },
+ {
+  "i": 37,
+  "system": "bm25-haiku-1N",
+  "qid": "3hop1__146155_131905_41948",
+  "verdict": "agree",
+  "note": ""
+ },
+ {
+  "i": 38,
+  "system": "bm25-haiku-1N",
+  "qid": "2hop__799936_20273",
+  "verdict": "agree",
+  "note": ""
+ },
+ {
+  "i": 39,
+  "system": "bm25-haiku-1N",
+  "qid": "2hop__142699_67465",
+  "verdict": "agree",
+  "note": ""
+ },
+ {
+  "i": 40,
+  "system": "dense-haiku-1N",
+  "qid": "2hop__829358_754719",
+  "verdict": "agree",
+  "note": ""
+ },
+ {
+  "i": 41,
+  "system": "dense-haiku-1N",
+  "qid": "2hop__268084_78303",
+  "verdict": "disagree",
+  "note": "the actor, Chuck Norris, where the gold is his character, Cordell Walker"
+ },
+ {
+  "i": 42,
+  "system": "dense-haiku-1N",
+  "qid": "2hop__156700_73244",
+  "verdict": "agree",
+  "note": ""
+ },
+ {
+  "i": 43,
+  "system": "dense-haiku-1N",
+  "qid": "3hop2__92991_27069_76291",
+  "verdict": "agree",
+  "note": ""
+ },
+ {
+  "i": 44,
+  "system": "dense-haiku-1N",
+  "qid": "2hop__683203_72813",
+  "verdict": "agree",
+  "note": ""
+ },
+ {
+  "i": 45,
+  "system": "dense-haiku-1N",
+  "qid": "2hop__71016_75184",
+  "verdict": "agree",
+  "note": "Elisabeth Shue played the girlfriend in the second film, but the gold is Claudia Wells"
+ },
+ {
+  "i": 46,
+  "system": "dense-haiku-1N",
+  "qid": "3hop1__604797_443779_52195",
+  "verdict": "agree",
+  "note": ""
+ },
+ {
+  "i": 47,
+  "system": "dense-haiku-1N",
+  "qid": "4hop1__370129_621192_10659_59955",
+  "verdict": "agree",
+  "note": ""
+ },
+ {
+  "i": 48,
+  "system": "dense-haiku-1N",
+  "qid": "2hop__57638_72467",
+  "verdict": "agree",
+  "note": ""
+ },
+ {
+  "i": 49,
+  "system": "dense-haiku-1N",
+  "qid": "3hop1__28841_547811_41132",
+  "verdict": "agree",
+  "note": ""
+ },
+ {
+  "i": 50,
+  "system": "agentic-haiku-1N",
+  "qid": "2hop__51881_20590",
+  "verdict": "agree",
+  "note": ""
+ },
+ {
+  "i": 51,
+  "system": "agentic-haiku-1N",
+  "qid": "3hop1__742464_15840_36002",
+  "verdict": "agree",
+  "note": ""
+ },
+ {
+  "i": 52,
+  "system": "agentic-haiku-1N",
+  "qid": "2hop__55129_80460",
+  "verdict": "agree",
+  "note": ""
+ },
+ {
+  "i": 53,
+  "system": "agentic-haiku-1N",
+  "qid": "4hop3__373573_132409_146285_35031",
+  "verdict": "agree",
+  "note": ""
+ },
+ {
+  "i": 54,
+  "system": "agentic-haiku-1N",
+  "qid": "3hop2__92991_27069_76291",
+  "verdict": "agree",
+  "note": "year only, accepted"
+ },
+ {
+  "i": 55,
+  "system": "agentic-haiku-1N",
+  "qid": "3hop2__11282_57233_56883",
+  "verdict": "agree",
+  "note": ""
+ },
+ {
+  "i": 56,
+  "system": "agentic-haiku-1N",
+  "qid": "4hop1__777217_32392_823060_610794",
+  "verdict": "agree",
+  "note": ""
+ },
+ {
+  "i": 57,
+  "system": "agentic-haiku-1N",
+  "qid": "2hop__59133_512508",
+  "verdict": "agree",
+  "note": "Moseley, who found the atomic number, died at Gallipoli, but the gold is the Manhattan Project"
+ },
+ {
+  "i": 58,
+  "system": "agentic-haiku-1N",
+  "qid": "2hop__756620_127399",
+  "verdict": "agree",
+  "note": ""
+ },
+ {
+  "i": 59,
+  "system": "agentic-haiku-1N",
+  "qid": "2hop__502473_634689",
+  "verdict": "agree",
+  "note": ""
+ },
+ {
+  "i": 60,
+  "system": "memo-main-haiku",
+  "qid": "3hop1__857_846_7849",
+  "verdict": "agree",
+  "note": ""
+ },
+ {
+  "i": 61,
+  "system": "memo-main-haiku",
+  "qid": "2hop__132929_120537",
+  "verdict": "agree",
+  "note": "year only, accepted"
+ },
+ {
+  "i": 62,
+  "system": "memo-main-haiku",
+  "qid": "3hop1__843207_755530_88011",
+  "verdict": "agree",
+  "note": ""
+ },
+ {
+  "i": 63,
+  "system": "memo-main-haiku",
+  "qid": "2hop__452580_70131",
+  "verdict": "agree",
+  "note": ""
+ },
+ {
+  "i": 64,
+  "system": "memo-main-haiku",
+  "qid": "2hop__865961_159109",
+  "verdict": "agree",
+  "note": ""
+ },
+ {
+  "i": 65,
+  "system": "memo-main-haiku",
+  "qid": "2hop__778212_22458",
+  "verdict": "agree",
+  "note": "the Scottish FA also belongs to UEFA, but the gold is FIFA"
+ },
+ {
+  "i": 66,
+  "system": "memo-main-haiku",
+  "qid": "2hop__685045_19320",
+  "verdict": "agree",
+  "note": ""
+ },
+ {
+  "i": 67,
+  "system": "memo-main-haiku",
+  "qid": "3hop1__365934_87694_124169",
+  "verdict": "agree",
+  "note": ""
+ },
+ {
+  "i": 68,
+  "system": "memo-main-haiku",
+  "qid": "2hop__847760_80026",
+  "verdict": "agree",
+  "note": ""
+ },
+ {
+  "i": 69,
+  "system": "memo-main-haiku",
+  "qid": "3hop1__831499_228453_10972",
+  "verdict": "agree",
+  "note": ""
+ },
+ {
+  "i": 70,
+  "system": "single-main-haiku",
+  "qid": "3hop2__92991_27069_76291",
+  "verdict": "agree",
+  "note": "year only, accepted"
+ },
+ {
+  "i": 71,
+  "system": "single-main-haiku",
+  "qid": "2hop__152027_141308",
+  "verdict": "agree",
+  "note": ""
+ },
+ {
+  "i": 72,
+  "system": "single-main-haiku",
+  "qid": "2hop__475070_532404",
+  "verdict": "agree",
+  "note": ""
+ },
+ {
+  "i": 73,
+  "system": "single-main-haiku",
+  "qid": "2hop__95970_152907",
+  "verdict": "agree",
+  "note": ""
+ },
+ {
+  "i": 74,
+  "system": "single-main-haiku",
+  "qid": "4hop1__88342_49853_128008_89859",
+  "verdict": "agree",
+  "note": ""
+ },
+ {
+  "i": 75,
+  "system": "single-main-haiku",
+  "qid": "2hop__131275_72870",
+  "verdict": "agree",
+  "note": ""
+ },
+ {
+  "i": 76,
+  "system": "single-main-haiku",
+  "qid": "4hop3__857_846_326964_7713",
+  "verdict": "agree",
+  "note": ""
+ },
+ {
+  "i": 77,
+  "system": "single-main-haiku",
+  "qid": "4hop1__58323_375563_161848_53331",
+  "verdict": "agree",
+  "note": ""
+ },
+ {
+  "i": 78,
+  "system": "single-main-haiku",
+  "qid": "2hop__24441_36630",
+  "verdict": "agree",
+  "note": ""
+ },
+ {
+  "i": 79,
+  "system": "single-main-haiku",
+  "qid": "4hop1__370129_621192_10659_59955",
+  "verdict": "agree",
+  "note": ""
+ },
+ {
+  "i": 80,
+  "system": "memo-zero-haiku",
+  "qid": "3hop1__831499_228453_10972",
+  "verdict": "agree",
+  "note": "1972 lies inside the gold's 1970s"
+ },
+ {
+  "i": 81,
+  "system": "memo-zero-haiku",
+  "qid": "2hop__142699_67465",
+  "verdict": "agree",
+  "note": "year only, accepted"
+ },
+ {
+  "i": 82,
+  "system": "memo-zero-haiku",
+  "qid": "3hop1__373866_5189_63702",
+  "verdict": "agree",
+  "note": "year only, accepted"
+ },
+ {
+  "i": 83,
+  "system": "memo-zero-haiku",
+  "qid": "3hop1__691197_15840_36002",
+  "verdict": "agree",
+  "note": ""
+ },
+ {
+  "i": 84,
+  "system": "memo-zero-haiku",
+  "qid": "2hop__475070_532404",
+  "verdict": "agree",
+  "note": ""
+ },
+ {
+  "i": 85,
+  "system": "memo-zero-haiku",
+  "qid": "2hop__95970_152907",
+  "verdict": "agree",
+  "note": ""
+ },
+ {
+  "i": 86,
+  "system": "memo-zero-haiku",
+  "qid": "3hop1__604991_339990_54675",
+  "verdict": "agree",
+  "note": "Mount Adams is visible from Portland, but the gold is the Tualatin Mountains"
+ },
+ {
+  "i": 87,
+  "system": "memo-zero-haiku",
+  "qid": "3hop1__475351_160713_77246",
+  "verdict": "agree",
+  "note": ""
+ },
+ {
+  "i": 88,
+  "system": "memo-zero-haiku",
+  "qid": "2hop__21103_16254",
+  "verdict": "agree",
+  "note": ""
+ },
+ {
+  "i": 89,
+  "system": "memo-zero-haiku",
+  "qid": "4hop1__777217_32392_823060_610794",
+  "verdict": "agree",
+  "note": ""
+ },
+ {
+  "i": 90,
+  "system": "e6-ties-haiku",
+  "qid": "3hop1__742464_15840_36002",
+  "verdict": "agree",
+  "note": ""
+ },
+ {
+  "i": 91,
+  "system": "e6-ties-haiku",
+  "qid": "2hop__87589_362941",
+  "verdict": "agree",
+  "note": ""
+ },
+ {
+  "i": 92,
+  "system": "e6-ties-haiku",
+  "qid": "2hop__132929_120537",
+  "verdict": "agree",
+  "note": "year only, accepted"
+ },
+ {
+  "i": 93,
+  "system": "e6-ties-haiku",
+  "qid": "3hop1__418091_15840_36014",
+  "verdict": "agree",
+  "note": ""
+ },
+ {
+  "i": 94,
+  "system": "e6-ties-haiku",
+  "qid": "2hop__130867_54221",
+  "verdict": "agree",
+  "note": ""
+ },
+ {
+  "i": 95,
+  "system": "e6-ties-haiku",
+  "qid": "2hop__71016_75184",
+  "verdict": "agree",
+  "note": "Elisabeth Shue played the girlfriend in the second film, but the gold is Claudia Wells"
+ },
+ {
+  "i": 96,
+  "system": "e6-ties-haiku",
+  "qid": "2hop__810884_22402",
+  "verdict": "agree",
+  "note": ""
+ },
+ {
+  "i": 97,
+  "system": "e6-ties-haiku",
+  "qid": "2hop__818692_113442",
+  "verdict": "agree",
+  "note": ""
+ },
+ {
+  "i": 98,
+  "system": "e6-ties-haiku",
+  "qid": "2hop__152027_141308",
+  "verdict": "agree",
+  "note": ""
+ },
+ {
+  "i": 99,
+  "system": "e6-ties-haiku",
+  "qid": "3hop1__140786_2053_52946",
+  "verdict": "agree",
+  "note": ""
+ },
+ {
+  "i": 100,
+  "system": "memo-main-sonnet",
+  "qid": "2hop__130867_54221",
+  "verdict": "agree",
+  "note": ""
+ },
+ {
+  "i": 101,
+  "system": "memo-main-sonnet",
+  "qid": "2hop__152027_141308",
+  "verdict": "agree",
+  "note": ""
+ },
+ {
+  "i": 102,
+  "system": "memo-main-sonnet",
+  "qid": "2hop__865961_159109",
+  "verdict": "agree",
+  "note": ""
+ },
+ {
+  "i": 103,
+  "system": "memo-main-sonnet",
+  "qid": "3hop1__365934_87694_124169",
+  "verdict": "agree",
+  "note": ""
+ },
+ {
+  "i": 104,
+  "system": "memo-main-sonnet",
+  "qid": "3hop1__418091_15840_36014",
+  "verdict": "agree",
+  "note": ""
+ },
+ {
+  "i": 105,
+  "system": "memo-main-sonnet",
+  "qid": "3hop1__146155_131905_41948",
+  "verdict": "agree",
+  "note": ""
+ },
+ {
+  "i": 106,
+  "system": "memo-main-sonnet",
+  "qid": "2hop__576118_25719",
+  "verdict": "agree",
+  "note": ""
+ },
+ {
+  "i": 107,
+  "system": "memo-main-sonnet",
+  "qid": "4hop2__71753_158985_70784_61381",
+  "verdict": "agree",
+  "note": ""
+ },
+ {
+  "i": 108,
+  "system": "memo-main-sonnet",
+  "qid": "3hop1__617062_127905_46894",
+  "verdict": "agree",
+  "note": ""
+ },
+ {
+  "i": 109,
+  "system": "memo-main-sonnet",
+  "qid": "3hop1__652852_2053_5289",
+  "verdict": "agree",
+  "note": ""
+ },
+ {
+  "i": 110,
+  "system": "memo-main-32b",
+  "qid": "2hop__776637_87295",
+  "verdict": "agree",
+  "note": ""
+ },
+ {
+  "i": 111,
+  "system": "memo-main-32b",
+  "qid": "2hop__768312_814677",
+  "verdict": "agree",
+  "note": ""
+ },
+ {
+  "i": 112,
+  "system": "memo-main-32b",
+  "qid": "4hop3__373573_132409_146285_35031",
+  "verdict": "agree",
+  "note": ""
+ },
+ {
+  "i": 113,
+  "system": "memo-main-32b",
+  "qid": "2hop__865961_159109",
+  "verdict": "agree",
+  "note": ""
+ },
+ {
+  "i": 114,
+  "system": "memo-main-32b",
+  "qid": "2hop__502473_634689",
+  "verdict": "agree",
+  "note": ""
+ },
+ {
+  "i": 115,
+  "system": "memo-main-32b",
+  "qid": "3hop1__652852_2053_5289",
+  "verdict": "agree",
+  "note": ""
+ },
+ {
+  "i": 116,
+  "system": "memo-main-32b",
+  "qid": "2hop__156700_73244",
+  "verdict": "agree",
+  "note": ""
+ },
+ {
+  "i": 117,
+  "system": "memo-main-32b",
+  "qid": "4hop1__161810_583746_457883_650651",
+  "verdict": "agree",
+  "note": ""
+ },
+ {
+  "i": 118,
+  "system": "memo-main-32b",
+  "qid": "3hop1__159803_89752_75165",
+  "verdict": "agree",
+  "note": ""
+ },
+ {
+  "i": 119,
+  "system": "memo-main-32b",
+  "qid": "3hop1__622497_160088_821792",
+  "verdict": "agree",
+  "note": ""
+ },
+ {
+  "i": 120,
+  "system": "perfect-sonnet",
+  "qid": "3hop1__365934_87694_124169",
+  "verdict": "agree",
+  "note": ""
+ },
+ {
+  "i": 121,
+  "system": "perfect-sonnet",
+  "qid": "2hop__156700_73244",
+  "verdict": "agree",
+  "note": ""
+ },
+ {
+  "i": 122,
+  "system": "perfect-sonnet",
+  "qid": "2hop__865961_159109",
+  "verdict": "agree",
+  "note": ""
+ },
+ {
+  "i": 123,
+  "system": "perfect-sonnet",
+  "qid": "4hop2__161602_474028_88460_21062",
+  "verdict": "agree",
+  "note": ""
+ },
+ {
+  "i": 124,
+  "system": "perfect-sonnet",
+  "qid": "4hop1__525129_315334_131926_87157",
+  "verdict": "agree",
+  "note": ""
+ },
+ {
+  "i": 125,
+  "system": "perfect-sonnet",
+  "qid": "2hop__326404_120065",
+  "verdict": "agree",
+  "note": ""
+ },
+ {
+  "i": 126,
+  "system": "perfect-sonnet",
+  "qid": "2hop__524623_82341",
+  "verdict": "agree",
+  "note": "names a city where the gold is a region, and the city is not supported"
+ },
+ {
+  "i": 127,
+  "system": "perfect-sonnet",
+  "qid": "2hop__47808_198548",
+  "verdict": "agree",
+  "note": ""
+ },
+ {
+  "i": 128,
+  "system": "perfect-sonnet",
+  "qid": "2hop__30905_189318",
+  "verdict": "agree",
+  "note": "McCain attended both, and the gold names the National War College"
+ },
+ {
+  "i": 129,
+  "system": "perfect-sonnet",
+  "qid": "2hop__560534_91104",
+  "verdict": "agree",
+  "note": ""
+ },
+ {
+  "i": 130,
+  "system": "calib-authors-q25awq",
+  "qid": "3hop1__857_846_7849",
+  "verdict": "agree",
+  "note": ""
+ },
+ {
+  "i": 131,
+  "system": "calib-authors-q25awq",
+  "qid": "2hop__132929_120537",
+  "verdict": "agree",
+  "note": "year only, accepted"
+ },
+ {
+  "i": 132,
+  "system": "calib-authors-q25awq",
+  "qid": "3hop2__326964_7707_7713",
+  "verdict": "agree",
+  "note": ""
+ },
+ {
+  "i": 133,
+  "system": "calib-authors-q25awq",
+  "qid": "3hop1__337705_132457_47686",
+  "verdict": "agree",
+  "note": "610 Bay Street is the Toronto Coach Terminal's address"
+ },
+ {
+  "i": 134,
+  "system": "calib-authors-q25awq",
+  "qid": "4hop1__525129_315334_131926_90707",
+  "verdict": "agree",
+  "note": ""
+ },
+ {
+  "i": 135,
+  "system": "calib-authors-q25awq",
+  "qid": "2hop__335418_279684",
+  "verdict": "agree",
+  "note": ""
+ },
+ {
+  "i": 136,
+  "system": "calib-authors-q25awq",
+  "qid": "4hop3__630723_88460_30152_20999",
+  "verdict": "agree",
+  "note": ""
+ },
+ {
+  "i": 137,
+  "system": "calib-authors-q25awq",
+  "qid": "2hop__88149_807969",
+  "verdict": "agree",
+  "note": ""
+ },
+ {
+  "i": 138,
+  "system": "calib-authors-q25awq",
+  "qid": "2hop__821368_14251",
+  "verdict": "agree",
+  "note": ""
+ },
+ {
+  "i": 139,
+  "system": "calib-authors-q25awq",
+  "qid": "4hop1__31050_725495_49925_267352",
+  "verdict": "agree",
+  "note": ""
+ },
+ {
+  "i": 140,
+  "system": "calib-authors-haiku",
+  "qid": "2hop__152027_141308",
+  "verdict": "agree",
+  "note": ""
+ },
+ {
+  "i": 141,
+  "system": "calib-authors-haiku",
+  "qid": "3hop1__365934_87694_124169",
+  "verdict": "agree",
+  "note": "the gold gives only the year"
+ },
+ {
+  "i": 142,
+  "system": "calib-authors-haiku",
+  "qid": "2hop__452580_70131",
+  "verdict": "agree",
+  "note": ""
+ },
+ {
+  "i": 143,
+  "system": "calib-authors-haiku",
+  "qid": "2hop__87589_362941",
+  "verdict": "agree",
+  "note": ""
+ },
+ {
+  "i": 144,
+  "system": "calib-authors-haiku",
+  "qid": "3hop1__337705_132457_47686",
+  "verdict": "agree",
+  "note": ""
+ },
+ {
+  "i": 145,
+  "system": "calib-authors-haiku",
+  "qid": "2hop__20256_74481",
+  "verdict": "agree",
+  "note": "the actor, not the character, judged wrong here unlike item 41"
+ },
+ {
+  "i": 146,
+  "system": "calib-authors-haiku",
+  "qid": "3hop1__145212_443779_52195",
+  "verdict": "agree",
+  "note": ""
+ },
+ {
+  "i": 147,
+  "system": "calib-authors-haiku",
+  "qid": "2hop__73069_88165",
+  "verdict": "agree",
+  "note": ""
+ },
+ {
+  "i": 148,
+  "system": "calib-authors-haiku",
+  "qid": "2hop__131275_72870",
+  "verdict": "agree",
+  "note": ""
+ },
+ {
+  "i": 149,
+  "system": "calib-authors-haiku",
+  "qid": "3hop1__139862_2053_52946",
+  "verdict": "agree",
+  "note": ""
+ }
+]

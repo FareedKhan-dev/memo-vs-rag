@@ -1,0 +1,168 @@
+%% md
+## 2 · The data: MuSiQue, the authors' 1,000 questions, and our 200
+
+**Theory.** MuSiQue is a set of questions built so that no single Wikipedia paragraph answers them. Each one
+is a chain of two to four simpler questions, and each link is answered by a different paragraph, the
+question's **evidence**. Every question also comes with about 17 paragraphs that look relevant but are not,
+its **distractors**. The paper used 1,000 questions from the official development set, and its code
+publishes their IDs and the distractors it sampled for each one. We take the same IDs and the official data,
+draw 200 questions for our test, and build three corpora of growing noise: the evidence alone (**0N**), the
+evidence plus as many distractors (**1N**, the paper's setting), and twice as many distractors (**2N**).
+
+A passage is a title and a paragraph, and a question carries its chain. These two small classes hold them:
+
+%% code
+# ---- what the corpus code uses: the standard library only ----
+import hashlib
+import random
+from collections import Counter, defaultdict
+from dataclasses import dataclass, field
+
+%% code @source memokit.corpus:Passage,Question
+# ---- one passage, one question ----
+print(f"  Passage fields : {', '.join(Passage.__dataclass_fields__)}")
+print(f"  Question fields: {', '.join(Question.__dataclass_fields__)}")
+
+%% md
+`build` reads the official file and the authors' ID list, and keys every passage by a hash of its title and
+text. Two questions that use the same Wikipedia paragraph share one passage, which matters later.
+
+%% code @source memokit.corpus:passage_id,hop_count,load_dev,load_author_ids,build
+# ---- load the official MuSiQue dev set and the authors' 1,000 question IDs ----
+from memokit import corpus
+
+records = load_dev()
+author_ids = load_author_ids()
+Q, P = build(records, author_ids)
+answerable = sum(1 for r in records if r.get("answerable", True))
+counts = [("MuSiQue v1.0 dev questions", len(records)), ("answerable", answerable),
+          ("the authors' question IDs", len(author_ids)),
+          ("of those, found in the dev file", sum(q in Q for q in author_ids)),
+          ("paragraphs listed, over every question", sum(len(r["paragraphs"]) for r in records)),
+          ("unique passages among them", len(P))]
+for label, n in counts:
+    print(f"  {label:<40}{n:>7,}")
+assert all(q in Q for q in author_ids)
+
+%% md
+**All 1,000 of the authors' IDs are in the official file**, and every question in it is answerable, because
+this file is MuSiQue's answerable split. The questions share their paragraphs heavily: they list 48,315
+paragraphs between them, but only 21,099 are different. That sharing is why we key a passage by its text.
+
+%% md
+The 200 test questions were drawn during planning with seed 0, stratified by hop count so the subset keeps
+the mix of two-, three- and four-hop questions. Stratifying matters: the official file lists questions grouped
+by hop count, so "the first 200" would all be two-hop.
+
+%% code @source memokit.corpus:stratified
+# ---- the 200 test questions, exactly as sealed ----
+test = [Q[q] for q in stratified(list(author_ids), 200, SAMPLE_SEED)]
+hops_all = pd.Series([Q[q].hops for q in author_ids]).value_counts().sort_index()
+hops_test = pd.Series([q.hops for q in test]).value_counts().sort_index()
+print(f"  {'hops':<8}{'authors 1,000':>15}{'our 200':>10}{'share':>8}")
+print("  " + "-" * 41)
+for h in hops_all.index:
+    print(f"  {h:<8}{hops_all[h]:>15}{hops_test[h]:>10}{hops_test[h] / 200:>8.1%}")
+assert dict(hops_test) == {2: 104, 3: 63, 4: 33}, "the sealed file says 104, 63 and 33"
+
+%% code
+# ---- one test question, with its chain and the paragraphs that answer it ----
+q = next(x for x in test if x.hops == 3)
+print(f"  question  {q.question}")
+print(f"  answer    {q.answer}   (aliases: {', '.join(q.aliases) or 'none'})\n")
+for i, (step, pid) in enumerate(zip(q.decomposition, q.evidence), 1):
+    print(f"  hop {i}: {step['question']}")
+    print(f"         -> {step['answer']}   [{P[pid].title}]")
+print(f"\n  evidence passages {len(q.evidence)}, 1N distractors {len(q.distractors)}, spare distractors {len(q.spare)}")
+
+%% md
+Each corpus is the union of what its questions need. `corpus` collects the passage IDs for a noise level, and
+`duplicated_index` rebuilds the index the paper's RAG baselines searched, where every question keeps its own
+copy of each passage under its own ID.
+
+%% code @source memokit.corpus:corpus,duplicated_index
+# ---- our three corpora, and the paper's index with its duplicates ----
+full = [Q[x] for x in author_ids]
+print(f"  {'':<34}{'our 200':>10}{'authors 1,000':>15}")
+print("  " + "-" * 59)
+for lvl, name in ((0, "0N  evidence only"), (1, "1N  plus distractors"), (2, "2N  twice the distractors")):
+    print(f"  {name:<34}{len(corpus(test, lvl)):>10,}{len(corpus(full, lvl)):>15,}")
+dup_test, dup_full = duplicated_index(test, 1), duplicated_index(full, 1)
+print(f"  {'the paper index at 1N (entries)':<34}{len(dup_test):>10,}{len(dup_full):>15,}")
+copies = len(dup_full) - len({p for _, p in dup_full})
+print(f"\n  the paper's 1N index holds {len(dup_full):,} entries for {len({p for _, p in dup_full}):,} different passages: "
+      f"{copies:,} copies ({copies / len(dup_full):.1%})")
+most = pd.Series([p for _, p in dup_full]).value_counts()
+print(f"  the most copied passage appears {most.iloc[0]} times: [{P[most.index[0]].title}]")
+
+%% md
+**A third of the paper's index is copies.** For the authors' 1,000 questions, the 1N index their RAG baselines
+searched holds 5,296 entries for 3,598 different passages: 1,698 entries (32.1%) repeat a passage that another
+question also uses, and one paragraph appears 18 times. A top-9 search over that index can spend several of
+its nine slots on the same paragraph. Our corpora hold each passage once, and section 7 searches both kinds
+of index to measure what the copies cost retrieval. For our 200 questions the copies are fewer, 1,058 entries
+for 922 passages.
+
+%% md
+Step 5 of the Generator reads passages in groups. The paper's MuSiQue groups are one per question: its
+evidence plus its own 1N distractors. Questions that share a passage are linked, and `halves` uses those links
+to split the 200 into two halves whose training documents never overlap, for the merging experiment.
+
+%% code @source memokit.corpus:groups,components,halves
+# ---- groups per question, linked questions, and the two halves ----
+G = groups(test, 1)
+comps = components(test)
+half_a, half_b = halves(test)
+sizes = Counter(len(g) for g in G.values())
+print(f"  groups: {len(G)}, passages per group: " + ", ".join(f"{k}: {v}" for k, v in sorted(sizes.items())))
+print(f"  connected components: {len(comps)}, the largest holds {len(comps[0])} questions")
+print(f"  halves: A {len(half_a)} questions, B {len(half_b)} questions")
+pa = set(corpus([Q[x] for x in half_a], 1))
+pb = set(corpus([Q[x] for x in half_b], 1))
+print(f"  passages: A {len(pa)}, B {len(pb)}, shared {len(pa & pb)}")
+assert not pa & pb
+
+%% md
+**Every group is twice the hop count.** A question with k hops has k evidence passages and k distractors, so
+the 200 groups hold 4, 6 or 8 passages. The two halves share no passage at all, so a Memory trained on half A
+has never seen one document of half B, which is what the merging experiment needs.
+
+%% code @source memokit.corpus:stats
+# ---- the numbers we keep coming back to ----
+S = stats(test, P)
+for k, v in S.items():
+    print(f"  {k:<26}{v}")
+
+%% code
+# ---- what the corpora look like ----
+lengths = [P[p].words for p in corpus(test, 1)]
+fig, axes = plt.subplots(1, 3, figsize=(11, 3.2), gridspec_kw={"width_ratios": [1.1, 1.3, 1]})
+ax = axes[0]
+ax.bar([str(h) for h in hops_test.index], hops_test.values, color=F.C1, width=0.6)
+for x, v in zip(range(3), hops_test.values):
+    ax.text(x, v + 2, str(v), ha="center", fontsize=8)
+ax.set_xlabel("hops in the question"); ax.set_ylabel("test questions")
+ax.set_title("the 200 test questions", loc="left", fontsize=8.5, color=F.INK2)
+ax = axes[1]
+ax.hist(lengths, bins=30, color=F.C3)
+ax.axvline(S["words_median"], color=F.INK2, ls="--", lw=1)
+ax.text(S["words_median"] + 4, ax.get_ylim()[1] * 0.9, f"median {S['words_median']} words", fontsize=8, color=F.INK2)
+ax.set_xlabel("words in a passage (1N corpus)"); ax.set_ylabel("passages")
+ax.set_title("passages are short paragraphs", loc="left", fontsize=8.5, color=F.INK2)
+ax = axes[2]
+names = ["0N", "1N", "2N", "paper 1N\nindex"]
+vals = [S["corpus_0N"], S["corpus_1N"], S["corpus_2N"], S["duplicated_index_entries"]]
+ax.bar(names, vals, color=[F.C1, F.C1, F.C1, F.C8], width=0.6)
+for x, v in enumerate(vals):
+    ax.text(x, v + 20, f"{v:,}", ha="center", fontsize=8)
+ax.set_ylabel("entries in the index")
+ax.set_title("our corpora and the paper's index", loc="left", fontsize=8.5, color=F.INK2)
+finish(fig, "02_data", f"Our 1N corpus has {S['corpus_1N']} passages; the paper's index for the same questions has "
+       f"{S['duplicated_index_entries']:,} entries",
+       sub="200 test questions drawn from the authors' 1,000 with seed 0, stratified by hop count; passages deduplicated by text")
+
+%% md
+**The test set keeps the authors' mix of hop counts**, 52% two-hop, 31.5% three-hop and 16.5% four-hop, and its
+passages are short: half have 75 words or fewer. One passage holds a fact or two, so a question needs its whole
+chain, and no single paragraph answers it. That is the property that makes MuSiQue a fair test of a memory
+that has to join facts.

@@ -1,0 +1,125 @@
+%% md
+## 3 · One client, one cache, one ledger
+
+**Theory.** Three kinds of model answer questions in this study. **Qwen3-32B**, on a per-token API,
+is the Generator and one of the swapped Executives. **Claude Haiku 5.5** is the main Executive and the judge,
+and **Claude Sonnet 5.5** is the stronger swap. Our own **Memories** run on the rented GPU under vLLM, reached
+through an SSH tunnel, because nothing else can serve a model we trained. Every call to any of them goes
+through one small layer that does four things: it answers from a cache when it can, checks the budget before
+it sends, writes cost and tokens to a ledger, and refuses to send at all when a STOP file exists or cache-only
+mode is on. The cache is keyed by a hash of the exact request, so a replay reproduces exactly what the run saw.
+
+%% code
+# ---- the path of every model call ----
+call = {
+    "req": (1.0, 2.6, "a request\n(model, messages, draw)", "data"),
+    "cache": (3.4, 2.6, "in the cache?", "code"),
+    "guard": (5.8, 2.6, "STOP file, cache-only,\nbudget left?", "guard"),
+    "send": (8.2, 2.6, "send to the model\n(retries on 429)", "llm"),
+    "ledger": (8.2, 0.95, "ledger row: tokens,\ncost, latency", "data"),
+    "reply": (3.4, 0.95, "the reply", "output"),
+}
+edges = [("req", "cache", None), ("cache", "reply", "yes: free"), ("cache", "guard", "no"), ("guard", "send", "all clear"),
+         ("send", "ledger", None), ("ledger", "reply", "and stored\nin the cache")]
+draw_flow(call, edges, "03_client", "A model call is paid for once, then replayed for free",
+          sub="every call in this notebook takes this path; a stop or a spent budget ends it before anything is sent",
+          size=(10.0, 3.6))
+
+%% code @source memokit.clients:digest
+# ---- the cache key: the same request always hashes to the same key ----
+k1 = digest("claude", {"model": "m", "messages": [{"role": "user", "content": "hi"}]}, 0)
+k2 = digest("claude", {"messages": [{"role": "user", "content": "hi"}], "model": "m"}, 0)
+k3 = digest("claude", {"model": "m", "messages": [{"role": "user", "content": "hi"}]}, 1)
+print(f"  same request, keys in another order : {k1 == k2}")
+print(f"  same request, a second draw         : {k1 == k3}")
+print(f"  key                                 : {k1[:24]}...")
+
+%% md
+The store is one SQLite file with two tables: the cache, and a ledger row for every call, cached or not. Many
+processes write to it at once (the Generator, the evaluation, the judge), so it runs in write-ahead mode and
+the first answer stored for a request wins.
+
+%% code
+# ---- what the store holds right now ----
+import sqlite3
+
+con = sqlite3.connect(str(RUNS / "models.sqlite"))
+cache = pd.read_sql("SELECT provider, COUNT(*) AS answers FROM cache GROUP BY provider", con)
+ledger = pd.read_sql("SELECT provider, COUNT(*) AS calls, SUM(cached) AS from_cache, ROUND(SUM(cost), 4) AS usd "
+                     "FROM ledger GROUP BY provider", con)
+print("  cached answers by provider")
+print(cache.to_string(index=False))
+print("\n  ledger rows by provider (a replay adds a row with cached = 1 and cost 0)")
+print(ledger.to_string(index=False))
+
+%% md
+Claude 5.5 models take fewer settings than older models did. They reject a temperature, top-p or top-k, and
+they reject an assistant message placed last to steer the reply. So the Claude Executive runs at the model's
+own sampling, and every JSON reply is forced through a schema instead. Thinking is turned off: Haiku 5.5 takes
+`disabled`, while Sonnet 5.5 rejects that and takes `between_tools` instead. No request asks for a fallback
+model, because a fallback would put a different model under test without telling us.
+
+%% code @source memokit.clients:ClaudeClient.params
+# ---- the request bodies the two Claude models receive ----
+schema = {"type": "object", "properties": {"answer": {"type": "string"}}, "required": ["answer"]}
+for model in (config.HAIKU, config.SONNET):
+    body = params(model, "You answer questions.", [{"role": "user", "content": "Question: ..."}],
+                  max_tokens=512, schema=schema, cache=False)
+    print(f"  {model}: thinking {body['thinking']}, output_config keys {sorted(body['output_config'])}")
+    banned = {"temperature", "top_p", "top_k"} & set(body)
+    assert not banned, banned
+
+%% md
+Qwen3-32B thinks before it answers unless told otherwise, and on the endpoint we used the only switch it obeys is the
+text `/no_think` at the end of the last user message. Thinking would multiply the Generator's output tokens,
+and we pay per token.
+
+%% code @source memokit.clients:no_think
+# ---- the switch, applied once to the last user message ----
+msgs = [{"role": "system", "content": "Write question and answer pairs."}, {"role": "user", "content": "Passage: ..."}]
+print(f"  {no_think(msgs)[-1]['content']!r}")
+print(f"  applied twice: {no_think(no_think(msgs))[-1]['content']!r}")
+
+%% md
+Here is the cache at work. We ask Haiku one of the 200 test questions with no context. The study already sent
+exactly this request, so the answer comes back from the cache. The meter still reports what the original call
+cost and how long it took, so every cost per answer in this notebook is the live cost, even on a replay.
+
+%% code
+# ---- one real request, replayed from the cache ----
+from memokit.executive import protocol
+from memokit import study
+
+claude = clients.ClaudeClient(store)
+haiku = protocol.Executive(claude, config.HAIKU, "notebook")
+q0 = test[0]
+before = store.spent("claude")
+r = protocol.run_direct(q0.question, haiku)
+print(f"  question  {q0.question}")
+print(f"  answer    {r['answer']!r}   gold {q0.answer!r}")
+print(f"  the original call cost {r['meter']['usd']:.6f} USD and took {r['meter']['seconds']:.2f} s; "
+      f"this replay spent {store.spent('claude') - before:.6f} USD")
+
+%% md
+Every call the study made is in the ledger, so the bill can be read by stage instead of being estimated.
+
+%% code
+# ---- the bill so far, by stage ----
+rows = pd.read_sql("SELECT provider, model, role, run, cached, cost, prompt_tokens, completion_tokens FROM ledger", con)
+live = rows[rows.cached == 0]
+
+def stage(r):
+    if r.run.startswith("pilot:gen") or r.run.startswith("smoke") or r.run in ("probe", "test:surface2"):
+        return "pilot generation and probes"
+    if r.run.startswith("gen:"):
+        return "main generation"
+    if r.run.startswith("pilot"):
+        return "pilot evaluation"
+    if r.run.endswith("judge"):
+        return "judge"
+    return "main evaluation"
+
+live = live.assign(stage=live.apply(stage, axis=1))
+bill = live.groupby(["stage", "provider"]).agg(calls=("cost", "size"), usd=("cost", "sum")).round(4)
+print(bill.to_string())
+print(f"\n  total live calls {len(live):,}, total {live.cost.sum():.3f} USD (the GPU is billed apart: {gpu.spent():.3f} USD)")

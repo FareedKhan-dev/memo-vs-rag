@@ -1,0 +1,286 @@
+{
+ "items_sha256": "3266c94a93210844",
+ "read_by": "us, item by item, before the Memory answered any of them",
+ "reading": [
+  {
+   "i": 0,
+   "q": "What is the German name for Rinse, Rinnse?",
+   "a": "Rinža river",
+   "sound": false,
+   "why": "relation not reversed"
+  },
+  {
+   "i": 1,
+   "q": "Which country selected NASH for the Eurovision Song Contest 2007?",
+   "a": "Spain",
+   "sound": true,
+   "why": "a correct reversal"
+  },
+  {
+   "i": 2,
+   "q": "Which car manufacturers established the luxury divisions Acura, Lexus and Infiniti, respectively?",
+   "a": "Honda, Toyota and Nissan",
+   "sound": true,
+   "why": "a correct reversal"
+  },
+  {
+   "i": 3,
+   "q": "Which character was voiced by Clarence Nash from 1934 to 1985?",
+   "a": "Donald Duck",
+   "sound": true,
+   "why": "a correct reversal"
+  },
+  {
+   "i": 4,
+   "q": "Which team did Belgium defeat in the 2014 FIFA World Cup knockout stage game to advance to the quarter-finals?",
+   "a": "United States",
+   "sound": true,
+   "why": "a correct reversal"
+  },
+  {
+   "i": 5,
+   "q": "Which nature series was produced by Granada Wild for the National Geographic Channel?",
+   "a": "Built for the Kill",
+   "sound": true,
+   "why": "a correct reversal"
+  },
+  {
+   "i": 6,
+   "q": "Which team did Patrick Vieira score the winning penalty for in the 2005 FA Cup Final?",
+   "a": "Arsenal",
+   "sound": true,
+   "why": "a correct reversal"
+  },
+  {
+   "i": 7,
+   "q": "Which film is in the English language?",
+   "a": "The Beach",
+   "sound": false,
+   "why": "many right answers"
+  },
+  {
+   "i": 8,
+   "q": "Which country's capital Freetown is located in the Western Area?",
+   "a": "Sierra Leone",
+   "sound": true,
+   "why": "a correct reversal"
+  },
+  {
+   "i": 9,
+   "q": "Which country borders Canada to the west?",
+   "a": "Alaska",
+   "sound": false,
+   "why": "garbled: Alaska is not a country"
+  },
+  {
+   "i": 10,
+   "q": "Who was Margravine Eleonore Juliane of Brandenburg-Ansbach's child?",
+   "a": "Henry Frederick of Württemberg-Winnental",
+   "sound": true,
+   "why": "a correct reversal"
+  },
+  {
+   "i": 11,
+   "q": "Which album was created by DJ Screw?",
+   "a": "3 'n the Mornin' (Part Two)",
+   "sound": false,
+   "why": "many right answers"
+  },
+  {
+   "i": 12,
+   "q": "What was the birth name of Margaret Nixon McEathron?",
+   "a": "Marni Nixon",
+   "sound": false,
+   "why": "relation not reversed"
+  },
+  {
+   "i": 13,
+   "q": "With whom did Vest-Agder Kollektivtrafikk operate on contract?",
+   "a": "Bussen Trafikkselskap",
+   "sound": true,
+   "why": "a correct reversal"
+  },
+  {
+   "i": 14,
+   "q": "Which atomic bombings were the United States involved as a belligerent in on the side of the United States?",
+   "a": "the atomic bombings of Hiroshima and Nagasaki",
+   "sound": false,
+   "why": "garbled"
+  },
+  {
+   "i": 15,
+   "q": "Which 2013 film's musical score was composed by Oscar-winning composer John Williams?",
+   "a": "The Book Thief",
+   "sound": true,
+   "why": "a correct reversal"
+  },
+  {
+   "i": 16,
+   "q": "In which country did demand for satellite services in rural areas increase as broadband wireless access rose?",
+   "a": "Somalia",
+   "sound": true,
+   "why": "a correct reversal"
+  },
+  {
+   "i": 17,
+   "q": "Which sea has been historically known by the names Erythraean Sea and the Persian Sea?",
+   "a": "the Arabian Sea",
+   "sound": true,
+   "why": "a correct reversal"
+  },
+  {
+   "i": 18,
+   "q": "Which 1990 television show Video Power had a cartoon segment titled The Power Team that advertised the racing video game Bigfoot, which was released in July 1990 for the Nintendo Entertainment System?",
+   "a": "the cartoon segment",
+   "sound": false,
+   "why": "garbled"
+  },
+  {
+   "i": 19,
+   "q": "Who is the mother of Deckard and Owen Shaw in The Fate of the Furious?",
+   "a": "Magdalene Shaw",
+   "sound": true,
+   "why": "a correct reversal"
+  },
+  {
+   "i": 20,
+   "q": "Which song is sung by Fatin Shidqia?",
+   "a": "Jangan Kau Bohong",
+   "sound": false,
+   "why": "many right answers"
+  },
+  {
+   "i": 21,
+   "q": "Which schools' lamas were granted titles by the Ming dynasty?",
+   "a": "Karmapa Kargyu",
+   "sound": false,
+   "why": "partial: 'schools such as'"
+  },
+  {
+   "i": 22,
+   "q": "Which city is the center of historical landmarks in Independence National Historical Park?",
+   "a": "Philadelphia",
+   "sound": false,
+   "why": "relation garbled"
+  },
+  {
+   "i": 23,
+   "q": "Which stadium holds the highest elevation among those regularly used by MLS teams?",
+   "a": "Dick's Sporting Goods Park",
+   "sound": true,
+   "why": "a correct reversal"
+  },
+  {
+   "i": 24,
+   "q": "During which period did New Comedy rise as an art form?",
+   "a": "Hellenistic period",
+   "sound": true,
+   "why": "a correct reversal"
+  },
+  {
+   "i": 25,
+   "q": "Which American rapper released the mixtape titled Best Day Ever as their fifth release?",
+   "a": "Mac Miller",
+   "sound": true,
+   "why": "a correct reversal"
+  },
+  {
+   "i": 26,
+   "q": "Which airport is a dual-use military and civil airport?",
+   "a": "Quzhou Airport",
+   "sound": false,
+   "why": "many right answers"
+  },
+  {
+   "i": 27,
+   "q": "Who was a signer of the Declaration of Independence?",
+   "a": "Thomas Jefferson",
+   "sound": false,
+   "why": "many right answers"
+  },
+  {
+   "i": 28,
+   "q": "Which city is ranked third in terms of the number of National Historic Landmarks among cities in the United States?",
+   "a": "Philadelphia",
+   "sound": true,
+   "why": "a correct reversal"
+  },
+  {
+   "i": 29,
+   "q": "Which distribution deal with EMI expired in 1968, leading to CBS taking over the distribution of Epic and Okeh label material on the Columbia label in the UK?",
+   "a": "the distribution deal with EMI",
+   "sound": false,
+   "why": "garbled"
+  },
+  {
+   "i": 30,
+   "q": "Which album was produced by the Canadian jazz trumpeter Maynard Ferguson?",
+   "a": "M.F. Horn Two",
+   "sound": false,
+   "why": "many right answers"
+  },
+  {
+   "i": 31,
+   "q": "Which cricket world cup had Australia as the host country eliminated in the first round?",
+   "a": "1992",
+   "sound": true,
+   "why": "a correct reversal"
+  },
+  {
+   "i": 32,
+   "q": "What is the title of the 1975 film directed by Vicente Escrivá?",
+   "a": "Zorrita Martinez",
+   "sound": true,
+   "why": "a correct reversal"
+  },
+  {
+   "i": 33,
+   "q": "Which foundation is located in São Paulo?",
+   "a": "Fundação Armando Alvares Penteado",
+   "sound": false,
+   "why": "many right answers"
+  },
+  {
+   "i": 34,
+   "q": "Which country forms part of The Macaronesia ecoregion?",
+   "a": "Cape Verde",
+   "sound": false,
+   "why": "many right answers"
+  },
+  {
+   "i": 35,
+   "q": "What was the profession of San Francisco newspaper publisher and merchant?",
+   "a": "Samuel Brannan",
+   "sound": false,
+   "why": "garbled"
+  },
+  {
+   "i": 36,
+   "q": "Which U.S. state has Augusta as its capital city?",
+   "a": "Maine",
+   "sound": true,
+   "why": "a correct reversal"
+  },
+  {
+   "i": 37,
+   "q": "Which installation is owned and displayed by the Indianapolis Museum of Art?",
+   "a": "Above and Below",
+   "sound": false,
+   "why": "many right answers"
+  },
+  {
+   "i": 38,
+   "q": "Which film series features Martin Freeman as the young Bilbo Baggins?",
+   "a": "Peter Jackson's The Hobbit film series",
+   "sound": true,
+   "why": "a correct reversal"
+  },
+  {
+   "i": 39,
+   "q": "Which country awarded Oung Chanthol the Ramon Magsaysay Award in 2001?",
+   "a": "Cambodia",
+   "sound": false,
+   "why": "relation garbled: the award is not from Cambodia"
+  }
+ ]
+}

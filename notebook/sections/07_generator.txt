@@ -1,0 +1,337 @@
+%% md
+**Part B, in short.** With no help, Haiku answers 5.5% of the test exactly. Handed the evidence, it answers
+47.0%. Single-shot dense RAG at 1N reaches 36.5%, nine points above BM25, and its retriever finds 87% of the
+evidence in its top 9. Those are the floor, the ceiling and the retrieval bar for everything that follows.
+
+# Part C. Writing the reflections
+
+The Generator is a model that reads the corpus once, offline, and writes what the Memory will learn: question
+and answer pairs, which the paper calls reflections. It works in five steps. Steps 1 to 4 read one document
+at a time: they extract facts, combine related facts, make every pair stand on its own, and write the same
+facts asked from the other direction. Step 5 reads a group of documents together and writes questions that
+join facts across them. We use Qwen3-32B with its thinking switched off, and every call it made is cached, so
+each step below replays the real call on a real document at no cost.
+
+%% code
+# ---- the Generator's five steps, and where the checks sit ----
+genflow = {
+    "doc": (0.9, 3.5, "one document\n(title + text)", "data"),
+    "s1": (3.1, 3.5, "1a stated facts\n1b derived facts", "llm"),
+    "s2": (5.3, 3.5, "2 combine related\npairs", "llm"),
+    "s3": (7.5, 3.5, "3 does it stand alone?\nrewrite or drop", "guard"),
+    "s4": (9.7, 3.5, "4 ask it from\nthe other end", "llm"),
+    "grp": (9.7, 1.5, "a group of\ndocuments", "data"),
+    "s5": (7.5, 1.5, "5 questions that\ncross documents", "llm"),
+    "fin": (5.3, 1.5, "unknowns, leak scan,\ndedup, support", "guard"),
+    "pairs": (3.1, 1.5, "the training pairs", "output"),
+}
+edges = [("doc", "s1", None), ("s1", "s2", None), ("s2", "s3", None), ("s3", "s4", "checked\npairs"),
+         ("s4", "grp", None), ("grp", "s5", None), ("s5", "fin", "checked again"), ("fin", "pairs", None)]
+draw_flow(genflow, edges, "08_generator", "Four steps read one document; the fifth reads a group",
+          sub="Steps 1 to 4 run once per document; Step 5 runs once per group; checks sit after Steps 2, 4 and 5",
+          size=(11.0, 4.6))
+
+%% md
+## 8 · Steps 1a and 1b: the facts a document states, and the facts that follow from it
+
+**Theory.** Step 1a asks for one pair per stated fact: names, dates, places, numbers, roles, relations.
+Step 1b asks for what follows without being stated in one sentence: arithmetic on dates, a relation read in
+both directions, a pronoun replaced by the name it stands for. Both steps follow the same rules, because the
+pairs are what the Memory will learn. A question must name its subject in full ("Fastrada", never "she"),
+make sense to someone who never saw the document, take its answer only from the document, and never mention
+the document. The Generator sees each passage with its title on the first line (decision D1). The authors'
+code left titles out, but a Wikipedia paragraph often names its subject only in the title.
+
+%% code @source memokit.synth.steps:GEN_TEMP,CHECK_TEMP,Gen
+# ---- the Generator: Qwen3-32B through the cached client, thinking off, every reply parsed as JSON ----
+from memokit.synth import pipeline, schemas, steps
+from memokit.synth import prompts as gen_prompts
+
+hs = clients.qwen_api(store, max_inflight=8)
+gen = Gen(hs, config.Q32B, "notebook")
+print(f"  model {gen.model}, temperature {steps.GEN_TEMP} (the self-containment check runs at {steps.CHECK_TEMP})")
+print(f"  thinking switched off with {config.Q32B in config.NO_THINK_SWITCH and '/no_think'!r}\n")
+print(gen_prompts.DIRECT)
+
+%% code
+# ---- Step 1a on one evidence passage of the three-hop question from section 2 ----
+chain_q = next(x for x in test if x.hops == 3)
+fastrada = P[chain_q.evidence[1]]
+print(f"  [{fastrada.title}] {fastrada.text}\n")
+s1a = steps.direct(gen, fastrada)
+for p in s1a:
+    print(f"  Q: {p['q']}\n     A: {p['a']}")
+print(f"\n  {len(s1a)} pairs from {fastrada.words} words")
+
+%% code
+# ---- Step 1b on the same passage, and on the chain's longest passage ----
+print(gen_prompts.INDIRECT.split("\n\nRules")[0] + "\n")
+middle = P[chain_q.evidence[2]]
+for doc in (fastrada, middle):
+    pairs_1b = steps.indirect(gen, doc)
+    print(f"  [{doc.title}, {doc.words} words] Step 1b wrote {len(pairs_1b)} pairs")
+    for p in pairs_1b[:6]:
+        print(f"    Q: {p['q']}\n       A: {p['a']}")
+s1b_middle = pairs_1b
+
+%% md
+**Seven pairs from 45 words, and one is flawed.** Six are clean single facts that name their subject in full,
+as the rules ask. The first asks for Charlemagne's title and answers only with his name. Nothing later in the
+pipeline compares a question with its own answer this way (Step 3 checks that a pair stands alone, and the
+support score checks that the answer's words appear in the source), so pairs like this one can reach the
+Memory. **Step 1b found nothing to derive from the short passage and 12 pairs in the long one.** Fastrada's
+two sentences gave the model no date arithmetic or hidden reference it chose to spell out, and an empty list
+is a valid reply. Several of the Middle Ages pairs restate facts the passage gives directly. Repeats across
+steps are removed later, by question text.
+
+%% code
+# ---- every document the Generator read: Steps 1a and 1b against the document's length ----
+s1_all = [json.loads(x) for x in (RUNS / "synth" / "base" / "step1.jsonl").read_text(encoding="utf-8").splitlines()]
+per_doc = {k: Counter(p["origin"] for p in s1_all if p["step"] == k) for k in ("1a", "1b")}
+docs = sorted({p["origin"] for p in s1_all})
+doc_words = np.array([P[d].words for d in docs])
+rate = {k: 100 * sum(per_doc[k].values()) / doc_words.sum() for k in per_doc}
+print(f"  documents {len(docs)}, words {doc_words.sum():,}, Step 1a {sum(per_doc['1a'].values()):,} pairs, "
+      f"Step 1b {sum(per_doc['1b'].values()):,} pairs")
+print(f"  pairs per 100 words: Step 1a {rate['1a']:.1f}, Step 1b {rate['1b']:.1f}")
+print(f"  documents where Step 1b found nothing to derive: {sum(per_doc['1b'][d] == 0 for d in docs)}")
+fig, ax = plt.subplots(figsize=(7.6, 3.2))
+for k, c, lab in (("1a", F.C1, "Step 1a, stated facts"), ("1b", F.C3, "Step 1b, derived facts")):
+    ax.scatter(doc_words, [per_doc[k][d] for d in docs], s=9, alpha=0.55, color=c, label=lab)
+ax.set_xlabel("words in the document"); ax.set_ylabel("pairs written"); ax.legend(frameon=False, fontsize=8)
+finish(fig, "08_density", f"Step 1a writes {rate['1a']:.1f} pairs per 100 words of a document and Step 1b "
+       f"{rate['1b']:.1f}", sub="Steps 1a and 1b over every document the Generator read, before the check")
+
+%% md
+**Over all 920 documents, the two steps write about one pair for every ten words.** Step 1a wrote 7,477 pairs
+and Step 1b 6,519 from 77,136 words. Step 1b found nothing to derive in 224 documents, the row of points at
+zero across every length.
+
+## 9 · Step 2: consolidation
+
+**Theory.** A single fact rarely answers a MuSiQue question, so Step 2 reads all of one document's pairs,
+numbered, and combines those that belong together: the same person, the same event, a cause and its effect,
+steps of one sequence. Each combined question needs every pair it joins, and its answer may run to 150 words.
+As in the paper, this step sees the pairs and not the passage, so it can only join facts already extracted. A
+document with a single pair has nothing to combine and is skipped. The authors' code silently dropped every
+document with fewer than three pairs, its Step 1 pairs included; we keep them all.
+
+%% code @source memokit.synth.steps:consolidate
+# ---- Step 2 on the Middle Ages passage, from its Step 1a and 1b pairs ----
+print(gen_prompts.CONSOLIDATE.split("\n\nRules")[0] + "\n")
+s1_middle = steps.direct(gen, middle) + s1b_middle
+combined = steps.consolidate(gen, middle, s1_middle)   # the package copy: its "prompts" is the Generator's
+print(f"  {len(s1_middle)} pairs in, {len(combined)} combined pairs out\n")
+for p in combined[:4]:
+    print(f"  Q: {p['q']}\n     A: {p['a']}\n")
+
+%% md
+**Six combined pairs from 27, each joining two or three facts about one subject.** Answers grow from a name
+into a sentence, which is the paper's design: a later question about the Carolingian Renaissance can be
+answered from one learned pair instead of three. These joins stay inside one document. Joining documents is
+Step 5's job.
+
+%% code
+# ---- what consolidation does to answers over every document: their length before and after Step 2 ----
+s2_all = [json.loads(x) for x in (RUNS / "synth" / "base" / "step2.jsonl").read_text(encoding="utf-8").splitlines()]
+s2_all = [p for p in s2_all if p["step"] == "2"]
+len1 = [len(p["a"].split()) for p in s1_all]
+len2 = [len(p["a"].split()) for p in s2_all]
+print(f"  Step 1 answers {len(len1):,}: median {np.median(len1):.0f} words, 90th percentile {np.percentile(len1, 90):.0f}")
+print(f"  Step 2 answers {len(len2):,}: median {np.median(len2):.0f} words, 90th percentile {np.percentile(len2, 90):.0f}")
+fig, ax = plt.subplots(figsize=(7.6, 3.0))
+bins = np.arange(0, 72, 2)
+ax.hist(len1, bins=bins, histtype="step", lw=2, color=F.C1, density=True, label="Steps 1a and 1b, one fact")
+ax.hist(len2, bins=bins, histtype="step", lw=2, color=F.C4, density=True, label="Step 2, facts combined")
+ax.set_xlabel("words in the answer"); ax.set_ylabel("share of answers"); ax.legend(frameon=False, fontsize=8)
+finish(fig, "09_lengths", f"Step 2 answers run a median of {np.median(len2):.0f} words, against "
+       f"{np.median(len1):.0f} for the single facts they combine",
+       sub="every answer the Generator wrote in Steps 1 and 2, before the check, as a share of each step's answers")
+
+%% md
+**Consolidation turns three-word facts into answers of about twenty words.** Step 1's 13,996 answers have a
+median of 3 words, and Step 2's 3,000 a median of 23, a tenth of them above 39. Each Step 2 answer carries
+several facts at once, so one learned pair can answer what three single facts would.
+
+## 10 · Step 3: does each pair stand on its own?
+
+**Theory.** The Memory will be asked one short question at a time, with no document in sight, so every pair
+it learns must make sense alone. "When did he marry her?" teaches nothing, because at question time nobody
+will say who "he" is. Step 3 asks the Generator to judge each pair: can a reader who never saw the source tell
+which person, work, place or date is meant? The judgement runs greedy (temperature 0), as in the paper. We
+batch ten pairs per call to keep the cost down (decision D4), and every pair in a batch comes from a different
+document, so no pair can lean on its neighbours for context. A pair that fails goes back to the Generator
+with its document and the reason, for up to three rounds of rewriting; one that still fails is dropped.
+
+%% code
+# ---- the check and its rewrite loop ----
+loop = {
+    "pairs": (1.0, 2.5, "pairs from\nSteps 1 and 2", "data"),
+    "mix": (3.3, 2.5, "batches of 10,\none per document", "code"),
+    "check": (5.6, 2.5, "check: stands\nalone? (greedy)", "guard"),
+    "keep": (7.9, 2.5, "kept", "output"),
+    "rewrite": (5.6, 0.95, "rewrite with the\ndocument and reason", "llm"),
+    "drop": (7.9, 0.95, "dropped after\nround 3", "step"),
+}
+edges = [("pairs", "mix", None), ("mix", "check", None), ("check", "keep", "yes"), ("check", "rewrite", "no", "curved"),
+         ("rewrite", "check", "checked\nagain", "curved"), ("rewrite", "drop", "still failing")]
+draw_flow(loop, edges, "10_check_loop", "A pair that cannot stand alone gets three chances to be rewritten",
+          sub="the check sees ten pairs from ten different documents at once, so no pair can borrow context",
+          size=(9.4, 3.6))
+
+%% code
+# ---- the check's instruction, and batches in which no two pairs share a document ----
+print(gen_prompts.CHECK + "\n")
+pids_1n = corpus(test, 1)
+s1_by, s2_by = defaultdict(list), defaultdict(list)
+for name, into in (("step1", s1_by), ("step2", s2_by)):
+    for line in (RUNS / "synth" / "base" / f"{name}.jsonl").read_text(encoding="utf-8").splitlines():
+        p = json.loads(line)
+        into[p["origin"]].append(p)
+pairs12 = [p for pid in pids_1n for p in s1_by[pid] + s2_by[pid]]
+batches = pipeline.mixed_batches([{**p, "id": i} for i, p in enumerate(pairs12)])
+sizes = Counter(len(b) for b in batches)
+print(f"  {len(pairs12):,} pairs from Steps 1 and 2 in {len(batches):,} batches; batch sizes {dict(sorted(sizes.items()))}")
+print(f"  every batch draws each pair from a different document: "
+      f"{all(len({it['origin'] for it in b}) == len(b) for b in batches)}")
+
+%% code @source memokit.synth.pipeline:screen
+# ---- the whole check, replayed from the cache ----
+ok12, bad12 = pipeline.screen(gen, pairs12, workers=16)
+print(f"  passed {len(ok12):,}  failed {len(bad12):,}  ({len(bad12) / len(pairs12):.1%} failed)\n")
+kinds = [("names the source (the text, the document)", r"\bthe (text|document|passage|source|article|material)\b"),
+         ("a pronoun (he, she, it, they)", r"\b(he|she|it|they|his|her|its|their|him|them)\b"),
+         ("a time left vague (the period, this year)", r"\b(period|era|year|time|decade|century|season|date)\b"),
+         ("a bare noun (the film, the company)", r"\bthe (film|movie|band|company|album|song|show|series|book|team|club|"
+                                                 r"group|station|ship|city|town|country|character|university|school|game)\b")]
+
+
+def kind_of(missing):
+    m = (missing or "").lower()
+    return next((name for name, rx in kinds if re.search(rx, m)), "something else (a name, an event, a place)")
+
+
+reasons = Counter(kind_of(p.get("missing")) for p in bad12)
+print("  what the failing pairs were missing, by the check's own words")
+for r, n in reasons.most_common():
+    print(f"  {n:>6}  {r}")
+print("\n  three failures")
+for p in [p for p in bad12 if p["origin"] == chain_q.evidence[2]][:3]:
+    print(f"  Q: {p['q']}\n     missing: {p['missing']}")
+
+%% md
+Most failures fall in no tidy kind, so we read a random sample of them, 15 pairs drawn with a fixed seed. Our
+reading of each one sits in the code next to it.
+
+%% code
+# ---- 15 of the "something else" failures, and our reading of each ----
+other = [p for p in bad12 if kind_of(p.get("missing")).startswith("something else")]
+sample15 = random.Random(1).sample(other, 15)
+reading = ["false alarm", "real: the answer is cut off", "false alarm", "false alarm", "false alarm", "false alarm",
+           "false alarm", "false alarm", "false alarm", "false alarm", "false alarm", "false alarm", "false alarm",
+           "false alarm", "real: characters named without their work"]
+for p, r in zip(sample15, reading):
+    print(f"  Q: {p['q'][:96]}\n     missing: {p['missing'][:80]}\n     our reading: {r}")
+print(f"\n  false alarms in the sample: {sum(r == 'false alarm' for r in reading)} of {len(reading)}")
+
+%% code
+# ---- the check's verdicts at a glance ----
+fig, axes = plt.subplots(1, 2, figsize=(10.6, 3.0), gridspec_kw={"width_ratios": [1, 1.7]})
+ax = axes[0]
+ax.bar(["passed", "failed"], [len(ok12), len(bad12)], color=[F.C3, F.C8], width=0.55)
+for x, v in enumerate([len(ok12), len(bad12)]):
+    ax.text(x, v + 150, f"{v:,}", ha="center", fontsize=8)
+ax.set_ylabel("pairs from Steps 1 and 2")
+ax.set_title("the first check", loc="left", fontsize=8.5, color=F.INK2)
+ax = axes[1]
+kinds_sorted = reasons.most_common()
+ax.barh([k for k, _ in kinds_sorted][::-1], [v for _, v in kinds_sorted][::-1], color=F.C7)
+for y, (_, v) in enumerate(kinds_sorted[::-1]):
+    ax.text(v + 30, y, f"{v:,}", va="center", fontsize=8)
+ax.set_xlabel("failed pairs")
+ax.set_title("what the check said was missing", loc="left", fontsize=8.5, color=F.INK2)
+finish(fig, "10_check", f"A quarter of the pairs failed, mostly over names the check called unclear",
+       sub="Step 3 over the 16,996 pairs of Steps 1 and 2; the reasons are grouped by the words the check used")
+
+%% code @source memokit.synth.pipeline:REWRITE_ROUNDS,rewrite_rounds
+# ---- one document's failing pairs, before and after the first rewrite ----
+doc_id = chain_q.evidence[2]
+mine = [(i, p) for i, p in enumerate(bad12) if p["origin"] == doc_id]
+out = steps.rewrite_many(gen, P[doc_id], [{"id": i, **p} for i, p in mine], 0)
+for i, p in mine[:3]:
+    new = out.get(i)
+    print(f"  before  Q: {p['q']}")
+    print(f"  after   Q: {new['q'] if new else '(no rewrite returned)'}\n")
+fixed = pipeline.rewrite_rounds(gen, P, bad12, workers=16)
+by_round = Counter(p["rewritten"] for p in fixed)
+print(f"  rewritten and passed: {len(fixed):,} of {len(bad12):,} "
+      f"(round 1: {by_round.get(1, 0)}, round 2: {by_round.get(2, 0)}, round 3: {by_round.get(3, 0)}); "
+      f"dropped {len(bad12) - len(fixed):,}")
+
+%% md
+**A quarter of the pairs failed the check, and three rounds of rewriting saved most of them.** Of 16,996
+pairs from Steps 1 and 2, 4,278 (25.2%) failed. Rewriting fixed 3,823 of them, most in the first round
+(2,689), and 455 were dropped. **The check is strict to a fault.** Its target failures are all there:
+pronouns (356), bare nouns like "the film" (259), vague times like "this period" (156), and pairs that name
+the source (137). But most failures (3,370) fall outside those kinds, and in our sample of 15 of them we read
+13 as false alarms: "Princess Elizabeth", "Lin Chih-chieh" and a fully named Weber concerto were all judged
+not named well enough. A false alarm costs one rewrite, which usually just adds a little context ("during
+the Middle Ages"), but some sound pairs are among the 455 dropped. We kept the check strict anyway: a pair
+the Memory cannot use costs more than a rewrite.
+
+%% md
+## 11 · Step 4: the same facts, asked from the other end
+
+**Theory.** Language models learn facts in the direction they read them. A model trained on "Who directed
+Film X? Director Y" often cannot answer "Which film did Director Y direct?", a weakness known as the
+**reversal curse**. A Memory meets it constantly, because the Executive asks from whichever end it happens to
+know. Step 4 reads one document's checked pairs and, for every pair that links two named entities, writes
+the reverse question, whose answer is the entity the original question named. In our pilot, Qwen3-32B mostly
+copied the questions it was given (1,100 of 1,335), so the instruction now spells out the reverse direction
+with an example and forbids repeating a listed question (decision D17).
+
+%% code @source memokit.synth.steps:surface
+# ---- Step 4 on the Middle Ages passage, from its checked pairs ----
+print(gen_prompts.SURFACE.split("\n\nRules")[0] + "\n")
+verified_by = defaultdict(list)
+for line in (RUNS / "synth" / "base" / "step3.jsonl").read_text(encoding="utf-8").splitlines():
+    p = json.loads(line)
+    verified_by[p["origin"]].append(p)
+surfaced_middle = steps.surface(gen, middle, verified_by[middle.pid])
+given = {schemas.norm(p["q"]) for p in verified_by[middle.pid]}
+copies = sum(schemas.norm(p["q"]) in given for p in surfaced_middle)
+print(f"  {len(verified_by[middle.pid])} checked pairs in, {len(surfaced_middle)} reversed pairs out, "
+      f"{copies} of them copies of a question it was given\n")
+for p in surfaced_middle[:6]:
+    print(f"  Q: {p['q']}\n     A: {p['a']}")
+
+%% code
+# ---- is this document typical? Step 4 over every document, replayed from the cache ----
+tot = cop = 0
+new_per_doc = []
+for pid in pids_1n:
+    if not verified_by[pid]:
+        continue
+    out4 = steps.surface(gen, P[pid], verified_by[pid])
+    given = {schemas.norm(p["q"]) for p in verified_by[pid]}
+    c = sum(schemas.norm(p["q"]) in given for p in out4)
+    tot, cop = tot + len(out4), cop + c
+    new_per_doc.append(len(out4) - c)
+print(f"  documents {len(new_per_doc)}, questions written {tot:,}, copies of a given question {cop:,} ({cop / tot:.1%})")
+print(f"  new questions {tot - cop:,}, median {int(np.median(new_per_doc))} per document")
+print(f"  the pilot, with the first instruction: 235 new of 1,335 written ({235 / 1335:.1%})")
+fig, ax = plt.subplots(figsize=(7.6, 2.8))
+ax.hist(new_per_doc, bins=np.arange(0, 32) - 0.5, color=F.C7)
+ax.set_xlim(-1, 30.5); ax.set_xlabel("new reversed questions written for one document"); ax.set_ylabel("documents")
+finish(fig, "11_reversed", f"Step 4 wrote a median of {int(np.median(new_per_doc))} new questions per document, "
+       f"and {cop / tot:.0%} of what it wrote copied a question it was given",
+       sub=f"Step 4 over every document with checked pairs, replayed from the cache, with "
+           f"{sum(x > 30 for x in new_per_doc)} documents above 30 off the chart")
+
+%% md
+**The walk-through document is the worst case.** On the Middle Ages passage, 30 of the 33 "reversed"
+questions copy a question Step 4 was given. "When did Alcuin die?" is not even a reversal, since 804 is a
+date and the instruction asks for entities. Over all 920 documents the revised instruction works far better: 2,061 of the
+7,046 questions (29.3%) are copies and 4,985 are new, a median of 4 per document. With the pilot's first
+instruction only 17.6% were new. The copies cost nothing in the end, because the dedup removes them, but they
+show that "never repeat a question" is an instruction the model follows only loosely.

@@ -1,0 +1,94 @@
+%% md
+# Part A. Ground work
+
+Part A sets up what the rest stands on: the machine and the money, the problem MeMo answers, the questions
+and passages we test on, and the one client that every model call goes through. By its end you will know
+what each model costs us, which questions are the test, and why no test answer was scored before the
+predictions were sealed.
+
+## 0 · Setup: the machine, the budget and the rules of the game
+
+**Theory.** Three limits shape every choice in this notebook, so we put them in code before building
+anything. First, money: one hard cap covers all the rented GPU time and the per-token Qwen API together,
+and a second cap covers Claude. Second, the GPU: one 48 GB card, billed by the minute, does only the work
+nothing else can do, which is training the Memory and serving it. Third, fairness: the 200 test questions
+were drawn during planning, and no answer to them was scored before our predictions were written down and
+sealed by a hash. Every paid model call is cached, so running this notebook again costs nothing.
+
+%% code
+from __future__ import annotations  # lets later cells show the package's code exactly as written
+
+# ---- run parameters ----
+SEED = 42          # every new run in the study
+SAMPLE_SEED = 0    # the seed that drew the 200 test questions during planning
+SPEND_OK = False   # False: every model answer must come from the cache, so a re-run costs nothing
+SMOKE_TEST = False # True runs the slow loops on a handful of items (never used for results)
+
+import time
+
+NB_T0 = time.time()  # when this run started: the closing counts only this run's model calls
+
+%% code
+# ---- paths, versions and the machine, measured rather than assumed ----
+import importlib.metadata as md
+import json
+import os
+import platform
+import sys
+from pathlib import Path
+
+ROOT = Path.cwd().parent
+sys.path.insert(0, str(ROOT))
+os.environ.setdefault("MPLCONFIGDIR", str(ROOT / ".cache" / "matplotlib"))
+os.environ["HF_HOME"] = str(ROOT / ".hf-home")
+os.environ["HF_HUB_OFFLINE"] = "1"
+
+import numpy as np
+import pandas as pd
+
+np.random.seed(SEED)
+print(f"  {'python':<14}{platform.python_version()}")
+for pkg in ("anthropic", "httpx", "numpy", "pandas", "matplotlib", "torch", "transformers"):
+    print(f"  {pkg:<14}{md.version(pkg)}")
+print(f"  {'machine':<14}{platform.platform()}")
+print(f"  {'project':<14}{ROOT.name}/")
+
+%% code
+# ---- the caps, and what has been spent so far, read from the two ledgers ----
+from memokit import clients, config, gpu
+
+clients.set_cache_only(not SPEND_OK)   # a request missing from the cache now stops instead of spending
+store = clients.Store()
+claude_spent = store.spent("claude")
+gpu_usd, api_usd = gpu.spent(), gpu.api_spent()
+print(f"  {'item':<34}{'spent':>10}{'cap':>10}")
+print("  " + "-" * 54)
+print(f"  {'rented GPU (an RTX A6000)':<34}{gpu_usd:>10.3f}")
+print(f"  {'per-token Qwen API':<34}{api_usd:>10.3f}")
+print(f"  {'GPU and Qwen API together':<34}{gpu_usd + api_usd:>10.3f}{config.CLOUD_TOTAL_USD:>10.2f}")
+print(f"  {'Claude (Haiku 5.5, Sonnet 5.5)':<34}{claude_spent:>10.3f}{config.CLAUDE_BUDGET_USD:>10.2f}")
+print(f"\n  every figure is in US dollars, and each cap is a hard stop enforced in memokit.clients and memokit.gpu")
+
+%% code
+# ---- plotting helpers, and the map of what we are about to build ----
+import matplotlib.pyplot as plt
+
+from memokit import figures as F
+from memokit.figures import draw_flow, finish
+
+RUNS = config.RUNS  # every model call, result file and log of this notebook lives here
+F.FIG_DIR = ROOT / "notebook" / "figures"
+course = {
+    "data": (1.2, 3.4, "A. the questions\nand the passages", "data"),
+    "rag": (3.9, 3.4, "B. retrieval\nbaselines", "code"),
+    "gen": (6.6, 3.4, "C. the Generator\nwrites reflections", "llm"),
+    "mem": (9.3, 3.4, "D. the Memory\nlearns them", "memory"),
+    "exe": (9.3, 1.4, "E. the Executive\nasks the Memory", "llm"),
+    "exp": (6.6, 1.4, "F. experiments\nE1 to E9", "output"),
+    "claims": (3.9, 1.4, "G. what the tests\nsupport", "guard"),
+}
+edges = [("data", "rag", None), ("rag", "gen", None), ("gen", "mem", "question and\nanswer pairs"),
+         ("mem", "exe", "natural\nlanguage"), ("exe", "exp", None), ("rag", "exp", None, "dashed curved"),
+         ("exp", "claims", None)]
+fig_path = draw_flow(course, edges, "00_course_map", "The notebook builds MeMo one part at a time",
+                     sub="each part runs on real data before the next part is written", size=(10.6, 4.6))

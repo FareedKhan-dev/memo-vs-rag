@@ -1,0 +1,211 @@
+%% md
+## 5 · BM25, written out
+
+**Theory.** BM25 scores a passage by the query words it contains. A word counts for more when it is rare in
+the corpus (its **idf**), and repeating it inside one passage helps less and less, a saturation set by `k1`.
+A long passage gets less credit per match than a short one, a correction set by `b`. With `N` passages, `n(t)`
+of them holding the word `t`, and `f(t, d)` its count in passage `d`:
+
+score(q, d) = Σ over query words t of idf(t) · f(t, d) · (k1 + 1) / (f(t, d) + k1 · (1 − b + b · |d| / avgdl)),
+with idf(t) = ln(1 + (N − n(t) + 0.5) / (n(t) + 0.5)).
+
+We use Lucene's defaults, `k1 = 1.2` and `b = 0.75`, and a short stop-word list so "who" and "the" never
+decide a ranking.
+
+%% code @source memokit.retrieval.bm25:STOP,tokens,BM25
+# ---- BM25 on three toy passages, one term at a time ----
+import math
+
+toy = [("d1", "Charlemagne married Fastrada in 783."), ("d2", "Fastrada was a Frankish queen."),
+       ("d3", "Charlemagne ruled the Franks and the Lombards.")]
+ix = BM25(toy)
+query = "Who did Charlemagne marry?"
+print(f"  query terms {tokens(query)}, average length {ix.avgdl:.2f} terms\n")
+for i, (pid, text) in enumerate(toy):
+    parts = []
+    for t in tokens(query):
+        f = ix.tf[i].get(t, 0)
+        if f:
+            parts.append(f"{t}: {ix.idf[t] * f * (ix.k1 + 1) / (f + ix.k1 * (1 - ix.b + ix.b * ix.len[i] / ix.avgdl)):.3f}")
+    print(f"  {pid}  {ix.score(query, i):.3f}   {', '.join(parts) or 'no query term'}")
+print(f"\n  ranking: {ix.search(query, 3)}")
+
+%% md
+**BM25 only counts shared words.** "marry" and "married" are different words to it, so the passage that
+answers the question scores only on "charlemagne": 0.453, exactly what a passage about something else scores.
+It wins the tie only because it comes first. The real test is **evidence recall at 9**: of the passages a
+question needs, the share that lands in the top 9, the depth the paper's RAG baselines read.
+
+%% code
+# ---- evidence recall at k, for BM25 over each corpus (the paper's index maps copies back to passages) ----
+from memokit.retrieval import bm25 as bm25_mod
+
+
+def entries(variant):
+    if variant == "dup1N":
+        return [(e, P[p].render()) for e, p in duplicated_index(test, 1)], dict(duplicated_index(test, 1))
+    ids = corpus(test, {"0N": 0, "1N": 1, "2N": 2}[variant])
+    return [(p, P[p].render()) for p in ids], {p: p for p in ids}
+
+
+def recall(ranked_ids, q, to_pid, k):
+    got = {to_pid[e] for e in ranked_ids[:k]}
+    return sum(p in got for p in q.evidence) / len(q.evidence)
+
+
+bm25_rank = {}
+for v in ("0N", "1N", "2N", "dup1N"):
+    ents, to_pid = entries(v)
+    ix = bm25_mod.BM25(ents)
+    bm25_rank[v] = ({q.qid: [e for e, _ in ix.search(q.question, 20)] for q in test}, to_pid)
+    r9 = np.mean([recall(bm25_rank[v][0][q.qid], q, to_pid, 9) for q in test])
+    print(f"  {v:<6}{len(ents):>6} entries   evidence recall at 9: {r9:.3f}")
+
+%% md
+BM25's top 9 hold 68.9% of the evidence at 1N, and the share falls as distractors are added: 78.0% with the
+evidence alone, 64.5% at 2N. A question with three hops needs all three passages, so a recall of 0.69 per
+passage leaves many chains with a missing link.
+
+%% code
+# ---- whole chains: how many of each question's passages BM25 puts in its top 9 at 1N, by hop count ----
+ranked, to_pid = bm25_rank["1N"]
+chain = {h: Counter() for h in (2, 3, 4)}
+for q in test:
+    got = {to_pid[e] for e in ranked[q.qid][:9]}
+    k = sum(p in got for p in q.evidence)
+    chain[q.hops]["whole chain" if k == len(q.evidence) else "none of it" if k == 0 else "part of it"] += 1
+kinds_c = ["whole chain", "part of it", "none of it"]
+for h, c in chain.items():
+    print(f"  {h} hops: " + ", ".join(f"{k} {c[k]}" for k in kinds_c) + f"  (of {sum(c.values())})")
+fig, ax = plt.subplots(figsize=(7.6, 2.4))
+for y, h in enumerate(chain):
+    left, n = 0.0, sum(chain[h].values())
+    for k, col in zip(kinds_c, (F.C3, F.C4, F.C8)):
+        share = chain[h][k] / n
+        ax.barh(y, share, left=left, color=col, height=0.55, label=k if y == 0 else None)
+        if share > 0.06:
+            ax.text(left + share / 2, y, f"{share:.0%}", ha="center", va="center", fontsize=8, color="white")
+        left += share
+ax.set_yticks(range(3), [f"{h} hops" for h in chain]); ax.invert_yaxis(); ax.set_xlim(0, 1); ax.set_xticks([])
+ax.grid(False); ax.legend(frameon=False, fontsize=8, ncol=3, loc="upper center", bbox_to_anchor=(0.5, -0.02))
+whole = {h: chain[h]["whole chain"] / sum(chain[h].values()) for h in chain}
+finish(fig, "05_chains", f"BM25's top 9 hold the whole chain for {whole[2]:.0%} of two-hop questions and "
+       f"{whole[4]:.0%} of four-hop ones", sub="the 1N corpus, each question's evidence passages against BM25's top 9")
+
+%% md
+**Per passage BM25 finds most of the evidence, and per chain it often misses a link.** Its top 9 hold the
+whole chain for 60 of the 104 two-hop questions, 12 of the 63 three-hop ones and 1 of the 33 four-hop ones. A
+missing link leaves the Executive to fill the gap from its own knowledge, which section 4 showed is thin for
+these questions.
+
+## 6 · Dense retrieval with a reranker
+
+**Theory.** Dense retrieval turns the question and every passage into vectors and ranks passages by cosine
+similarity, so "marry" can find "married". We use **Qwen3-Embedding-8B**, which reads a query with a short
+instruction in front of it and passages as they are, and takes the last token's hidden state as the vector.
+The 50 nearest passages then go to **Qwen3-Reranker-4B**, which reads the question and one passage together
+and gives the probability that the passage answers it, the probability of "yes" against "no". Both models
+need the GPU. During the pilot we ran them once for the 200 test questions and stored every ranking, so the
+single-shot RAG below runs with the GPU switched off.
+
+%% code @source memokit.retrieval.dense:QUERY_INSTRUCT,query_text,DenseIndex.search
+# ---- the instruction the embedder reads in front of every query ----
+from memokit.retrieval import dense as dense_mod
+
+print(f"  {query_text('Who did Charlemagne marry?')!r}")
+
+%% code
+# ---- evidence recall at k: BM25 against dense retrieval with the reranker ----
+dense_rank = {}
+for v in ("0N", "1N", "2N", "dup1N"):
+    hits = json.loads((RUNS / "index" / f"hits_{v}.json").read_text(encoding="utf-8"))
+    dense_rank[v] = ({q: [e for e, _ in h] for q, h in hits.items()}, entries(v)[1])
+
+ks = [1, 2, 3, 4, 5, 7, 9]   # the dense rankings were stored to depth 9, the depth single-shot RAG reads
+print(f"  {'corpus':<8}{'method':<8}" + "".join(f"{'@' + str(k):>7}" for k in ks))
+print("  " + "-" * (16 + 7 * len(ks)))
+curves = {}
+for v in ("0N", "1N", "2N", "dup1N"):
+    for name, rank in (("BM25", bm25_rank), ("dense", dense_rank)):
+        ranked, to_pid = rank[v]
+        curves[(v, name)] = [np.mean([recall(ranked[q.qid], q, to_pid, k) for q in test]) for k in ks]
+        print(f"  {v:<8}{name:<8}" + "".join(f"{x:>7.3f}" for x in curves[(v, name)]))
+
+%% code
+# ---- recall curves at the paper's setting (1N), and what noise does at depth 9 ----
+fig, axes = plt.subplots(1, 2, figsize=(10.4, 3.4))
+ax = axes[0]
+for name, c in (("BM25", F.C2), ("dense", F.C1)):
+    ax.plot(ks, curves[("1N", name)], marker="o", ms=4, color=c, label=name)
+ax.set_xlabel("passages read (k)"); ax.set_ylabel("evidence recall at k")
+ax.set_title("1N corpus: share of evidence in the top k", loc="left", fontsize=8.5, color=F.INK2)
+ax.legend()
+ax = axes[1]
+vs = ["0N", "1N", "2N", "dup1N"]
+for j, (name, c) in enumerate((("BM25", F.C2), ("dense", F.C1))):
+    vals = [curves[(v, name)][-1] for v in vs]
+    ax.bar(np.arange(4) + (j - 0.5) * 0.36, vals, width=0.36, color=c, label=name)
+    for x, val in zip(np.arange(4) + (j - 0.5) * 0.36, vals):
+        ax.text(x, val + 0.01, f"{val:.2f}", ha="center", fontsize=7.5)
+ax.set_xticks(range(4), ["0N", "1N", "2N", "paper's\n1N index"])
+ax.set_ylim(0, 1.08); ax.set_ylabel("evidence recall at 9")
+ax.set_title("recall at depth 9 as noise grows", loc="left", fontsize=8.5, color=F.INK2)
+finish(fig, "06_recall",
+       f"At depth 9 the dense retriever finds {curves[('1N', 'dense')][-1]:.0%} of the evidence at 1N, "
+       f"BM25 {curves[('1N', 'BM25')][-1]:.0%}",
+       sub="evidence recall: of the passages a question needs, the share in the top k; 200 test questions, "
+           "rankings stored during the pilot")
+
+%% md
+**The dense retriever finds more of the evidence at every depth and every noise level.** At 1N its top 9 hold
+87.0% of the evidence passages, against 68.9% for BM25. The paper's index with its copies costs it recall,
+83.5% against 87.0%, because copies of one passage take slots another passage could fill. Even this retriever
+misses 13% of the evidence at 1N, and a chain with a missing passage starts with a broken link.
+
+%% md
+## 7 · Single-shot RAG across corpora
+
+**Theory.** Single-shot RAG is the paper's retrieval baseline: retrieve the top 9 passages for the whole
+question once, put them in front of the Executive, and ask. It is one call, and it reads the same prompt as
+perfect retrieval, only with retrieved passages instead of the evidence. Running it on 0N, 1N and 2N shows
+what distractors cost a retriever, and running it on the paper's index with its copies shows what those cost.
+
+%% code
+# ---- single-shot RAG with Haiku over each corpus ----
+rag = ["bm25-haiku-0N", "bm25-haiku-1N", "bm25-haiku-2N", "bm25-haiku-dup1N",
+       "dense-haiku-0N", "dense-haiku-1N", "dense-haiku-2N", "dense-haiku-dup1N"]
+rag_card = scorecard(rag)
+show(rag_card)
+
+%% code
+# ---- paired differences: noise, and the paper's index against ours ----
+qids = [q.qid for q in test]
+
+
+def paired(a, b):
+    x = results(a).set_index("qid").loc[qids].em.tolist()
+    y = results(b).set_index("qid").loc[qids].em.tolist()
+    return evaluate.paired_bootstrap(x, y), evaluate.mcnemar_exact(x, y)
+
+
+print(f"  {'contrast':<44}{'EM diff':>9}{'95% interval':>20}{'McNemar p':>11}")
+print("  " + "-" * 84)
+for a, b in (("dense-haiku-0N", "dense-haiku-1N"), ("dense-haiku-1N", "dense-haiku-2N"),
+             ("dense-haiku-dup1N", "dense-haiku-1N"), ("bm25-haiku-0N", "bm25-haiku-1N"),
+             ("bm25-haiku-1N", "bm25-haiku-2N"), ("dense-haiku-1N", "bm25-haiku-1N")):
+    c, m = paired(a, b)
+    label, interval = f"{a} minus {b}", f"[{c['low']:+.3f}, {c['high']:+.3f}]"
+    print(f"  {label:<44}{c['diff']:>+9.3f}{interval:>20}{m['p']:>11.3f}")
+
+%% md
+**Dense RAG beats BM25 by 9 points of EM at 1N** (0.365 against 0.275), and the paired test agrees: +0.090,
+interval [+0.035, +0.145], McNemar p = 0.003. Everything else here is small. Dense RAG loses 0.045 from 0N
+to 1N, an interval that just touches zero, and then scores 0.025 more at 2N than at 1N. **The paper's index
+with its copies did not hurt dense RAG**: it scored 0.040 higher than our clean index. Recall moved the other
+way (83.5% against 87.0%), so the change came from the reader: the retriever did slightly worse on the
+copied index. Haiku runs at its own
+sampling, so two runs of one system differ, and these gaps sit below the 10 points that 200 questions can
+resolve. We report them as unresolved, and we keep the clean index as the main one, because it holds each
+passage once. One more number to carry forward: **single-shot dense RAG at 1N scores 0.365 EM and 0.590 by the
+judge**, the baseline MeMo meets in Part F.
+

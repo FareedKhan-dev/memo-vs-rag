@@ -1,0 +1,154 @@
+[
+  {
+    "model": "qwen/qwen3.7-flash",
+    "probe": "plain",
+    "ok": true,
+    "status": 200,
+    "text": "Paris",
+    "error": "",
+    "prompt_tokens": 21,
+    "completion_tokens": 150,
+    "reasoning_chars": 492,
+    "latency_s": 5.2,
+    "cost_usd": 2.16e-05,
+    "stop": "stop"
+  },
+  {
+    "model": "qwen/qwen3.7-flash",
+    "probe": "chat_template_kwargs.enable_thinking=false",
+    "ok": true,
+    "status": 200,
+    "text": "Paris",
+    "error": "",
+    "prompt_tokens": 21,
+    "completion_tokens": 153,
+    "reasoning_chars": 510,
+    "latency_s": 3.17,
+    "cost_usd": 2.21e-05,
+    "stop": "stop"
+  },
+  {
+    "model": "qwen/qwen3.7-flash",
+    "probe": "enable_thinking=false",
+    "ok": true,
+    "status": 200,
+    "text": "Paris",
+    "error": "",
+    "prompt_tokens": 21,
+    "completion_tokens": 153,
+    "reasoning_chars": 509,
+    "latency_s": 3.03,
+    "cost_usd": 2.21e-05,
+    "stop": "stop"
+  },
+  {
+    "model": "qwen/qwen3.7-flash",
+    "probe": "json_mode",
+    "ok": true,
+    "status": 200,
+    "text": "{\"capital\": \"Paris\"}",
+    "error": "",
+    "prompt_tokens": 29,
+    "completion_tokens": 239,
+    "reasoning_chars": 910,
+    "latency_s": 4.27,
+    "cost_usd": 3.43e-05,
+    "stop": "stop",
+    "parsed": {
+      "capital": "Paris"
+    }
+  },
+  {
+    "model": "Qwen/Qwen3-32B",
+    "probe": "plain",
+    "ok": true,
+    "status": 200,
+    "text": "Paris",
+    "error": "",
+    "prompt_tokens": 20,
+    "completion_tokens": 174,
+    "reasoning_chars": 766,
+    "latency_s": 12.27,
+    "cost_usd": 5.13e-05,
+    "stop": "stop"
+  },
+  {
+    "model": "Qwen/Qwen3-32B",
+    "probe": "chat_template_kwargs.enable_thinking=false",
+    "ok": true,
+    "status": 200,
+    "text": "Paris",
+    "error": "",
+    "prompt_tokens": 20,
+    "completion_tokens": 111,
+    "reasoning_chars": 453,
+    "latency_s": 5.25,
+    "cost_usd": 3.33e-05,
+    "stop": "stop"
+  },
+  {
+    "model": "Qwen/Qwen3-32B",
+    "probe": "enable_thinking=false",
+    "ok": true,
+    "status": 200,
+    "text": "Paris",
+    "error": "",
+    "prompt_tokens": 20,
+    "completion_tokens": 180,
+    "reasoning_chars": 785,
+    "latency_s": 9.11,
+    "cost_usd": 5.3e-05,
+    "stop": "stop"
+  },
+  {
+    "model": "Qwen/Qwen3-32B",
+    "probe": "json_mode",
+    "ok": true,
+    "status": 200,
+    "text": "{\"capital\": \"Paris\"}",
+    "error": "",
+    "prompt_tokens": 25,
+    "completion_tokens": 199,
+    "reasoning_chars": 866,
+    "latency_s": 9.01,
+    "cost_usd": 5.89e-05,
+    "stop": "stop",
+    "parsed": {
+      "capital": "Paris"
+    }
+  },
+  {
+    "model": "claude-sonnet-5-5",
+    "probe": "structured_output",
+    "ok": true,
+    "status": 200,
+    "text": "{\"capital\": \"Paris\"}",
+    "error": "",
+    "prompt_tokens": 227,
+    "completion_tokens": 12,
+    "reasoning_chars": 0,
+    "latency_s": 1.99,
+    "cost_usd": 0.000574,
+    "stop": "end_turn",
+    "parsed": {
+      "capital": "Paris"
+    }
+  },
+  {
+    "model": "claude-haiku-5-5",
+    "probe": "structured_output",
+    "ok": true,
+    "status": 200,
+    "text": "{\"capital\": \"Paris\"}",
+    "error": "",
+    "prompt_tokens": 227,
+    "completion_tokens": 12,
+    "reasoning_chars": 0,
+    "latency_s": 2.25,
+    "cost_usd": 2.87e-05,
+    "stop": "end_turn",
+    "parsed": {
+      "capital": "Paris"
+    }
+  }
+]

@@ -1,0 +1,133 @@
+%% md
+**Part A, in short.** We have a budget held in code, the paper's own numbers to measure against, predictions
+sealed before any test answer, 200 test questions with three corpora around them, and one client that
+caches, prices and caps every model call. Next we build the baselines MeMo has to beat.
+
+# Part B. Baselines first
+
+Before building anything new, we measure what simpler systems already do on the same 200 questions with the
+same Executive. Two bounds come first: the Executive with no help at all, and the Executive handed exactly the
+right passages. Then retrieval, written from scratch: BM25, then dense retrieval with a reranker.
+
+## 4 · The floor and the ceiling: no context, perfect retrieval, and the whole group
+
+**Theory.** The **floor** is the Executive answering from its own knowledge. MuSiQue is built from Wikipedia,
+which every large model has read, so the floor measures how much of the test the model knows already. The
+**ceiling** hands the Executive the question's evidence passages and nothing else, so no retriever or memory
+working through the same Executive can do better on average. The **group in context** hands it the
+question's whole Step 5 group, its evidence plus its own distractors. That is everything the paper's
+per-question grouping tells the Generator, so it bounds what that grouping could leak into a Memory.
+
+All three are a single call each. The prompts are short and ask for the shortest answer that settles the
+question, because MuSiQue answers are names, dates and short phrases:
+
+%% code @source memokit.executive.protocol:run_direct,run_read
+# ---- the instructions the Executive gets for these single calls ----
+from memokit.executive import prompts
+
+print("  DIRECT  " + prompts.DIRECT.replace("\n", "\n          "))
+print("\n  READ    " + prompts.READ.replace("\n", "\n          "))
+
+%% md
+Every system in this notebook is scored the same way, and this small scorecard reads its saved answers.
+**Exact match (EM)** counts an answer right only when it equals a gold answer or one of its aliases after
+MuSiQue's normalisation (lower case, no articles or punctuation). **F1** gives partial credit for shared
+words. The **judge** is Claude Haiku 5.5 reading the question, the gold answers and the prediction, and
+saying whether they mean the same. EM decides every comparison we sealed. The judge is printed beside it,
+because the paper's own numbers are judge scores.
+
+%% code @source memokit.evaluate:normalize,em,f1
+# ---- one scorecard for every system: EM with its 95% interval, F1, judge, failures, calls and cost ----
+import string  # the scorer's punctuation list
+
+from memokit import evaluate, experiments
+
+EVAL = RUNS / "eval"
+JUDGE = json.loads((EVAL / "judge.json").read_text(encoding="utf-8"))
+
+
+def results(tag):
+    """One system's saved answers as a table, one row per question, with the judge's verdict."""
+    rows = experiments.load(tag, EVAL)
+    return pd.DataFrame([{"qid": r["qid"], "hops": r["hops"], "em": float(r["em"]), "f1": float(r["f1"]),
+                          "judge": JUDGE.get(f"{tag}|{r['qid']}"), "usd": r["meter"]["usd"],
+                          "calls": sum(r["meter"]["calls"].values()), "failed": bool(r.get("failed")),
+                          "answer": r["answer"], "gold": r["golds"][0]} for r in rows])
+
+
+def scorecard(tags):
+    out = []
+    for t in tags:
+        d = results(t)
+        ci = evaluate.paired_bootstrap(d.em.tolist(), [0.0] * len(d))  # against zeros: the interval of the mean
+        out.append({"system": t, "n": len(d), "EM": d.em.mean(), "EM low": ci["low"], "EM high": ci["high"],
+                    "F1": d.f1.mean(), "judge": d.judge.dropna().astype(float).mean(),
+                    "failed": int(d.failed.sum()), "calls": d.calls.mean(), "USD/answer": d.usd.mean()})
+    return pd.DataFrame(out).set_index("system")
+
+
+fmt = {"EM": "{:.3f}", "EM low": "{:.3f}", "EM high": "{:.3f}", "F1": "{:.3f}", "judge": "{:.3f}",
+       "calls": "{:.1f}", "USD/answer": "{:.5f}"}
+
+
+def show(card):
+    print(card.to_string(formatters={k: v.format for k, v in fmt.items() if k in card}))
+
+
+print(f"  {'pred':<22}{'gold':<22}{'EM':>4}{'F1':>7}")
+for pred, gold in (("Keturah", "Keturah"), ("The Medieval Latin", "Medieval Latin"), ("in 1990", "1990"),
+                   ("Charlemagne's wife", "Fastrada")):
+    print(f"  {pred:<22}{gold:<22}{em(pred, [gold]):>4.0f}{f1(pred, [gold]):>7.2f}")
+
+%% code
+# ---- the floor, the ceiling and the leak bound, on all 200 test questions ----
+card = scorecard(["direct-haiku", "perfect-haiku", "group-haiku"])
+show(card)
+by_hop = pd.DataFrame({t: results(t).groupby("hops").em.mean() for t in card.index}).T
+print("\n  EM by hop count")
+print(by_hop.to_string(float_format=lambda x: f"{x:.3f}"))
+
+%% md
+**Haiku knows little of MuSiQue on its own.** With no context it answers 5.5% of the questions exactly, and
+19.5% by the judge. By the judge that sits close to the paper's Qwen Executive (17.03%) and far below its
+Gemini Executive (41.80%), so almost everything a system scores above this floor comes from its passages or
+its Memory. Haiku's own prior adds little. **The ceiling is far from 1.0**: handed exactly the evidence, Haiku
+reaches 0.470 EM and 0.755 by the judge. **The whole group is no better than its evidence**: it scores 0.440,
+and on four-hop questions the extra distractors cost it 18 points (0.242 against 0.424). Whatever the
+per-question groups leak into a Memory, a reader handed those same passages does not beat the ceiling.
+
+%% code
+# ---- where EM and the judge disagree, read one by one ----
+d = results("perfect-haiku")
+gap = d[(d.em == 0) & (d.judge == True)]
+print(f"  perfect retrieval: EM says wrong but the judge says right on {len(gap)} of {len(d)} questions\n")
+for _, r in gap.head(8).iterrows():
+    print(f"  pred {r.answer[:44]!r:<48} gold {r.gold!r}")
+strict = d[(d.em == 1) & (d.judge == False)]
+print(f"\n  and the other way round (EM right, judge wrong): {len(strict)}")
+
+%% md
+**EM is strict and the judge is lenient.** On perfect retrieval, 57 of the 200 answers fail EM and pass the
+judge, and none goes the other way. Most of the 57 are the right answer in a fuller form ("Charles University
+in Prague" for "Charles University"). A few are wrong: the judge accepted "Chuck Norris" for "Cordell
+Walker", the actor for the character he played. That is why EM decides every comparison we sealed, why the
+judge's verdicts are read by hand in section 29, and why only judge scores are ever set beside the paper's.
+
+%% code
+# ---- the floor and the ceiling by hop count ----
+fig, ax = plt.subplots(figsize=(8.6, 3.4))
+xs = np.arange(3)
+for i, (t, c, lab) in enumerate((("direct-haiku", F.MUTED, "no context"), ("group-haiku", F.C4, "group in context"),
+                                 ("perfect-haiku", F.C3, "perfect retrieval"))):
+    vals = by_hop.loc[t].values
+    ax.bar(xs + (i - 1) * 0.26, vals, width=0.26, color=c, label=lab)
+    for x, v in zip(xs + (i - 1) * 0.26, vals):
+        ax.text(x, v + 0.01, f"{v:.2f}", ha="center", fontsize=7.5)
+ax.set_xticks(xs, [f"{h} hops" for h in (2, 3, 4)])
+ax.set_ylabel("exact match")
+ax.set_ylim(0, 0.64)
+ax.legend(loc="upper right", ncol=3, fontsize=8)
+finish(fig, "04_floor_ceiling",
+       f"Handed the right passages, Haiku reaches EM {card.loc['perfect-haiku', 'EM']:.2f}; alone it reaches "
+       f"{card.loc['direct-haiku', 'EM']:.3f}",
+       sub="the same 200 test questions; no context, the question's whole Step 5 group, and its evidence passages alone")

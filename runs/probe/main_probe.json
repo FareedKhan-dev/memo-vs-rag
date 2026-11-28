@@ -1,0 +1,2520 @@
+{
+ "summary": {
+  "known_f1": 0.986,
+  "known_n": 100,
+  "paraphrase_f1": 0.819,
+  "paraphrase_n": 100,
+  "paraphrase_f1_same_items_known": 0.986,
+  "by_step": {
+   "1a": {
+    "known_f1": 1.0,
+    "paraphrase_f1": 0.849
+   },
+   "1b": {
+    "known_f1": 1.0,
+    "paraphrase_f1": 0.821
+   },
+   "2": {
+    "known_f1": 0.985,
+    "paraphrase_f1": 0.713
+   },
+   "4": {
+    "known_f1": 0.95,
+    "paraphrase_f1": 0.894
+   },
+   "5": {
+    "known_f1": 0.996,
+    "paraphrase_f1": 0.817
+   }
+  },
+  "reverse_f1": 0.526,
+  "reverse_n": 40,
+  "reverse_f1_covered": 0.733,
+  "reverse_covered_n": 15,
+  "reverse_f1_uncovered": 0.402,
+  "reverse_uncovered_n": 25,
+  "known_said_unknown": 0,
+  "paraphrase_said_unknown": 0,
+  "unseen_said_unknown": 1,
+  "unseen_n": 40
+ },
+ "detail": {
+  "known": [
+   {
+    "q": "What was the name of the operation launched by France in northern Mali on 11 January 2013?",
+    "a": "Operation Serval",
+    "step": "1a",
+    "origin": "p5f01f92ad6",
+    "sources": [
+     "p5f01f92ad6"
+    ],
+    "support": 1.0,
+    "answer": "Operation Serval",
+    "f1": 1.0
+   },
+   {
+    "q": "Which other international cup is associated with the Premier League?",
+    "a": "The Premier League is associated with the UEFA Europa League as an international cup competition.",
+    "step": "1a",
+    "origin": "p39643bfa2f",
+    "sources": [
+     "p39643bfa2f"
+    ],
+    "rewritten": 1,
+    "support": 0.778,
+    "answer": "The Premier League is associated with the UEFA Europa League as an international cup competition.",
+    "f1": 1.0
+   },
+   {
+    "q": "What is ISO 3166-2:CV?",
+    "a": "The entry for Cabo Verde in ISO 3166-2",
+    "step": "1a",
+    "origin": "p9f6a535d35",
+    "sources": [
+     "p9f6a535d35"
+    ],
+    "support": 1.0,
+    "answer": "The entry for Cabo Verde in ISO 3166-2",
+    "f1": 1.0
+   },
+   {
+    "q": "Where did Florimond Claude, Comte de Mercy-Argenteau serve as Austrian minister at the court of Catherine the Great?",
+    "a": "St. Petersburg",
+    "step": "1a",
+    "origin": "p44ad37ddd2",
+    "sources": [
+     "p44ad37ddd2"
+    ],
+    "support": 1.0,
+    "answer": "St. Petersburg",
+    "f1": 1.0
+   },
+   {
+    "q": "Who plays Barney Stinson in How I Met Your Mother?",
+    "a": "Neil Patrick Harris",
+    "step": "1a",
+    "origin": "p10d8fd0d53",
+    "sources": [
+     "p10d8fd0d53"
+    ],
+    "support": 1.0,
+    "answer": "Neil Patrick Harris",
+    "f1": 1.0
+   },
+   {
+    "q": "In the video game 'Batman: Arkham City', how did Bruce Wayne obtain his equipment while imprisoned in Arkham City?",
+    "a": "Via an airdrop from Alfred Pennyworth",
+    "step": "1a",
+    "origin": "p29f092d635",
+    "sources": [
+     "p29f092d635"
+    ],
+    "rewritten": 3,
+    "support": 1.0,
+    "answer": "Via an airdrop from Alfred Pennyworth",
+    "f1": 1.0
+   },
+   {
+    "q": "What do advocates argue that safari hunters allow for in Tanzania?",
+    "a": "Anti-poaching activities and revenue for local communities",
+    "step": "1a",
+    "origin": "p2ddc3554f4",
+    "sources": [
+     "p2ddc3554f4"
+    ],
+    "support": 1.0,
+    "answer": "Anti-poaching activities and revenue for local communities",
+    "f1": 1.0
+   },
+   {
+    "q": "Where was Arthur Rupert Dickey born?",
+    "a": "Amherst, Nova Scotia",
+    "step": "1a",
+    "origin": "p38e9a50db2",
+    "sources": [
+     "p38e9a50db2"
+    ],
+    "support": 1.0,
+    "answer": "Amherst, Nova Scotia",
+    "f1": 1.0
+   },
+   {
+    "q": "In which regions does Cargo Records distribute musical recordings?",
+    "a": "United Kingdom and Europe",
+    "step": "1a",
+    "origin": "pe046c74057",
+    "sources": [
+     "pe046c74057"
+    ],
+    "support": 1.0,
+    "answer": "United Kingdom and Europe",
+    "f1": 1.0
+   },
+   {
+    "q": "What historical event did Rubén Jaramillo Méndez participate in?",
+    "a": "the Mexican Revolution",
+    "step": "1a",
+    "origin": "p1f9a874af4",
+    "sources": [
+     "p1f9a874af4"
+    ],
+    "support": 1.0,
+    "answer": "the Mexican Revolution",
+    "f1": 1.0
+   },
+   {
+    "q": "What political party was John C. Petersen affiliated with when he was first elected to the Wisconsin State Assembly?",
+    "a": "Greenbacker",
+    "step": "1a",
+    "origin": "pa772d74399",
+    "sources": [
+     "pa772d74399"
+    ],
+    "support": 1.0,
+    "answer": "Greenbacker",
+    "f1": 1.0
+   },
+   {
+    "q": "Where does the annual canoe race on the Beaurivage River begin?",
+    "a": "Saint-Patrice-de-Beaurivage, Quebec",
+    "step": "1a",
+    "origin": "p466c96bffe",
+    "sources": [
+     "p466c96bffe"
+    ],
+    "support": 1.0,
+    "answer": "Saint-Patrice-de-Beaurivage, Quebec",
+    "f1": 1.0
+   },
+   {
+    "q": "What role did Robert Walmsley hold for three years as Assistant Chief of the Defence Staff for Communications, Command, Control and Information Systems in his naval career?",
+    "a": "Assistant Chief of the Defence Staff for Communications, Command, Control and Information Systems",
+    "step": "1a",
+    "origin": "p72dd0f12c3",
+    "sources": [
+     "p72dd0f12c3"
+    ],
+    "rewritten": 1,
+    "support": 1.0,
+    "answer": "Assistant Chief of the Defence Staff for Communications, Command, Control and Information Systems",
+    "f1": 1.0
+   },
+   {
+    "q": "What Academy Awards did My Fair Lady win?",
+    "a": "Best Picture, Best Actor, and Best Director",
+    "step": "1a",
+    "origin": "p9e24e722c0",
+    "sources": [
+     "p9e24e722c0"
+    ],
+    "support": 1.0,
+    "answer": "Best Picture, Best Actor, and Best Director",
+    "f1": 1.0
+   },
+   {
+    "q": "Have Mizraab gained significant radio or music video airplay?",
+    "a": "No",
+    "step": "1a",
+    "origin": "p37d0bceaf7",
+    "sources": [
+     "p37d0bceaf7"
+    ],
+    "support": 0.0,
+    "answer": "No",
+    "f1": 1.0
+   },
+   {
+    "q": "What percentage of India's population is made up of the six major faiths according to the 2011 Census?",
+    "a": "Over 99.4%",
+    "step": "1a",
+    "origin": "p3d8bc491f4",
+    "sources": [
+     "p3d8bc491f4"
+    ],
+    "support": 1.0,
+    "answer": "Over 99.4%",
+    "f1": 1.0
+   },
+   {
+    "q": "What can FDA do under the ADAPT Act for antibiotics and antifungals treating life-threatening infections?",
+    "a": "Approve based on smaller clinical trials",
+    "step": "1a",
+    "origin": "pb1a1b2d4f9",
+    "sources": [
+     "pb1a1b2d4f9"
+    ],
+    "rewritten": 1,
+    "support": 1.0,
+    "answer": "Approve based on smaller clinical trials",
+    "f1": 1.0
+   },
+   {
+    "q": "When was the fourth season of Grace and Frankie released on Netflix?",
+    "a": "January 19, 2018",
+    "step": "1a",
+    "origin": "pfce72c4cc8",
+    "sources": [
+     "pfce72c4cc8"
+    ],
+    "rewritten": 1,
+    "support": 1.0,
+    "answer": "January 19, 2018",
+    "f1": 1.0
+   },
+   {
+    "q": "What is the date range during which How I Met Your Mother originally aired on CBS?",
+    "a": "September 19, 2005 to March 31, 2014",
+    "step": "1a",
+    "origin": "p43d21f8f6b",
+    "sources": [
+     "p43d21f8f6b"
+    ],
+    "support": 1.0,
+    "answer": "September 19, 2005 to March 31, 2014",
+    "f1": 1.0
+   },
+   {
+    "q": "As of which iPod models was the FireWire charging ability removed?",
+    "a": "Second-generation iPod Touch and the fourth-generation iPod Nano",
+    "step": "1a",
+    "origin": "pc519257a74",
+    "sources": [
+     "pc519257a74"
+    ],
+    "support": 1.0,
+    "answer": "Second-generation iPod Touch and the fourth-generation iPod Nano",
+    "f1": 1.0
+   },
+   {
+    "q": "What did Merseburg become part of in 1815?",
+    "a": "the Prussian Province of Saxony",
+    "step": "1b",
+    "origin": "p82496c5541",
+    "sources": [
+     "p82496c5541"
+    ],
+    "support": 1.0,
+    "answer": "the Prussian Province of Saxony",
+    "f1": 1.0
+   },
+   {
+    "q": "Which album is 'Still Swingin' the first single from?",
+    "a": "'Still Swingin' is the first single from the album 'The Connection' by the American rock band Papa Roach.",
+    "step": "1b",
+    "origin": "peeb856d938",
+    "sources": [
+     "peeb856d938"
+    ],
+    "rewritten": 1,
+    "support": 1.0,
+    "answer": "'Still Swingin' is the first single from the album 'The Connection' by the American rock band Papa Roach.",
+    "f1": 1.0
+   },
+   {
+    "q": "What was Genndy Tartakovsky's role in Samurai Jack season 5?",
+    "a": "Genndy Tartakovsky's role in Samurai Jack season 5 was as a director, writer, and storyboarder",
+    "step": "1b",
+    "origin": "p7f2620d331",
+    "sources": [
+     "p7f2620d331"
+    ],
+    "rewritten": 1,
+    "support": 0.818,
+    "answer": "Genndy Tartakovsky's role in Samurai Jack season 5 was as a director, writer, and storyboarder",
+    "f1": 1.0
+   },
+   {
+    "q": "Who is Coyote's father in the show Grace and Frankie?",
+    "a": "Sol is Coyote's father in the show Grace and Frankie.",
+    "step": "1b",
+    "origin": "p4ed7e4185b",
+    "sources": [
+     "p4ed7e4185b"
+    ],
+    "rewritten": 1,
+    "support": 0.714,
+    "answer": "Sol is Coyote's father in the show Grace and Frankie.",
+    "f1": 1.0
+   },
+   {
+    "q": "What was the name of the person who gave powerful aid to the finance ministers Loménie de Brienne and Necker during the turbulent years that led up to the French Revolution?",
+    "a": "Florimond Claude, Comte de Mercy-Argenteau",
+    "step": "1b",
+    "origin": "p44ad37ddd2",
+    "sources": [
+     "p44ad37ddd2"
+    ],
+    "rewritten": 1,
+    "support": 1.0,
+    "answer": "Florimond Claude, Comte de Mercy-Argenteau",
+    "f1": 1.0
+   },
+   {
+    "q": "Who was the predecessor of Philip III of Spain as King of Spain?",
+    "a": "Philip II and I",
+    "step": "1b",
+    "origin": "p4f549f7c24",
+    "sources": [
+     "p4f549f7c24"
+    ],
+    "support": 1.0,
+    "answer": "Philip II and I",
+    "f1": 1.0
+   },
+   {
+    "q": "What countries does Myanmar border?",
+    "a": "China, India, Bangladesh, Thailand and Laos",
+    "step": "1b",
+    "origin": "p776fd1e900",
+    "sources": [
+     "p776fd1e900"
+    ],
+    "support": 1.0,
+    "answer": "China, India, Bangladesh, Thailand and Laos",
+    "f1": 1.0
+   },
+   {
+    "q": "What year did Mexico gain independence from Spain?",
+    "a": "Mexico gained independence from Spain in 1821, just before 1820.",
+    "step": "1b",
+    "origin": "p0386cdae4f",
+    "sources": [
+     "p0386cdae4f"
+    ],
+    "rewritten": 1,
+    "support": 0.875,
+    "answer": "Mexico gained independence from Spain in 1821, just before 1820.",
+    "f1": 1.0
+   },
+   {
+    "q": "What is the capital of Aqqala County?",
+    "a": "The capital of Aqqala County is Aqqala.",
+    "step": "1b",
+    "origin": "p16c7937c5d",
+    "sources": [
+     "p16c7937c5d"
+    ],
+    "rewritten": 1,
+    "support": 1.0,
+    "answer": "The capital of Aqqala County is Aqqala.",
+    "f1": 1.0
+   },
+   {
+    "q": "How many Muslims are projected to live in India by 2050 according to the Pew Research Centre study?",
+    "a": "311 million",
+    "step": "1b",
+    "origin": "p774d7a45cd",
+    "sources": [
+     "p774d7a45cd"
+    ],
+    "support": 1.0,
+    "answer": "311 million",
+    "f1": 1.0
+   },
+   {
+    "q": "What was Sebastian Cabot's mother's nationality?",
+    "a": "Venetian",
+    "step": "1b",
+    "origin": "p4c25ce7897",
+    "sources": [
+     "p4c25ce7897"
+    ],
+    "support": 1.0,
+    "answer": "Venetian",
+    "f1": 1.0
+   },
+   {
+    "q": "What is the full title of the book by Min Zhou and Carl L. Bankston III that is one of the most influential books on the Vietnamese American experience?",
+    "a": "Growing Up American: How Vietnamese Children Adapt to Life in the United States",
+    "step": "1b",
+    "origin": "pf012055a01",
+    "sources": [
+     "pf012055a01"
+    ],
+    "support": 1.0,
+    "answer": "Growing Up American: How Vietnamese Children Adapt to Life in the United States",
+    "f1": 1.0
+   },
+   {
+    "q": "What was Laura Hope Crews' career transition in the 1930s?",
+    "a": "From stage actress to character actress in motion pictures",
+    "step": "1b",
+    "origin": "p4240168b28",
+    "sources": [
+     "p4240168b28"
+    ],
+    "support": 1.0,
+    "answer": "From stage actress to character actress in motion pictures",
+    "f1": 1.0
+   },
+   {
+    "q": "Why did Noktu offer to release Mütiilation and Les Légions Noires material?",
+    "a": "Noktu offered to release Mütiilation and Les Légions Noires material because no one else would release their material at the time, and the bands wanted some official releases.",
+    "step": "1b",
+    "origin": "p13e4299590",
+    "sources": [
+     "p13e4299590"
+    ],
+    "rewritten": 2,
+    "support": 1.0,
+    "answer": "Noktu offered to release Mütiilation and Les Légions Noires material because no one else would release their material at the time, and the bands wanted some official releases.",
+    "f1": 1.0
+   },
+   {
+    "q": "What problem did the inefficient system of shipping grain through the East China Sea or inland canals cause?",
+    "a": "The inefficient system of shipping grain through the East China Sea or inland canals necessitated transferring grain onto several different barge types in the process.",
+    "step": "1b",
+    "origin": "p6660ada0f8",
+    "sources": [
+     "p6660ada0f8"
+    ],
+    "support": 1.0,
+    "answer": "The inefficient system of shipping grain through the East China Sea or inland canals necessitated transferring grain onto several different barge types in the process.",
+    "f1": 1.0
+   },
+   {
+    "q": "Which company produced the thirteenth season of Grey's Anatomy in association with ShondaLand Production Company and The Mark Gordon Company?",
+    "a": "ABC Studios produced the thirteenth season of Grey's Anatomy in association with ShondaLand Production Company and The Mark Gordon Company.",
+    "step": "1b",
+    "origin": "p73ee537ef9",
+    "sources": [
+     "p73ee537ef9"
+    ],
+    "rewritten": 1,
+    "support": 1.0,
+    "answer": "ABC Studios produced the thirteenth season of Grey's Anatomy in association with ShondaLand Production Company and The Mark Gordon Company.",
+    "f1": 1.0
+   },
+   {
+    "q": "When did Beverly Hills, 90210, a TV show produced by Aaron Spelling, air?",
+    "a": "1990–2000",
+    "step": "1b",
+    "origin": "p65f0effb9f",
+    "sources": [
+     "p65f0effb9f"
+    ],
+    "rewritten": 3,
+    "support": 1.0,
+    "answer": "1990–2000",
+    "f1": 1.0
+   },
+   {
+    "q": "In which year did the single 'Too Late for Goodbyes' reach No. 6 in the UK Singles Chart?",
+    "a": "1984",
+    "step": "1b",
+    "origin": "pe75191f9ef",
+    "sources": [
+     "pe75191f9ef"
+    ],
+    "rewritten": 1,
+    "support": 1.0,
+    "answer": "1984",
+    "f1": 1.0
+   },
+   {
+    "q": "What was the ideological stance of The North Star, an anti-slavery newspaper published by Frederick Douglass?",
+    "a": "anti-slavery",
+    "step": "1b",
+    "origin": "pe94ed66d26",
+    "sources": [
+     "pe94ed66d26"
+    ],
+    "rewritten": 1,
+    "support": 1.0,
+    "answer": "anti-slavery",
+    "f1": 1.0
+   },
+   {
+    "q": "Who announced the end of conscription in the context of the End Conscription Campaign?",
+    "a": "Minister of Defence Kobie Coetsee",
+    "step": "1b",
+    "origin": "pf2952127ea",
+    "sources": [
+     "pf2952127ea"
+    ],
+    "rewritten": 1,
+    "support": 1.0,
+    "answer": "Minister of Defence Kobie Coetsee",
+    "f1": 1.0
+   },
+   {
+    "q": "Who was the Speaker of the United States House of Representatives in 1998 before announcing his resignation, and who eventually became Speaker after the 1998 resignation?",
+    "a": "Newt Gingrich was the Speaker of the United States House of Representatives in 1998 before announcing his resignation, and Dennis Hastert eventually became Speaker after the 1998 resignation.",
+    "step": "2",
+    "origin": "p4f8390799b",
+    "sources": [
+     "p4f8390799b"
+    ],
+    "support": 0.895,
+    "answer": "Newt Gingrich was the Speaker of the United States House of Representatives in 1998 before announcing his resignation, and Dennis Hastert eventually became Speaker after the 1998 resignation.",
+    "f1": 1.0
+   },
+   {
+    "q": "Who was the director of the Los Alamos Laboratory during the Manhattan Project, and what was its role?",
+    "a": "Nuclear physicist Robert Oppenheimer was the director of the Los Alamos Laboratory during the Manhattan Project. The laboratory was responsible for designing the actual bombs.",
+    "step": "2",
+    "origin": "p6392166711",
+    "sources": [
+     "p6392166711"
+    ],
+    "support": 0.875,
+    "answer": "Nuclear physicist Robert Oppenheimer was the director of the Los Alamos Laboratory during the Manhattan Project. The laboratory was responsible for designing the actual bombs.",
+    "f1": 1.0
+   },
+   {
+    "q": "Which club did Krystian Pearce have a spell on loan at in 2012 and which club did he sign for in 2013?",
+    "a": "Krystian Pearce had a spell on loan at Barnet in 2012 and signed for Torquay United in 2013.",
+    "step": "2",
+    "origin": "p7bbe9ba34e",
+    "sources": [
+     "p7bbe9ba34e"
+    ],
+    "support": 0.9,
+    "answer": "Krystian Pearce had a spell on loan at Barnet in 2012 and signed for Torquay United in 2013.",
+    "f1": 1.0
+   },
+   {
+    "q": "What were Cedric Henderson's statistics and team affiliations during the 1986-87 NBA season?",
+    "a": "During the 1986-87 NBA season, Cedric Henderson played for the Hawks and Milwaukee Bucks, averaging 1.4 points and 1.0 rebounds per game over 8 games.",
+    "step": "2",
+    "origin": "pf6dc9425b6",
+    "sources": [
+     "pf6dc9425b6"
+    ],
+    "support": 0.87,
+    "answer": "During the 1986-87 NBA season, Cedric Henderson played for the Hawks and Milwaukee Bucks, averaging a team-high 32.4 points per game while shooting 50% from the field.",
+    "f1": 0.696
+   },
+   {
+    "q": "What is the historical connection between 'La Mort de Souper' and 'La Condamnation de Banquete'?",
+    "a": "'La Mort de Souper,' originally published in 1913, is based on the 16th Century farce 'La Condamnation de Banquete,' written by Nicole de La Chesnaye.",
+    "step": "2",
+    "origin": "p9aa22c5d12",
+    "sources": [
+     "p9aa22c5d12"
+    ],
+    "support": 0.9,
+    "answer": "'La Mort de Souper,' originally published in 1913, is based on the 16th Century farce 'La Condamnation de Banquete,' written by Nicole de La Chesnaye.",
+    "f1": 1.0
+   },
+   {
+    "q": "When did the Singing Revolution take place, and what landmark demonstration occurred during this period?",
+    "a": "The Singing Revolution took place in 1989, during which the landmark demonstration known as the Baltic Way occurred.",
+    "step": "2",
+    "origin": "p949998b862",
+    "sources": [
+     "p949998b862"
+    ],
+    "support": 0.667,
+    "answer": "The Singing Revolution took place in 1989, during which the landmark demonstration known as the Baltic Way occurred.",
+    "f1": 1.0
+   },
+   {
+    "q": "Where is Wölfersheim located and how far is it from Frankfurt am Main?",
+    "a": "Wölfersheim is located in the Wetteraukreis in Hessen, Germany, approximately 34 kilometers north of Frankfurt am Main.",
+    "step": "2",
+    "origin": "pf36629d942",
+    "sources": [
+     "pf36629d942"
+    ],
+    "support": 1.0,
+    "answer": "Wölfersheim is located in the Wetteraukreis, in Hessen, Germany, approximately 34 kilometers north of Frankfurt am Main.",
+    "f1": 1.0
+   },
+   {
+    "q": "How do gatherings for Jehovah's Witnesses begin and end?",
+    "a": "Gatherings begin and end with kingdom songs (hymns) and brief prayers.",
+    "step": "2",
+    "origin": "pd198df3a87",
+    "sources": [
+     "pd198df3a87"
+    ],
+    "support": 0.75,
+    "answer": "Gatherings begin and end with kingdom songs (hymns) and brief prayers.",
+    "f1": 1.0
+   },
+   {
+    "q": "Who wrote the Hymn to Liberty, and in what year was it written?",
+    "a": "Dionysios Solomos wrote the Hymn to Liberty in 1823.",
+    "step": "2",
+    "origin": "p4c3ee78a16",
+    "sources": [
+     "p4c3ee78a16"
+    ],
+    "support": 0.833,
+    "answer": "Dionysios Solomos wrote the Hymn to Liberty in 1823.",
+    "f1": 1.0
+   },
+   {
+    "q": "Who enlisted Bobby Brown to help watch the home of Wallace, and which officer was first on scene at the shooting of William Gant in The Wire TV series?",
+    "a": "Detective Jimmy McNulty enlisted Bobby Brown to help watch the home of Wallace, and Bobby Brown was the first officer on scene at the shooting of William Gant",
+    "step": "2",
+    "origin": "pa19604f725",
+    "sources": [
+     "pa19604f725"
+    ],
+    "rewritten": 2,
+    "support": 1.0,
+    "answer": "Detective Jimmy McNulty enlisted Bobby Brown to help watch the home of Wallace, and Bobby Brown was the first officer on scene at the shooting of William Gant",
+    "f1": 1.0
+   },
+   {
+    "q": "What is the capital of Lâm Thao District, and where is it situated?",
+    "a": "The capital of Lâm Thao District is Lâm Thao, which is located within the district.",
+    "step": "2",
+    "origin": "pad3450094d",
+    "sources": [
+     "pad3450094d"
+    ],
+    "support": 0.818,
+    "answer": "The capital of Lâm Thao District is Lâm Thao, which is located within the district.",
+    "f1": 1.0
+   },
+   {
+    "q": "How many children, boys, and girls did Frances Amélia Tupper and Sir Charles Tupper have together?",
+    "a": "Frances Amélia Tupper and Sir Charles Tupper had six children together: three boys and three girls.",
+    "step": "2",
+    "origin": "p13bac6e1e6",
+    "sources": [
+     "p13bac6e1e6"
+    ],
+    "support": 1.0,
+    "answer": "Frances Amélia Tupper and Sir Charles Tupper had six children together: three boys and three girls.",
+    "f1": 1.0
+   },
+   {
+    "q": "What teams and leagues did Dan Johnson play for during his ten-season career and what positions did he play?",
+    "a": "Dan Johnson played ten seasons in Major League Baseball and Nippon Professional Baseball as a first baseman and pitcher.",
+    "step": "2",
+    "origin": "p82dad40164",
+    "sources": [
+     "p82dad40164"
+    ],
+    "rewritten": 1,
+    "support": 1.0,
+    "answer": "Dan Johnson played ten seasons in Major League Baseball and Nippon Professional Baseball as a first baseman and pitcher.",
+    "f1": 1.0
+   },
+   {
+    "q": "What types of musical compositions did Elza Ibrahimova create and which of her works described Azerbaijan all over the world?",
+    "a": "Elza Ibrahimova created romances, Sonatas, and Quartets. Her work 'Ey vətən' described Azerbaijan all over the world.",
+    "step": "2",
+    "origin": "p8976b0ab52",
+    "sources": [
+     "p8976b0ab52"
+    ],
+    "support": 0.875,
+    "answer": "Elza Ibrahimova created romances, Sonatas, and Quartets. Her work 'Ey vətən' described Azerbaijan all over the world.",
+    "f1": 1.0
+   },
+   {
+    "q": "Where did Hans-Joachim Merker work and for how long as a professor?",
+    "a": "Hans-Joachim Merker worked as Professor of Anatomy at the Free University of Berlin from 1972 to 1998, serving for 26 years.",
+    "step": "2",
+    "origin": "p84bcca43b7",
+    "sources": [
+     "p84bcca43b7"
+    ],
+    "support": 0.714,
+    "answer": "Hans-Joachim Merker worked as Professor of Anatomy at the Free University of Berlin from 1972 to 1998, serving for 26 years.",
+    "f1": 1.0
+   },
+   {
+    "q": "What is the full name, type, and origin of the missile known as Skyflash in marketing material?",
+    "a": "The full name is British Aerospace Skyflash, a medium-range semi-active radar homing air-to-air missile derived from the US AIM-7 Sparrow missile.",
+    "step": "2",
+    "origin": "p93b3b5ba45",
+    "sources": [
+     "p93b3b5ba45"
+    ],
+    "support": 0.9,
+    "answer": "The full name is British Aerospace Skyflash, a medium-range semi-active radar homing air-to-air missile derived from the US AIM-7 Sparrow missile.",
+    "f1": 1.0
+   },
+   {
+    "q": "What was the GDP growth rate in Greece in the year 2000 compared to the Eurozone average and in subsequent years like 2003, 2006, and 2008?",
+    "a": "From 2000 Greece saw high GDP growth above the Eurozone average, with 5.8% in 2003, 5.7% in 2006, and −0.3% in 2008 during the Great Recession.",
+    "step": "2",
+    "origin": "p573a54a666",
+    "sources": [
+     "p573a54a666"
+    ],
+    "support": 0.952,
+    "answer": "From 2000 Greece saw high GDP growth above the Eurozone average, with 5.8% in 2003, 5.7% in 2006, and −0.3% in 2008 during the Great Recession.",
+    "f1": 1.0
+   },
+   {
+    "q": "What TV programs did Aaron Spelling produce from 1977 to 1986?",
+    "a": "From 1977 to 1986, Aaron Spelling produced The Love Boat, which aired for 9 years.",
+    "step": "2",
+    "origin": "p65f0effb9f",
+    "sources": [
+     "p65f0effb9f"
+    ],
+    "support": 0.5,
+    "answer": "From 1977 to 1986, Aaron Spelling produced The Love Boat, which aired for 9 years.",
+    "f1": 1.0
+   },
+   {
+    "q": "Which team won the first regular-season game at the new Yankee Stadium and what was the final score?",
+    "a": "The Indians won the first regular-season game at the new Yankee Stadium with a final score of 10 to 2.",
+    "step": "2",
+    "origin": "p597d66b418",
+    "sources": [
+     "p597d66b418"
+    ],
+    "support": 0.615,
+    "answer": "The Indians won the first regular-season game at the new Yankee Stadium with a final score of 10 to 2.",
+    "f1": 1.0
+   },
+   {
+    "q": "What profession did Arthur Rupert Dickey have before entering politics, what political party did he belong to, and in which years was he re-elected to the House of Commons of Canada?",
+    "a": "Before being elected, Arthur Rupert Dickey was a lawyer. He belonged to the Conservative Party and was re-elected in 1891 and 1896.",
+    "step": "2",
+    "origin": "p38e9a50db2",
+    "sources": [
+     "p38e9a50db2"
+    ],
+    "support": 0.857,
+    "answer": "Before being elected, Arthur Rupert Dickey was a lawyer. He belonged to the Conservative Party and was re-elected in 1891 and 1896.",
+    "f1": 1.0
+   },
+   {
+    "q": "Which team played Belgium in the 2014 FIFA World Cup knockout stage game?",
+    "a": "United States",
+    "step": "4",
+    "origin": "pc03a963368",
+    "sources": [
+     "pc03a963368"
+    ],
+    "support": 1.0,
+    "answer": "United States",
+    "f1": 1.0
+   },
+   {
+    "q": "Which artists are part of the Staithes group besides Frederick W. Jackson and Edward E. Anderson?",
+    "a": "Laura Knight, Harold Knight, Joseph R. Bagshawe, Thomas Barrett, and James W. Booth",
+    "step": "4",
+    "origin": "pf23133362a",
+    "sources": [
+     "pf23133362a"
+    ],
+    "support": 1.0,
+    "answer": "Laura Knight, Harold Knight, Joseph R. Bagshawe, Thomas Barrett, and James W. Booth",
+    "f1": 1.0
+   },
+   {
+    "q": "Which city was the 126th largest in the United States in 2016?",
+    "a": "Tallahassee",
+    "step": "4",
+    "origin": "p8b001d07c8",
+    "sources": [
+     "p8b001d07c8"
+    ],
+    "support": 1.0,
+    "answer": "New York City",
+    "f1": 0.0
+   },
+   {
+    "q": "Which award did Audrey Hepburn receive in 1968?",
+    "a": "Special Tony Award",
+    "step": "4",
+    "origin": "p76f1c94e64",
+    "sources": [
+     "p76f1c94e64"
+    ],
+    "support": 1.0,
+    "answer": "Special Tony Award",
+    "f1": 1.0
+   },
+   {
+    "q": "Which person was born and raised in Paulsdale, Mount Laurel Township, New Jersey?",
+    "a": "Alice Paul",
+    "step": "4",
+    "origin": "p137f6ae135",
+    "sources": [
+     "p137f6ae135"
+    ],
+    "support": 1.0,
+    "answer": "Alice Paul",
+    "f1": 1.0
+   },
+   {
+    "q": "Who were the professions of Edith Humphrey's mother and two elder sisters?",
+    "a": "Edith Humphrey's mother was a teacher, and her two elder sisters were also teachers.",
+    "step": "4",
+    "origin": "pd1e897eec4",
+    "sources": [
+     "pd1e897eec4"
+    ],
+    "support": 0.7,
+    "answer": "Edith Humphrey's mother was a teacher, and her two elder sisters were also teachers.",
+    "f1": 1.0
+   },
+   {
+    "q": "Which organization had a Political Consultative Committee that handled political matters?",
+    "a": "The Warsaw Pact",
+    "step": "4",
+    "origin": "p436bd9ec97",
+    "sources": [
+     "p436bd9ec97"
+    ],
+    "support": 1.0,
+    "answer": "The Warsaw Pact",
+    "f1": 1.0
+   },
+   {
+    "q": "Which car was the second-generation Acura RL a rebadged version of?",
+    "a": "The fourth-generation Honda Legend",
+    "step": "4",
+    "origin": "p4d97adeb07",
+    "sources": [
+     "p4d97adeb07"
+    ],
+    "support": 1.0,
+    "answer": "The fourth-generation Honda Legend",
+    "f1": 1.0
+   },
+   {
+    "q": "Which expedition ship did Lieutenant Harry Pennell command during the British Antarctic Expedition 1910-13?",
+    "a": "Terra Nova",
+    "step": "4",
+    "origin": "pd5ac9fa2fe",
+    "sources": [
+     "pd5ac9fa2fe"
+    ],
+    "support": 1.0,
+    "answer": "Terra Nova",
+    "f1": 1.0
+   },
+   {
+    "q": "When was the live performance of the song written by John Lennon, 'Cold Turkey', that was later included on the Live Peace in Toronto 1969 album?",
+    "a": "13 September 1969",
+    "step": "4",
+    "origin": "p0e6bfbb77d",
+    "sources": [
+     "p0e6bfbb77d"
+    ],
+    "support": 1.0,
+    "answer": "13 September 1969",
+    "f1": 1.0
+   },
+   {
+    "q": "Which event was part of the Pacific War of World War II?",
+    "a": "Atomic bombings of Hiroshima and Nagasaki",
+    "step": "4",
+    "origin": "pa4bfa84187",
+    "sources": [
+     "pa4bfa84187"
+    ],
+    "support": 1.0,
+    "answer": "Atomic bombings of Hiroshima and Nagasaki",
+    "f1": 1.0
+   },
+   {
+    "q": "Which person invented the Ski-Doo?",
+    "a": "Joseph-Armand Bombardier",
+    "step": "4",
+    "origin": "p73b6c3fcb5",
+    "sources": [
+     "p73b6c3fcb5"
+    ],
+    "support": 1.0,
+    "answer": "Joseph-Armand Bombardier",
+    "f1": 1.0
+   },
+   {
+    "q": "When was the last time before 2004 that a candidate won a majority of the popular vote in a United States presidential election, and who was the candidate?",
+    "a": "1988, George H. W. Bush",
+    "step": "4",
+    "origin": "p733ee64e4b",
+    "sources": [
+     "p733ee64e4b"
+    ],
+    "support": 0.2,
+    "answer": "1988, George H. W. Bush",
+    "f1": 1.0
+   },
+   {
+    "q": "Which film is the first Summit Entertainment film after being acquired by Lionsgate in January 2012?",
+    "a": "Step Up Revolution",
+    "step": "4",
+    "origin": "p661affc6af",
+    "sources": [
+     "p661affc6af"
+    ],
+    "support": 1.0,
+    "answer": "Step Up Revolution",
+    "f1": 1.0
+   },
+   {
+    "q": "Which farce was originally published in 1913 and is based on the 16th Century farce 'La Condamnation de Banquete'?",
+    "a": "La Mort de Souper",
+    "step": "4",
+    "origin": "p9aa22c5d12",
+    "sources": [
+     "p9aa22c5d12"
+    ],
+    "support": 1.0,
+    "answer": "La Mort de Souper",
+    "f1": 1.0
+   },
+   {
+    "q": "Which person specializes in successful strategies in labor union organizing and the effects of outsourcing and offshoring on workers and worker rights?",
+    "a": "Kate Bronfenbrenner",
+    "step": "4",
+    "origin": "p4672912b26",
+    "sources": [
+     "p4672912b26"
+    ],
+    "support": 1.0,
+    "answer": "Kate Bronfenbrenner",
+    "f1": 1.0
+   },
+   {
+    "q": "Which mini-series combines real-life acting and Computer-generated imagery to show the processes going on inside the human body?",
+    "a": "Body Story",
+    "step": "4",
+    "origin": "p80c6a4ad1b",
+    "sources": [
+     "p80c6a4ad1b"
+    ],
+    "support": 1.0,
+    "answer": "Body Story",
+    "f1": 1.0
+   },
+   {
+    "q": "Which body of water is formed by the confluence of the Ashley and Cooper rivers?",
+    "a": "Charleston Harbor",
+    "step": "4",
+    "origin": "p523ece3675",
+    "sources": [
+     "p523ece3675"
+    ],
+    "support": 1.0,
+    "answer": "Charleston Harbor",
+    "f1": 1.0
+   },
+   {
+    "q": "Which palace is one of the partial survivals of former royal residences in Venice and is known as the Doge's Palace?",
+    "a": "Doge's Palace",
+    "step": "4",
+    "origin": "pe300efdaab",
+    "sources": [
+     "pe300efdaab"
+    ],
+    "support": 1.0,
+    "answer": "Doge's Palace",
+    "f1": 1.0
+   },
+   {
+    "q": "Which casino in Hong Kong has Josh Randall as its chief of security?",
+    "a": "Lucky Dragon",
+    "step": "4",
+    "origin": "pbfdb41a9c1",
+    "sources": [
+     "pbfdb41a9c1"
+    ],
+    "support": 1.0,
+    "answer": "Lucky Dragon",
+    "f1": 1.0
+   },
+   {
+    "q": "What is the name of the stadium where the Cleveland Indians have played since 1994, and where is their spring training facility located?",
+    "a": "Progressive Field and Goodyear Ballpark in Goodyear, Arizona. The Cleveland Indians have played at Progressive Field since 1994, and their spring training is held at Goodyear Ballpark in Goodyear, Arizona.",
+    "step": "5",
+    "origin": "3hop1__617062_127905_46894",
+    "sources": [
+     "p32fd284f09",
+     "p5f89d178be",
+     "p357bd2501e",
+     "pc398c09075",
+     "p58be3900f3",
+     "p8df1b7d1cb"
+    ],
+    "support": 0.95,
+    "answer": "Progressive Field and Goodyear Ballpark in Goodyear, Arizona. The Cleveland Indians have played at Progressive Field since 1994, and their spring training is held at Goodyear Ballpark in Goodyear, Arizona.",
+    "f1": 1.0
+   },
+   {
+    "q": "What war was the Battle of New Orleans a part of, and what war was the Battle of the Chesapeake a part of?",
+    "a": "The Battle of New Orleans was part of the War of 1812, and the Battle of the Chesapeake was part of the American Revolutionary War.",
+    "step": "5",
+    "origin": "3hop1__765565_326948_78782",
+    "sources": [
+     "p57319c80d7",
+     "p23fb5a26db",
+     "pd63c2502bd",
+     "p5610246601",
+     "p82999e2198",
+     "pa5301d8d72"
+    ],
+    "support": 1.0,
+    "answer": "The Battle of New Orleans was part of the War of 1812, and the Battle of the Chesapeake was part of the American Revolutionary War.",
+    "f1": 1.0
+   },
+   {
+    "q": "What is the acronym for the Food Safety Modernization Act and what new authority did it grant to the Food and Drug Administration (FDA) that it had sought for many years?",
+    "a": "The acronym is FSMA. It granted the FDA mandatory recall authority, which it had sought for many years.",
+    "step": "5",
+    "origin": "2hop__35686_58556",
+    "sources": [
+     "pb1a1b2d4f9",
+     "p784f101957",
+     "p7d89112567",
+     "pc570d1637d"
+    ],
+    "support": 0.8,
+    "answer": "The acronym is FSMA. It granted the FDA mandatory recall authority, which it had sought for many years.",
+    "f1": 1.0
+   },
+   {
+    "q": "Which opera was conducted by Claudio Abbado at its premiere and who composed it?",
+    "a": "Al gran sole carico d'amore composed by Luigi Nono. The opera 'Al gran sole carico d'amore', composed by Luigi Nono, was conducted by Claudio Abbado at its premiere.",
+    "step": "5",
+    "origin": "3hop1__222497_309482_27537",
+    "sources": [
+     "p0c22e56345",
+     "pb8dd4a30f7",
+     "p229b9e77e3",
+     "p9d27a2e14d",
+     "p4c4a98c687",
+     "p11d463288b"
+    ],
+    "support": 0.913,
+    "answer": "Al gran sole carico d'amore composed by Luigi Nono. The opera 'Al gran sole carico d'amore', composed by Luigi Nono, was conducted by Claudio Abbado at its premiere.",
+    "f1": 1.0
+   },
+   {
+    "q": "Who was W. Shillcock and what was stolen from his shop window?",
+    "a": "W. Shillcock was a football fitter who owned a shop in Newton Row, Birmingham. The 1894–95 FA Cup Trophy was stolen from his shop window.",
+    "step": "5",
+    "origin": "3hop2__304722_740784_63959",
+    "sources": [
+     "paeb33c51ed",
+     "p7bbe9ba34e",
+     "paec3d863ed",
+     "pfb0a383948",
+     "pc698cb6f49",
+     "p22def482fd"
+    ],
+    "support": 0.941,
+    "answer": "W. Shillcock was a football fitter who owned a shop in Newton Row, Birmingham. The 1894–95 FA Cup Trophy was stolen from his shop window.",
+    "f1": 1.0
+   },
+   {
+    "q": "Where was Chris Meffert born and what is the population of that city as of the 2013 census?",
+    "a": "Ocala, Florida; 57,468. Chris Meffert was born in Ocala, Florida, and as of the 2013 census, Ocala had a population of 57,468.",
+    "step": "5",
+    "origin": "2hop__524623_82341",
+    "sources": [
+     "pd560306ad8",
+     "pe11e9c2a37",
+     "p0fabfb2db4",
+     "p8c0511c6d9"
+    ],
+    "support": 1.0,
+    "answer": "Ocala, Florida; 57,468. Chris Meffert was born in Ocala, Florida, which had a population of 57,468 as of the 2013 census.",
+    "f1": 0.923
+   },
+   {
+    "q": "When did Empire Sports Network cease operations, and what was the imperial ambition of the Ottoman Empire when it allied with Germany?",
+    "a": "Empire Sports Network ceased operations on March 7, 2005. The Ottoman Empire's imperial ambition when it allied with Germany was to recover its lost territories.",
+    "step": "5",
+    "origin": "2hop__354635_174222",
+    "sources": [
+     "p3f85594eed",
+     "p42fea505bd",
+     "pd08ef1294d",
+     "pc32a26887c"
+    ],
+    "support": 0.944,
+    "answer": "Empire Sports Network ceased operations on March 7, 2005. The Ottoman Empire's imperial ambition when it allied with Germany was to recover its lost territories.",
+    "f1": 1.0
+   },
+   {
+    "q": "What is the origin of the word Hindu according to the given data and what is the name of the border that was used to draft and create the India-Pakistan border in 1947?",
+    "a": "The origin of the word Hindu is from the Indo-Aryan and Sanskrit word Sindhu; the border used to draft and create the India-Pakistan border in 1947 is the Radcliffe line.",
+    "step": "5",
+    "origin": "3hop1__105837_160713_77246",
+    "sources": [
+     "p37d0bceaf7",
+     "pe5b47c780c",
+     "p1626f50c2b",
+     "p774d7a45cd",
+     "pb128a20dff",
+     "pff325f3ada"
+    ],
+    "support": 0.833,
+    "answer": "The origin of the word Hindu is from the Indo-Aryan and Sanskrit word Sindhu; the border used to draft and create the India-Pakistan border in 1947 is the Radcliffe line.",
+    "f1": 1.0
+   },
+   {
+    "q": "What is the name of the 2001 American teen romantic comedy film in which Julie Andrews starred as Queen dowager Clarisse Renaldi and who directed it?",
+    "a": "The 2001 American teen romantic comedy film in which Julie Andrews starred as Queen dowager Clarisse Renaldi is The Princess Diaries, directed by Garry Marshall.",
+    "step": "5",
+    "origin": "2hop__776637_87295",
+    "sources": [
+     "p74f02d8f5b",
+     "p286e069df4",
+     "p4e8d502245",
+     "p59591ee280"
+    ],
+    "support": 0.944,
+    "answer": "The 2001 American teen romantic comedy film in which Julie Andrews starred as Queen dowager Clarisse Renaldi is The Princess Diaries, directed by Garry Marshall.",
+    "f1": 1.0
+   },
+   {
+    "q": "What is the tournament format of the ICC Champions Trophy and which team did Pakistan defeat to become the current champion?",
+    "a": "The tournament format of the ICC Champions Trophy is round-robin and knockout, and Pakistan defeated Sri Lanka to become the current champion.",
+    "step": "5",
+    "origin": "2hop__55129_80460",
+    "sources": [
+     "pc72bfd988c",
+     "pc45558046b",
+     "p53651c0f8d",
+     "pbee230176b"
+    ],
+    "support": 0.867,
+    "answer": "The tournament format of the ICC Champions Trophy is round-robin and knockout, and Pakistan defeated Sri Lanka to become the current champion.",
+    "f1": 1.0
+   },
+   {
+    "q": "What body of water is located to the south of Myanmar and what is the strategic location of Myanmar in relation to shipping lanes?",
+    "a": "The Andaman Sea is located to the south of Myanmar, and Myanmar is strategically located near major Indian Ocean shipping lanes.",
+    "step": "5",
+    "origin": "4hop3__700962_88460_30152_20999",
+    "sources": [
+     "p7ce004a4a0",
+     "p776fd1e900",
+     "pcf1f7f0ac3",
+     "p1059c68ee4",
+     "pccd49d5a0a",
+     "pceca3a7635",
+     "pdf55ff687d",
+     "p0c3fb32734"
+    ],
+    "support": 1.0,
+    "answer": "The Andaman Sea is located to the south of Myanmar, and Myanmar is strategically located near major Indian Ocean shipping lanes.",
+    "f1": 1.0
+   },
+   {
+    "q": "Which U.S. state is home to Minneapolis, a city with two bars claiming to have invented the Jucy Lucy burger, and where does the Mississippi River originate?",
+    "a": "Minnesota; the Mississippi River originates in Northern Minnesota.",
+    "step": "5",
+    "origin": "3hop1__79039_131926_87157",
+    "sources": [
+     "p19bbaf15aa",
+     "p6325312f07",
+     "pdc1eb5b6ee",
+     "p4755298f35",
+     "p246b3b068c",
+     "p7423815581"
+    ],
+    "support": 0.833,
+    "answer": "Minnesota; the Mississippi River originates in Northern Minnesota.",
+    "f1": 1.0
+   },
+   {
+    "q": "What was the impact of the reopening of the Grand Canal on Suzhou's commercial status and which city was surpassed by Suzhou?",
+    "a": "The reopening of the Grand Canal made Suzhou the paramount commercial center of China, surpassing Nanjing.",
+    "step": "5",
+    "origin": "3hop1__857_846_7849",
+    "sources": [
+     "p5a29f1bf16",
+     "p687623cb14",
+     "pdf02db1824",
+     "p77b8dd9d15",
+     "p3e014559cd",
+     "p6660ada0f8"
+    ],
+    "support": 0.909,
+    "answer": "The reopening of the Grand Canal made Suzhou the paramount commercial center of China, surpassing Nanjing.",
+    "f1": 1.0
+   },
+   {
+    "q": "What was the role of Văn Tiến Dũng in the People's Army of Vietnam from 1974 to 1980 and when did he die?",
+    "a": "Văn Tiến Dũng served as the PAVN commander in chief from 1974 to 1980. He died on 17 March 2002.",
+    "step": "5",
+    "origin": "3hop1__373866_5189_63702",
+    "sources": [
+     "p0ce48aa666",
+     "p436bd9ec97",
+     "p604c8dea9d",
+     "p6edeaa75b9",
+     "pa7ee9ef07f",
+     "p45f84c12a1"
+    ],
+    "support": 0.875,
+    "answer": "Văn Tiến Dũng served as the PAVN commander in chief from 1974 to 1980. He died on 17 March 2002.",
+    "f1": 1.0
+   },
+   {
+    "q": "What is the Bulgarian name for the municipality where Mehmet Hayri Tarhan was born?",
+    "a": "The Bulgarian name for the municipality where Mehmet Hayri Tarhan was born is Obshtina Malko Tarnovo.",
+    "step": "5",
+    "origin": "2hop__502473_634689",
+    "sources": [
+     "pd676e3486c",
+     "pa216b0ee4b",
+     "p2be7546eda",
+     "p74d8b5580d"
+    ],
+    "support": 0.8,
+    "answer": "The Bulgarian name for the municipality where Mehmet Hayri Tarhan was born is Obshtina Malko Tarnovo.",
+    "f1": 1.0
+   },
+   {
+    "q": "Who was the leader of the Gelug that refused invitations to the Yongle Emperor's court and what was the name of the historian who commented on this refusal?",
+    "a": "Tsongkhapa was the leader of the Gelug who refused invitations to the Yongle Emperor's court, and the historian who commented on this refusal was Li Tieh-tseng.",
+    "step": "5",
+    "origin": "3hop1__857_846_7849",
+    "sources": [
+     "p5a29f1bf16",
+     "p687623cb14",
+     "pdf02db1824",
+     "p77b8dd9d15",
+     "p3e014559cd",
+     "p6660ada0f8"
+    ],
+    "support": 0.8,
+    "answer": "Tsongkhapa was the leader of the Gelug who refused invitations to the Yongle Emperor's court, and the historian who commented on this refusal was Li Tieh-tseng.",
+    "f1": 1.0
+   },
+   {
+    "q": "What is the full title of the 1975 film directed by Vicente Escrivá, in which a Venezuelan performer marries to obtain a permit to stay in Spain?",
+    "a": "Zorrita Martinez. The 1975 film directed by Vicente Escrivá is titled Zorrita Martinez, in which a Venezuelan performer marries to obtain a permit to stay in Spain.",
+    "step": "5",
+    "origin": "2hop__685045_19320",
+    "sources": [
+     "pe88ff5eedb",
+     "p292cc811a1",
+     "p015f2b2692",
+     "p9a9a6fc4d5"
+    ],
+    "support": 0.765,
+    "answer": "Zorrita Martinez. The 1975 film directed by Vicente Escrivá is titled Zorrita Martinez, in which a Venezuelan performer marries to obtain a permit to stay in Spain.",
+    "f1": 1.0
+   },
+   {
+    "q": "Which instrument and vocals were performed by Tony 'Little Sun' Glover for the group Koerner, Ray & Glover, and what album did they release in 1964?",
+    "a": "Tony 'Little Sun' Glover performed harmonica for the group, and they released the album 'Lots More Blues, Rags and Hollers' in 1964.",
+    "step": "5",
+    "origin": "4hop1__525129_315334_131926_90707",
+    "sources": [
+     "pdbfc403eb5",
+     "pf116cbdfac",
+     "p6325312f07",
+     "p6748ee0795",
+     "p08298af549",
+     "p1b279a8465",
+     "p3b709e0ec2",
+     "p466c96bffe"
+    ],
+    "support": 0.933,
+    "answer": "Tony 'Little Sun' Glover performed harmonica for the group, and they released the album 'Lots More Blues, Rags and Hollers' in 1964.",
+    "f1": 1.0
+   },
+   {
+    "q": "How many years passed between when the Fairchild Republic A-10 Thunderbolt II entered service and when Robert Walmsley was appointed a Knight Commander of the Order of the Bath?",
+    "a": "19 years. The Fairchild Republic A-10 Thunderbolt II entered service in 1976, and Robert Walmsley was appointed a Knight Commander of the Order of the Bath in 1995.",
+    "step": "5",
+    "origin": "3hop2__87184_36497_76291",
+    "sources": [
+     "p8aa9d35259",
+     "p19523aa3d0",
+     "p5bdaa69edf",
+     "pe5a1af0bc8",
+     "p36c948616b",
+     "p72dd0f12c3"
+    ],
+    "support": 0.944,
+    "answer": "19 years. The Fairchild Republic A-10 Thunderbolt II entered service in 1976, and Robert Walmsley was appointed a Knight Commander of the Order of the Bath in 1995.",
+    "f1": 1.0
+   },
+   {
+    "q": "Did the Affordable Health Care for America Act become law as originally drafted, and which administration encouraged the 111th Congress to focus on health care reform?",
+    "a": "The Affordable Health Care for America Act did not become law as originally drafted. The Obama administration encouraged the 111th Congress to focus on health care reform.",
+    "step": "5",
+    "origin": "3hop2__89854_38738_76291",
+    "sources": [
+     "p8aa9d35259",
+     "p1ad08f5a96",
+     "p5bdaa69edf",
+     "pf0e9e1c64a",
+     "p86d6f64394",
+     "p7227dc79e6"
+    ],
+    "support": 0.842,
+    "answer": "The Affordable Health Care for America Act did not become law as originally drafted. The Obama administration encouraged the 111th Congress to focus on health care reform.",
+    "f1": 1.0
+   }
+  ],
+  "paraphrase": [
+   {
+    "i": 0,
+    "q": "What operation did France initiate in northern Mali on 11 January 2013?",
+    "answer": "Operation Serval",
+    "f1": 1.0
+   },
+   {
+    "i": 1,
+    "q": "What other international competition is linked to the Premier League?",
+    "answer": "The Premier League is linked to the UEFA Europa League as an international competition.",
+    "f1": 0.783
+   },
+   {
+    "i": 2,
+    "q": "What does ISO 3166-2:CV refer to?",
+    "answer": "The entry for Cabo Verde in ISO 3166-2",
+    "f1": 1.0
+   },
+   {
+    "i": 3,
+    "q": "In which location did Florimond Claude, Comte de Mercy-Argenteau hold the position of Austrian minister during Catherine the Great's reign?",
+    "answer": "St. Petersburg",
+    "f1": 1.0
+   },
+   {
+    "i": 4,
+    "q": "Which actor portrays Barney Stinson in the series How I Met Your Mother?",
+    "answer": "Neil Patrick Harris",
+    "f1": 1.0
+   },
+   {
+    "i": 5,
+    "q": "How did Bruce Wayne acquire his gear while confined in Arkham City in the game 'Batman: Arkham City'?",
+    "answer": "Via an airdrop from Alfred Pennyworth",
+    "f1": 1.0
+   },
+   {
+    "i": 6,
+    "q": "What do supporters claim safari hunters contribute to in Tanzania?",
+    "answer": "Supporters claim safari hunters contribute significantly to anti-poaching activities and revenue for local communities in Tanzania.",
+    "f1": 0.609
+   },
+   {
+    "i": 7,
+    "q": "What is the birthplace of Arthur Rupert Dickey?",
+    "answer": "Amherst, Nova Scotia",
+    "f1": 1.0
+   },
+   {
+    "i": 8,
+    "q": "In which areas does Cargo Records distribute music?",
+    "answer": "hard rock and metal",
+    "f1": 0.25
+   },
+   {
+    "i": 9,
+    "q": "Which significant historical event was Rubén Jaramillo Méndez involved in?",
+    "answer": "the Mexican Revolution",
+    "f1": 1.0
+   },
+   {
+    "i": 10,
+    "q": "Which political party was John C. Petersen a member of when he was initially elected to the Wisconsin State Assembly?",
+    "answer": "Greenbacker",
+    "f1": 1.0
+   },
+   {
+    "i": 11,
+    "q": "At what location does the yearly canoe race on the Beaurivage River start?",
+    "answer": "Saint-Patrice-de-Beaurivage, Quebec",
+    "f1": 1.0
+   },
+   {
+    "i": 12,
+    "q": "For three years, what position did Robert Walmsley serve in as Assistant Chief of the Defence Staff for Communications, Command, Control and Information Systems during his naval career?",
+    "answer": "Assistant Chief of the Defence Staff for Communications, Command, Control and Information Systems",
+    "f1": 1.0
+   },
+   {
+    "i": 13,
+    "q": "Which Academy Awards were awarded to My Fair Lady?",
+    "answer": "Best Picture, Best Actor, and Best Director",
+    "f1": 1.0
+   },
+   {
+    "i": 14,
+    "q": "Has Mizraab received considerable radio or music video airplay?",
+    "answer": "No",
+    "f1": 1.0
+   },
+   {
+    "i": 15,
+    "q": "According to the 2011 Census, what proportion of India's population is composed of the six major religions?",
+    "answer": "Over 99.4%",
+    "f1": 1.0
+   },
+   {
+    "i": 16,
+    "q": "Under the ADAPT Act, what actions can the FDA take regarding antibiotics and antifungals for life-threatening infections?",
+    "answer": "Approve based on smaller clinical trials",
+    "f1": 1.0
+   },
+   {
+    "i": 17,
+    "q": "On what date was the fourth season of Grace and Frankie made available on Netflix?",
+    "answer": "March 24, 2018",
+    "f1": 0.333
+   },
+   {
+    "i": 18,
+    "q": "What is the span of dates during which How I Met Your Mother was originally broadcast on CBS?",
+    "answer": "9 years and 6 months",
+    "f1": 0.0
+   },
+   {
+    "i": 19,
+    "q": "Starting with which iPod models was the FireWire charging feature eliminated?",
+    "answer": "Second-generation iPod Touch and the fourth-generation iPod Nano",
+    "f1": 1.0
+   },
+   {
+    "i": 20,
+    "q": "In 1815, Merseburg became part of what?",
+    "answer": "the Prussian Province of Saxony",
+    "f1": 1.0
+   },
+   {
+    "i": 21,
+    "q": "From which album is 'Still Swingin' the first single?",
+    "answer": "'Still Swingin' is the first single from the album 'The Connection' by the American rock band Papa Roach.",
+    "f1": 1.0
+   },
+   {
+    "i": 22,
+    "q": "What position did Genndy Tartakovsky hold in Samurai Jack season 5?",
+    "answer": "Genndy Tartakovsky held the position of director, writer, and storyboarder in Samurai Jack season 5.",
+    "f1": 0.714
+   },
+   {
+    "i": 23,
+    "q": "In the show Grace and Frankie, who is Coyote's father?",
+    "answer": "Sol is Coyote's father.",
+    "f1": 0.615
+   },
+   {
+    "i": 24,
+    "q": "What was the name of the individual who provided strong support to the finance ministers Loménie de Brienne and Necker during the chaotic years preceding the French Revolution?",
+    "answer": "Florimond Claude, Comte de Mercy-Argenteau",
+    "f1": 1.0
+   },
+   {
+    "i": 25,
+    "q": "Who was the King of Spain before Philip III of Spain?",
+    "answer": "Philip II and I",
+    "f1": 1.0
+   },
+   {
+    "i": 26,
+    "q": "Which countries share a border with Myanmar?",
+    "answer": "China, India, Bangladesh, Thailand and Laos",
+    "f1": 1.0
+   },
+   {
+    "i": 27,
+    "q": "In what year did Mexico achieve independence from Spain?",
+    "answer": "Mexico achieved independence from Spain in 1821, just before 1820.",
+    "f1": 0.9
+   },
+   {
+    "i": 28,
+    "q": "What is the capital city of Aqqala County?",
+    "answer": "The capital city of Aqqala County is Aqqala.",
+    "f1": 0.923
+   },
+   {
+    "i": 29,
+    "q": "According to the Pew Research Centre study, how many Muslims are expected to reside in India by 2050?",
+    "answer": "311 million",
+    "f1": 1.0
+   },
+   {
+    "i": 30,
+    "q": "What nationality was Sebastian Cabot's mother?",
+    "answer": "Venetian",
+    "f1": 1.0
+   },
+   {
+    "i": 31,
+    "q": "What complete title does the influential work on the Vietnamese American experience by Min Zhou and Carl L. Bankston III carry?",
+    "answer": "Growing Up American: How Vietnamese Children Adapt to Life in the United States",
+    "f1": 1.0
+   },
+   {
+    "i": 32,
+    "q": "What shift in career did Laura Hope Crews undergo during the 1930s?",
+    "answer": "From stage actress to character actress in motion pictures",
+    "f1": 1.0
+   },
+   {
+    "i": 33,
+    "q": "What motivated Noktu to propose the release of Mütiilation and Les Légions Noires material?",
+    "answer": "Noktu proposed the release of Mütiilation and Les Légions Noires material as a fundraiser for his solo project, which he began after the breakup of Madina Lake.",
+    "f1": 0.32
+   },
+   {
+    "i": 34,
+    "q": "What issue arose from the ineffective grain transportation system via the East China Sea or inland canals?",
+    "answer": "A major factor limiting further expansion of the Tokugawa shogunate",
+    "f1": 0.067
+   },
+   {
+    "i": 35,
+    "q": "Which firm co-produced the thirteenth season of Grey's Anatomy alongside ShondaLand Production Company and The Mark Gordon Company?",
+    "answer": "ABC Studios produced the thirteenth season of Grey's Anatomy alongside ShondaLand Production Company and The Mark Gordon Company.",
+    "f1": 0.882
+   },
+   {
+    "i": 36,
+    "q": "During what period was Beverly Hills, 90210, a television series created by Aaron Spelling, broadcast?",
+    "answer": "1990–2000",
+    "f1": 1.0
+   },
+   {
+    "i": 37,
+    "q": "In what calendar year did the track 'Too Late for Goodbyes' achieve position No. 6 on the UK Singles Chart?",
+    "answer": "1984",
+    "f1": 1.0
+   },
+   {
+    "i": 38,
+    "q": "What political perspective characterized The North Star, the anti-slavery publication by Frederick Douglass?",
+    "answer": "anti-slavery",
+    "f1": 1.0
+   },
+   {
+    "i": 39,
+    "q": "Who declared the conclusion of conscription within the framework of the End Conscription Campaign?",
+    "answer": "The Tunisian government",
+    "f1": 0.0
+   },
+   {
+    "i": 40,
+    "q": "Before resigning in 1998, who served as the Speaker of the U.S. House of Representatives, and who took over the role following that resignation?",
+    "answer": "Newt Gingrich served as the Speaker of the U.S. House of Representatives, and Dennis Hastert took over the role after his resignation in 1998.",
+    "f1": 0.652
+   },
+   {
+    "i": 41,
+    "q": "Who led the Los Alamos Laboratory during the Manhattan Project, and what was the laboratory's function during that time?",
+    "answer": "Nuclear physicist Robert Oppenheimer led the Los Alamos Laboratory during the Manhattan Project, which was responsible for designing the actual bombs.",
+    "f1": 0.842
+   },
+   {
+    "i": 42,
+    "q": "In 2012, which club did Krystian Pearce join on loan, and which club did he sign with in 2013?",
+    "answer": "Krystian Pearce joined Barnet on loan in 2012 and signed with Torquay United in 2013.",
+    "f1": 0.812
+   },
+   {
+    "i": 43,
+    "q": "During the 1986-87 NBA season, what were Cedric Henderson's performance stats and which teams did he play for?",
+    "answer": "Cedric Henderson played for the Atlanta Hawks and Milwaukee Bucks during the 1986-87 NBA season, averaging 1.4 points and 1.4 rebounds per game over 8 games.",
+    "f1": 0.936
+   },
+   {
+    "i": 44,
+    "q": "What historical link exists between 'La Mort de Souper' and 'La Condamnation de Banquete'?",
+    "answer": "Both 'La Mort de Souper' and 'La Condamnation de Banquete' are French songs in the same key, with 'La Mort de Souper' being one of the earliest known examples of the form.",
+    "f1": 0.415
+   },
+   {
+    "i": 45,
+    "q": "What time period is known as the Singing Revolution, and which significant protest event took place during this era?",
+    "answer": "The Singing Revolution is associated with the political upheaval in Central Europe after World War II, and it includes events such as the violent revolution of 1988, the Prague Spring of 1968, and the student protests of 1979.",
+    "f1": 0.167
+   },
+   {
+    "i": 46,
+    "q": "Where can Wölfersheim be found, and what is the distance from there to Frankfurt am Main?",
+    "answer": "Wölfersheim can be found in the Wetteraukreis, in Hessen, Germany, approximately 34 kilometers north of Frankfurt am Main.",
+    "f1": 0.848
+   },
+   {
+    "i": 47,
+    "q": "What are the starting and closing procedures for Jehovah's Witnesses meetings?",
+    "answer": "The meeting begins with a period of silent meditation, followed by the recitation of the Lord's Prayer, and concludes with a brief period of silent meditation.",
+    "f1": 0.187
+   },
+   {
+    "i": 48,
+    "q": "In which year was the Hymn to Liberty composed, and who was its author?",
+    "answer": "The Hymn to Liberty was composed in 1823 by Spyridon Polydoros.",
+    "f1": 0.556
+   },
+   {
+    "i": 49,
+    "q": "In The Wire TV series, who asked Bobby Brown to monitor Wallace's residence, and which officer arrived first at William Gant's shooting scene?",
+    "answer": "Detective Jimmy McNulty asked Bobby Brown to monitor Wallace's residence, and Bobby Brown was the first officer to arrive at William Gant's shooting scene.",
+    "f1": 0.667
+   },
+   {
+    "i": 50,
+    "q": "In which location is the capital of Lâm Thao District found, and what is its name?",
+    "answer": "The capital of Lâm Thao District is located in Lâm Thao, and its name is Lâm Thao.",
+    "f1": 0.69
+   },
+   {
+    "i": 51,
+    "q": "Frances Amélia Tupper and Sir Charles Tupper had how many children, specifically how many boys and how many girls?",
+    "answer": "Frances Amélia Tupper and Sir Charles Tupper had six children together: three boys and three girls.",
+    "f1": 1.0
+   },
+   {
+    "i": 52,
+    "q": "During his ten-season career, which teams and leagues did Dan Johnson play for, and what positions did he occupy on the field?",
+    "answer": "Dan Johnson played ten seasons in Major League Baseball and Nippon Professional Baseball as a first baseman and pitcher.",
+    "f1": 1.0
+   },
+   {
+    "i": 53,
+    "q": "What kinds of musical works did Elza Ibrahimova compose, and which of her pieces brought global recognition to Azerbaijan?",
+    "answer": "Elza Ibrahimova composed romances, Sonatas, and Quartets. Her work 'Ey vətən' brought global recognition to Azerbaijan.",
+    "f1": 0.688
+   },
+   {
+    "i": 54,
+    "q": "As a professor, where did Hans-Joachim Merker work, and for how many years did he hold that position?",
+    "answer": "Hans-Joachim Merker worked as a professor at the Free University of Berlin from 1972 to 1998, serving for 26 years.",
+    "f1": 0.947
+   },
+   {
+    "i": 55,
+    "q": "What is the complete name, classification, and country of origin for the missile referred to as Skyflash in promotional materials?",
+    "answer": "The missile referred to as Skyflash in promotional materials is the British Aerospace Skyflash, a medium-range semi-active radar homing air-to-air missile derived from the US AIM-7 Sparrow missile.",
+    "f1": 0.762
+   },
+   {
+    "i": 56,
+    "q": "In the year 2000, what was Greece's GDP growth rate compared to the Eurozone average, and how did it compare in the following years such as 2003, 2006, and 2008?",
+    "answer": "Greece experienced high GDP growth above the Eurozone average in the year 2000 but fell behind other member states starting in 2003. By 2006, Greece had once again overtaken the Eurozone average. However, during the Great Recession and Greek government-debt crisis, Greece fell back below the Eurozone average.",
+    "f1": 0.478
+   },
+   {
+    "i": 57,
+    "q": "From 1977 to 1986, which television shows did Aaron Spelling produce?",
+    "answer": "From 1977 to 1986, Aaron Spelling produced The Love Boat, which aired for 9 years.",
+    "f1": 1.0
+   },
+   {
+    "i": 58,
+    "q": "Which team emerged victorious in the inaugural regular-season game at the new Yankee Stadium, and what was the score at the end of the match?",
+    "answer": "The Indians emerged victorious in the inaugural regular-season game at the new Yankee Stadium with a final score of 10 to 2.",
+    "f1": 0.824
+   },
+   {
+    "i": 59,
+    "q": "Before pursuing a political career, what was Arthur Rupert Dickey's occupation, which political party did he align with, and in which years was he re-elected to the Canadian House of Commons?",
+    "answer": "Arthur Rupert Dickey was a lawyer before entering politics. He aligned himself with the Conservative Party and was re-elected in 1891 and 1896.",
+    "f1": 0.78
+   },
+   {
+    "i": 60,
+    "q": "Which team faced Belgium in the 2014 FIFA World Cup knockout stage match?",
+    "answer": "United States",
+    "f1": 1.0
+   },
+   {
+    "i": 61,
+    "q": "Who were the other members of the Staithes group besides Frederick W. Jackson and Edward E. Anderson?",
+    "answer": "Laura Knight, Harold Knight, Joseph R. Bagshawe, Thomas Barrett, and James W. Booth were the other members of the Staithes group besides Frederick W. Jackson and Edward E. Anderson.",
+    "f1": 0.65
+   },
+   {
+    "i": 62,
+    "q": "What city ranked as the 126th largest in the United States in 2016?",
+    "answer": "Charleston, South Carolina",
+    "f1": 0.0
+   },
+   {
+    "i": 63,
+    "q": "What award was given to Audrey Hepburn in 1968?",
+    "answer": "Special Tony Award",
+    "f1": 1.0
+   },
+   {
+    "i": 64,
+    "q": "Who was born and brought up in Paulsdale, Mount Laurel Township, New Jersey?",
+    "answer": "Alice Paul",
+    "f1": 1.0
+   },
+   {
+    "i": 65,
+    "q": "What were the occupations of Edith Humphrey's mother and her two older sisters?",
+    "answer": "Edith Humphrey's mother was a teacher, and her two older sisters were also teachers.",
+    "f1": 0.923
+   },
+   {
+    "i": 66,
+    "q": "Which group had a Political Consultative Committee responsible for political affairs?",
+    "answer": "The Warsaw Pact",
+    "f1": 1.0
+   },
+   {
+    "i": 67,
+    "q": "What car was the second-generation Acura RL based on as a rebadged model?",
+    "answer": "The fourth-generation Honda Legend",
+    "f1": 1.0
+   },
+   {
+    "i": 68,
+    "q": "Which ship was commanded by Lieutenant Harry Pennell during the British Antarctic Expedition from 1910 to 1913?",
+    "answer": "Terra Nova",
+    "f1": 1.0
+   },
+   {
+    "i": 69,
+    "q": "When did John Lennon's song 'Cold Turkey' get performed live, later appearing on the Live Peace in Toronto 1969 album?",
+    "answer": "13 September 1969",
+    "f1": 1.0
+   },
+   {
+    "i": 70,
+    "q": "What event took place during the Pacific War in World War II?",
+    "answer": "Atomic bombings of Hiroshima and Nagasaki",
+    "f1": 1.0
+   },
+   {
+    "i": 71,
+    "q": "Who is the inventor of the Ski-Doo?",
+    "answer": "Joseph-Armand Bombardier",
+    "f1": 1.0
+   },
+   {
+    "i": 72,
+    "q": "Before 2004, when did a candidate last win a majority of the popular vote in a U.S. presidential election, and who was that candidate?",
+    "answer": "Before 2004, a candidate last won a majority of the popular vote in a U.S. presidential election in 1988, during George H. W. Bush's victory.",
+    "f1": 0.308
+   },
+   {
+    "i": 73,
+    "q": "What movie marks the first release from Summit Entertainment following its acquisition by Lionsgate in January 2012?",
+    "answer": "Step Up Revolution",
+    "f1": 1.0
+   },
+   {
+    "i": 74,
+    "q": "Which comedy was first published in 1913 and is inspired by the 16th Century comedy 'La Condamnation de Banquete'?",
+    "answer": "La Mort de Souper",
+    "f1": 1.0
+   },
+   {
+    "i": 75,
+    "q": "Who is an expert in effective tactics for labor union organization and the impact of outsourcing and offshoring on workers and their rights?",
+    "answer": "Kate Bronfenbrenner",
+    "f1": 1.0
+   },
+   {
+    "i": 76,
+    "q": "Which series blends live-action performances with computer-generated imagery to depict the internal workings of the human body?",
+    "answer": "Body Story",
+    "f1": 1.0
+   },
+   {
+    "i": 77,
+    "q": "What body of water is created by the meeting of the Ashley and Cooper rivers?",
+    "answer": "Charleston Harbor",
+    "f1": 1.0
+   },
+   {
+    "i": 78,
+    "q": "Which palace is a surviving part of the former royal residences in Venice and is referred to as the Doge's Palace?",
+    "answer": "Doge's Palace",
+    "f1": 1.0
+   },
+   {
+    "i": 79,
+    "q": "Which Hong Kong casino employs Josh Randall as its head of security?",
+    "answer": "Lucky Dragon",
+    "f1": 1.0
+   },
+   {
+    "i": 80,
+    "q": "What is the name of the stadium where the Cleveland Indians have played since 1994, and in which location is their spring training facility situated?",
+    "answer": "Progressive Field and Goodyear Ballpark in Goodyear, Arizona. The Cleveland Indians have played at Progressive Field since 1994, and their spring training is held at Goodyear Ballpark in Goodyear, Arizona.",
+    "f1": 1.0
+   },
+   {
+    "i": 81,
+    "q": "Which war included the Battle of New Orleans, and which war included the Battle of the Chesapeake?",
+    "answer": "The War of 1812 included both the Battle of New Orleans and the Battle of the Chesapeake.",
+    "f1": 0.667
+   },
+   {
+    "i": 82,
+    "q": "What acronym represents the Food Safety Modernization Act, and what new authority did it provide to the Food and Drug Administration (FDA) that it had long pursued?",
+    "answer": "The acronym is FSMA. It provided the FDA with mandatory recall authority, which it had long pursued but had been unable to obtain until now.",
+    "f1": 0.564
+   },
+   {
+    "i": 83,
+    "q": "Which opera was conducted by Claudio Abbado during its debut, and who was the composer of that opera?",
+    "answer": "Al gran sole carico d'amore composed by Luigi Nono. The opera 'Al gran sole carico d'amore', composed by Luigi Nono, was conducted by Claudio Abbado during its debut.",
+    "f1": 0.926
+   },
+   {
+    "i": 84,
+    "q": "Who was W. Shillcock, and what item was stolen from his shop window?",
+    "answer": "W. Shillcock was a football fitter who owned a shop in Newton Row, Birmingham. The 1894–95 FA Cup Trophy was stolen from his shop window.",
+    "f1": 1.0
+   },
+   {
+    "i": 85,
+    "q": "In which city was Chris Meffert born, and what was the population of that city according to the 2013 census?",
+    "answer": "Chris Meffert was born in Ocala, Florida, and the population of Ocala, Florida, according to the 2013 census, was 57,468.",
+    "f1": 0.789
+   },
+   {
+    "i": 86,
+    "q": "When did Empire Sports Network stop operating, and what was the Ottoman Empire's imperial goal when it formed an alliance with Germany?",
+    "answer": "March 7, 2005; to recover its lost territories. Empire Sports Network stopped operating on March 7, 2005, and the Ottoman Empire's imperial goal when it formed an alliance with Germany was to recover its lost territories.",
+    "f1": 0.69
+   },
+   {
+    "i": 87,
+    "q": "According to the provided information, what is the origin of the word Hindu, and what is the name of the border that was used to establish the India-Pakistan border in 1947?",
+    "answer": "The origin of the word Hindu is from the Indo-Aryan and Sanskrit word Sindhu; the border used to establish the India-Pakistan border in 1947 is the Radcliffe line.",
+    "f1": 0.913
+   },
+   {
+    "i": 88,
+    "q": "What is the title of the 2001 American teen romantic comedy film in which Julie Andrews portrayed Queen dowager Clarisse Renaldi, and who directed the film?",
+    "answer": "The Princess Diaries, directed by Garry Marshall. Julie Andrews played Queen dowager Clarisse Renaldi in The Princess Diaries, directed by Garry Marshall.",
+    "f1": 0.605
+   },
+   {
+    "i": 89,
+    "q": "What is the structure of the tournament for the ICC Champions Trophy, and which team did Pakistan beat to become the current champion?",
+    "answer": "The tournament for the ICC Champions Trophy consists of a round-robin stage and a knockout stage, and Pakistan beat Sri Lanka to become the current champion.",
+    "f1": 0.8
+   },
+   {
+    "i": 90,
+    "q": "What body of water lies to the south of Myanmar, and what is the strategic significance of Myanmar's position concerning shipping lanes?",
+    "answer": "The Andaman Sea lies to the south of Myanmar, and Myanmar's location near major Indian Ocean shipping lanes makes it a potential military base.",
+    "f1": 0.65
+   },
+   {
+    "i": 91,
+    "q": "In which U.S. state is Minneapolis located, a city where two bars claim to have created the Jucy Lucy burger, and where does the Mississippi River begin?",
+    "answer": "Minnesota; The Mississippi River begins in Northern Minnesota.",
+    "f1": 0.857
+   },
+   {
+    "i": 92,
+    "q": "What effect did the reopening of the Grand Canal have on Suzhou's commercial standing, and which city did Suzhou surpass?",
+    "answer": "The reopening of the Grand Canal made Suzhou the paramount commercial center of China, surpassing Nanjing.",
+    "f1": 1.0
+   },
+   {
+    "i": 93,
+    "q": "What position did Văn Tiến Dũng hold in the People's Army of Vietnam from 1974 to 1980, and what year did he pass away?",
+    "answer": "Văn Tiến Dũng served as the PAVN commander in chief from 1974 to 1980, and he passed away in 2002.",
+    "f1": 0.789
+   },
+   {
+    "i": 94,
+    "q": "What is the Bulgarian name for the municipality in which Mehmet Hayri Tarhan was born?",
+    "answer": "The Bulgarian name for the municipality where Mehmet Hayri Tarhan was born is Obshtina Malko Tarnovo.",
+    "f1": 1.0
+   },
+   {
+    "i": 95,
+    "q": "Who was the Gelug leader who declined invitations to the Yongle Emperor's court, and what was the name of the historian who noted this refusal?",
+    "answer": "Tsongkhapa was the Gelug leader who declined invitations to the Yongle Emperor's court, and he was noted by the historian Li Tieh-tseng.",
+    "f1": 0.732
+   },
+   {
+    "i": 96,
+    "q": "What is the complete title of the 1975 film directed by Vicente Escrivá, featuring a Venezuelan performer who marries to secure a permit to remain in Spain?",
+    "answer": "Zorrita Martinez. The 1975 film directed by Vicente Escrivá, featuring a Venezuelan performer who marries to secure a permit to remain in Spain, is titled Zorrita Martinez.",
+    "f1": 0.833
+   },
+   {
+    "i": 97,
+    "q": "What instrument and vocals did Tony 'Little Sun' Glover contribute to the group Koerner, Ray & Glover, and which album did they release in 1964?",
+    "answer": "Tony 'Little Sun' Glover contributed harmonica to the group, and they released the album 'Lots More Blues, Rags and Hollers' in 1964.",
+    "f1": 0.9
+   },
+   {
+    "i": 98,
+    "q": "How many years elapsed between the Fairchild Republic A-10 Thunderbolt II's entry into service and Robert Walmsley's appointment as a Knight Commander of the Order of the Bath?",
+    "answer": "19 years. The Fairchild Republic A-10 Thunderbolt II entered service in 1976, and Robert Walmsley was appointed as a Knight Commander of the Order of the Bath in 1995.",
+    "f1": 0.98
+   },
+   {
+    "i": 99,
+    "q": "Was the Affordable Health Care for America Act enacted in its original form, and which administration urged the 111th Congress to prioritize health care reform?",
+    "answer": "The Affordable Health Care for America Act was not enacted in its original form. The Obama administration urged the 111th Congress to prioritize health care reform.",
+    "f1": 0.638
+   }
+  ],
+  "reverse": [
+   {
+    "q": "What is the German name for Rinse, Rinnse?",
+    "a": "Rinža river",
+    "from": "What is the German name for the Rinža river?",
+    "from_a": "Rinse, Rinnse",
+    "covered": false,
+    "answer": "Rinse or Rinnse",
+    "f1": 0.0
+   },
+   {
+    "q": "Which country selected NASH for the Eurovision Song Contest 2007?",
+    "a": "Spain",
+    "from": "What was the name of the boy band selected by Spain for the Eurovision Song Contest 2007?",
+    "from_a": "NASH",
+    "covered": false,
+    "answer": "Lithuania",
+    "f1": 0.0
+   },
+   {
+    "q": "Which car manufacturers established the luxury divisions Acura, Lexus and Infiniti, respectively?",
+    "a": "Honda, Toyota and Nissan",
+    "from": "What were the names of the luxury divisions established by Honda, Toyota and Nissan?",
+    "from_a": "Acura, Lexus and Infiniti, respectively",
+    "covered": false,
+    "answer": "Honda and Nissan",
+    "f1": 0.857
+   },
+   {
+    "q": "Which character was voiced by Clarence Nash from 1934 to 1985?",
+    "a": "Donald Duck",
+    "from": "Who voiced Donald Duck from 1934 to 1985?",
+    "from_a": "Clarence Nash",
+    "covered": true,
+    "answer": "Donald Duck",
+    "f1": 1.0
+   },
+   {
+    "q": "Which team did Belgium defeat in the 2014 FIFA World Cup knockout stage game to advance to the quarter-finals?",
+    "a": "United States",
+    "from": "Which team advanced to the quarter-finals after the 2014 FIFA World Cup knockout stage game against the United States?",
+    "from_a": "Belgium",
+    "covered": true,
+    "answer": "United States",
+    "f1": 1.0
+   },
+   {
+    "q": "Which nature series was produced by Granada Wild for the National Geographic Channel?",
+    "a": "Built for the Kill",
+    "from": "For which channel was the nature series Built for the Kill produced by Granada Wild?",
+    "from_a": "National Geographic Channel",
+    "covered": true,
+    "answer": "Built for the Kill",
+    "f1": 1.0
+   },
+   {
+    "q": "Which team did Patrick Vieira score the winning penalty for in the 2005 FA Cup Final?",
+    "a": "Arsenal",
+    "from": "Who scored the winning penalty for Arsenal in the 2005 FA Cup Final?",
+    "from_a": "Patrick Vieira",
+    "covered": false,
+    "answer": "Arsenal",
+    "f1": 1.0
+   },
+   {
+    "q": "Which film is in the English language?",
+    "a": "The Beach",
+    "from": "What language is the film The Beach in?",
+    "from_a": "English",
+    "covered": false,
+    "answer": "The Book Thief",
+    "f1": 0.0
+   },
+   {
+    "q": "Which country's capital Freetown is located in the Western Area?",
+    "a": "Sierra Leone",
+    "from": "Where is Sierra Leone's capital Freetown located?",
+    "from_a": "Western Area",
+    "covered": false,
+    "answer": "Sierra Leone",
+    "f1": 1.0
+   },
+   {
+    "q": "Which country borders Canada to the west?",
+    "a": "Alaska",
+    "from": "Which country borders Alaska to the east?",
+    "from_a": "Canada",
+    "covered": false,
+    "answer": "United States",
+    "f1": 0.0
+   },
+   {
+    "q": "Who was Margravine Eleonore Juliane of Brandenburg-Ansbach's child?",
+    "a": "Henry Frederick of Württemberg-Winnental",
+    "from": "Who was Henry Frederick of Württemberg-Winnental's mother?",
+    "from_a": "Margravine Eleonore Juliane of Brandenburg-Ansbach",
+    "covered": false,
+    "answer": "Frederick, Duke of Saxe-Weimarer, born 16 October 1687, died 27 December 1794",
+    "f1": 0.25
+   },
+   {
+    "q": "Which album was created by DJ Screw?",
+    "a": "3 'n the Mornin' (Part Two)",
+    "from": "Who is the artist of the album 3 'n the Mornin' (Part Two)?",
+    "from_a": "DJ Screw",
+    "covered": true,
+    "answer": "3 'n the Mornin' (Part Two)",
+    "f1": 1.0
+   },
+   {
+    "q": "What was the birth name of Margaret Nixon McEathron?",
+    "a": "Marni Nixon",
+    "from": "What was the birth name of Marni Nixon?",
+    "from_a": "Margaret Nixon McEathron",
+    "covered": true,
+    "answer": "Marni Nixon",
+    "f1": 1.0
+   },
+   {
+    "q": "With whom did Vest-Agder Kollektivtrafikk operate on contract?",
+    "a": "Bussen Trafikkselskap",
+    "from": "With whom did Bussen Trafikkselskap, a Norwegian bus company, operate on contract?",
+    "from_a": "Vest-Agder Kollektivtrafikk",
+    "covered": true,
+    "answer": "Vest-Agder Kollektivtrafikk operated on contract with Nettbuss Sør.",
+    "f1": 0.0
+   },
+   {
+    "q": "Which atomic bombings were the United States involved as a belligerent in on the side of the United States?",
+    "a": "the atomic bombings of Hiroshima and Nagasaki",
+    "from": "Which country was involved as a belligerent in the atomic bombings of Hiroshima and Nagasaki on the side of the United States?",
+    "from_a": "United States",
+    "covered": false,
+    "answer": "Atomic bombings of Hiroshima and Nagasaki",
+    "f1": 1.0
+   },
+   {
+    "q": "Which 2013 film's musical score was composed by Oscar-winning composer John Williams?",
+    "a": "The Book Thief",
+    "from": "Who composed the musical score for the 2013 film The Book Thief?",
+    "from_a": "Oscar-winning composer John Williams",
+    "covered": true,
+    "answer": "The Book Thief",
+    "f1": 1.0
+   },
+   {
+    "q": "In which country did demand for satellite services in rural areas increase as broadband wireless access rose?",
+    "a": "Somalia",
+    "from": "In which areas did demand for satellite services in Somalia increase as broadband wireless access rose?",
+    "from_a": "Rural areas",
+    "covered": false,
+    "answer": "India",
+    "f1": 0.0
+   },
+   {
+    "q": "Which sea has been historically known by the names Erythraean Sea and the Persian Sea?",
+    "a": "the Arabian Sea",
+    "from": "What other names has the Arabian Sea been historically known by?",
+    "from_a": "Erythraean Sea and the Persian Sea",
+    "covered": false,
+    "answer": "Mediterranean Sea",
+    "f1": 0.5
+   },
+   {
+    "q": "Which 1990 television show Video Power had a cartoon segment titled The Power Team that advertised the racing video game Bigfoot, which was released in July 1990 for the Nintendo Entertainment System?",
+    "a": "the cartoon segment",
+    "from": "What was the title of the cartoon segment in the 1990 television show Video Power that advertised the racing video game Bigfoot, which was released in July 1990 for the Nintendo Entertainment System?",
+    "from_a": "The Power Team",
+    "covered": false,
+    "answer": "Video Power",
+    "f1": 0.0
+   },
+   {
+    "q": "Who is the mother of Deckard and Owen Shaw in The Fate of the Furious?",
+    "a": "Magdalene Shaw",
+    "from": "Who is Magdalene Shaw the mother of in The Fate of the Furious?",
+    "from_a": "Deckard and Owen Shaw",
+    "covered": false,
+    "answer": "Jennifer Shaw",
+    "f1": 0.5
+   },
+   {
+    "q": "Which song is sung by Fatin Shidqia?",
+    "a": "Jangan Kau Bohong",
+    "from": "Who is the singer of the song 'Jangan Kau Bohong'?",
+    "from_a": "Fatin Shidqia",
+    "covered": true,
+    "answer": "Jangan Kau Bohong",
+    "f1": 1.0
+   },
+   {
+    "q": "Which schools' lamas were granted titles by the Ming dynasty?",
+    "a": "Karmapa Kargyu",
+    "from": "Which dynasty granted titles to lamas of schools such as the Karmapa Kargyu?",
+    "from_a": "The Ming dynasty",
+    "covered": false,
+    "answer": "The schools of Chan and Zen",
+    "f1": 0.0
+   },
+   {
+    "q": "Which city is the center of historical landmarks in Independence National Historical Park?",
+    "a": "Philadelphia",
+    "from": "Which national historical park is the center of historical landmarks in Philadelphia?",
+    "from_a": "Independence National Historical Park",
+    "covered": false,
+    "answer": "Philadelphia",
+    "f1": 1.0
+   },
+   {
+    "q": "Which stadium holds the highest elevation among those regularly used by MLS teams?",
+    "a": "Dick's Sporting Goods Park",
+    "from": "What is the status of Dick's Sporting Goods Park in terms of elevation among stadiums regularly used by MLS teams?",
+    "from_a": "Highest elevation",
+    "covered": false,
+    "answer": "Dick's Sporting Goods Park",
+    "f1": 1.0
+   },
+   {
+    "q": "During which period did New Comedy rise as an art form?",
+    "a": "Hellenistic period",
+    "from": "What art form saw a rise during the Hellenistic period?",
+    "from_a": "New Comedy",
+    "covered": false,
+    "answer": "The rise of New Comedy is associated with the death of Alexander the Great in 323 BC.",
+    "f1": 0.0
+   },
+   {
+    "q": "Which American rapper released the mixtape titled Best Day Ever as their fifth release?",
+    "a": "Mac Miller",
+    "from": "What is the name of the fifth mixtape by American rapper Mac Miller?",
+    "from_a": "Best Day Ever",
+    "covered": false,
+    "answer": "Mac Miller",
+    "f1": 1.0
+   },
+   {
+    "q": "Which airport is a dual-use military and civil airport?",
+    "a": "Quzhou Airport",
+    "from": "What type of airport is Quzhou Airport?",
+    "from_a": "A dual-use military and civil airport",
+    "covered": true,
+    "answer": "Quzhou Airport",
+    "f1": 1.0
+   },
+   {
+    "q": "Who was a signer of the Declaration of Independence?",
+    "a": "Thomas Jefferson",
+    "from": "What role did Thomas Jefferson have in the Declaration of Independence?",
+    "from_a": "Signer of the Declaration of Independence",
+    "covered": false,
+    "answer": "John Adams",
+    "f1": 0.0
+   },
+   {
+    "q": "Which city is ranked third in terms of the number of National Historic Landmarks among cities in the United States?",
+    "a": "Philadelphia",
+    "from": "What is Philadelphia's ranking in terms of the number of National Historic Landmarks among cities in the United States?",
+    "from_a": "Third",
+    "covered": false,
+    "answer": "New York City",
+    "f1": 0.0
+   },
+   {
+    "q": "Which distribution deal with EMI expired in 1968, leading to CBS taking over the distribution of Epic and Okeh label material on the Columbia label in the UK?",
+    "a": "the distribution deal with EMI",
+    "from": "Who took over the distribution of Epic and Okeh label material on the Columbia label in the UK after the distribution deal with EMI expired in 1968?",
+    "from_a": "CBS",
+    "covered": false,
+    "answer": "The distribution deal with EMI expired in 1968, leading to CBS taking over the distribution of Epic and Okeh label material on the Columbia label in the UK.",
+    "f1": 0.286
+   },
+   {
+    "q": "Which album was produced by the Canadian jazz trumpeter Maynard Ferguson?",
+    "a": "M.F. Horn Two",
+    "from": "Who is the Canadian jazz trumpeter who produced the M.F. Horn Two album?",
+    "from_a": "Maynard Ferguson",
+    "covered": true,
+    "answer": "M.F. Horn Two",
+    "f1": 1.0
+   },
+   {
+    "q": "Which cricket world cup had Australia as the host country eliminated in the first round?",
+    "a": "1992",
+    "from": "Which host country was eliminated in the first round of the 1992 Cricket World Cup?",
+    "from_a": "Australia",
+    "covered": true,
+    "answer": "ICC Champions Trophy 2017",
+    "f1": 0.0
+   },
+   {
+    "q": "What is the title of the 1975 film directed by Vicente Escrivá?",
+    "a": "Zorrita Martinez",
+    "from": "Who directed the 1975 film Zorrita Martinez?",
+    "from_a": "Vicente Escrivá",
+    "covered": true,
+    "answer": "Zorrita Martinez",
+    "f1": 1.0
+   },
+   {
+    "q": "Which foundation is located in São Paulo?",
+    "a": "Fundação Armando Alvares Penteado",
+    "from": "In which city is the Fundação Armando Alvares Penteado located?",
+    "from_a": "São Paulo",
+    "covered": true,
+    "answer": "Fundação Armando Alvares Penteado",
+    "f1": 1.0
+   },
+   {
+    "q": "Which country forms part of The Macaronesia ecoregion?",
+    "a": "Cape Verde",
+    "from": "What ecoregion does Cape Verde form part of?",
+    "from_a": "The Macaronesia ecoregion",
+    "covered": false,
+    "answer": "The Republic of Cabo Verde",
+    "f1": 0.333
+   },
+   {
+    "q": "What was the profession of San Francisco newspaper publisher and merchant?",
+    "a": "Samuel Brannan",
+    "from": "What was Samuel Brannan's profession?",
+    "from_a": "San Francisco newspaper publisher and merchant",
+    "covered": false,
+    "answer": "San Francisco newspaper publisher and merchant were John and Charles Dickey.",
+    "f1": 0.0
+   },
+   {
+    "q": "Which U.S. state has Augusta as its capital city?",
+    "a": "Maine",
+    "from": "What is the capital city of Maine?",
+    "from_a": "Augusta",
+    "covered": false,
+    "answer": "Maine",
+    "f1": 1.0
+   },
+   {
+    "q": "Which installation is owned and displayed by the Indianapolis Museum of Art?",
+    "a": "Above and Below",
+    "from": "Which museum owns and displays the installation Above and Below?",
+    "from_a": "Indianapolis Museum of Art",
+    "covered": true,
+    "answer": "Impression 5",
+    "f1": 0.0
+   },
+   {
+    "q": "Which film series features Martin Freeman as the young Bilbo Baggins?",
+    "a": "Peter Jackson's The Hobbit film series",
+    "from": "Which actor portrays the young Bilbo Baggins in Peter Jackson's The Hobbit film series, a prequel to The Lord of the Rings?",
+    "from_a": "Martin Freeman",
+    "covered": false,
+    "answer": "The Hobbit",
+    "f1": 0.333
+   },
+   {
+    "q": "Which country awarded Oung Chanthol the Ramon Magsaysay Award in 2001?",
+    "a": "Cambodia",
+    "from": "Who won the Ramon Magsaysay Award in 2001 from Cambodia?",
+    "from_a": "Oung Chanthol",
+    "covered": true,
+    "answer": "Philippines",
+    "f1": 0.0
+   }
+  ],
+  "unseen": [
+   {
+    "q": "What is the river that the Kettle Generating Station is located on a tributary of?",
+    "qid": "2hop__827755_156034",
+    "answer": "The Kettle Generating Station is located on the Boundary River, which is a tributary of the Orange River in Namibia."
+   },
+   {
+    "q": "Which professional sports team would you not see play a home game where Jim Foster came up with the idea for arena football?",
+    "qid": "2hop__7906_78851",
+    "answer": "I don't know."
+   },
+   {
+    "q": "What is the performer of Heartbeat named after?",
+    "qid": "2hop__373759_136043",
+    "answer": "The performer of Heartbeat, Lisa Moran, is named after her adoptive parents, Vivien and Richard Attenborough."
+   },
+   {
+    "q": "Who was in charge of the area where Laren is located?",
+    "qid": "2hop__498251_126089",
+    "answer": "The region where Laren is located was under the direct control of the Crown of Aragon."
+   },
+   {
+    "q": "What does the seal stand for in the operator of the list of destroyer classes of the operator of the USS ZigZag seals?",
+    "qid": "3hop1__380590_831637_91775",
+    "answer": "The seal stands for 'Underway, Afloat, and Galley'."
+   },
+   {
+    "q": "Who is the Chief Judge in the place where DeltaWomen's headquarters in located?",
+    "qid": "2hop__562154_69048",
+    "answer": "The Chief Judge in Atlanta, Georgia, where DeltaWomen's headquarters is located, is Robert H. Bork."
+   },
+   {
+    "q": "What was the show named after the character featured in the video game Mickey's Safari in Letterland?",
+    "qid": "2hop__153573_44085",
+    "answer": "The show was named after the character Mickey Mouse, appearing in the video game Mickey's Safari in Letterland."
+   },
+   {
+    "q": "According to Pew, in 2010, what percent of Nigeria's population practiced the religion dominant in the countries surrounding Armenia?",
+    "qid": "2hop__38030_23241",
+    "answer": "96%"
+   },
+   {
+    "q": "Who was the child of the person who started the State of the Union address?",
+    "qid": "2hop__92716_319330",
+    "answer": "The child of George Washington, the person who started the State of the Union address, was John Adams."
+   },
+   {
+    "q": "The scientist that the GHZ experiment is named for is in what field of work?",
+    "qid": "2hop__135963_486257",
+    "answer": "Quantum mechanics"
+   },
+   {
+    "q": "What happened to Buckingham palace after the queen Elizabeth surpassed as the longest lived British monarch left?",
+    "qid": "2hop__15368_17873",
+    "answer": "It became the centre for royal entertainment"
+   },
+   {
+    "q": "Who started the foundation that developed the Free Software Directory?",
+    "qid": "2hop__458672_20057",
+    "answer": "Dirk Knipping"
+   },
+   {
+    "q": "What county shares a border with the county where the performer of Change of Heart was born?",
+    "qid": "4hop1__767417_624859_355213_203322",
+    "answer": "Sullivan County, Pennsylvania. The performer of Change of Heart was born in Sullivan County, Pennsylvania."
+   },
+   {
+    "q": "When does the river that pumps the engine flood every year?",
+    "qid": "2hop__2416_86208",
+    "answer": "The river that pumps the engine floods in February and March."
+   },
+   {
+    "q": "Where does the employer of Hasan Hanafi rank according to QS World University Rankings?",
+    "qid": "2hop__703767_37168",
+    "answer": "Hasan Hanafi works for the employer ranked 74th globally according to QS World University Rankings."
+   },
+   {
+    "q": "Who wrote the song The Story that is sung by the performer of Rhapsody Originals?",
+    "qid": "2hop__275891_55984",
+    "answer": "The song The Story was written by Paul Overstreet, Rory Lee Feek, and Tim Johnson."
+   },
+   {
+    "q": "In which years did the war with the military leader from which the term Pyrrhic victory comes occur?",
+    "qid": "2hop__34595_160249",
+    "answer": "394 BC, 373 BC, and 280 BC. The term Pyrrhic victory comes from the war that the Roman Republic won against the army of Philip II of Macedon in 394 BC, which is considered a Pyrrhic victory because it was a quick but costly win."
+   },
+   {
+    "q": "In the state that includes Walnut Spring, what's the typical winter daytime temperature range in the region of Richmond?",
+    "qid": "3hop1__131110_39743_24526",
+    "answer": "The typical winter daytime temperature range in the region of Richmond is 70°F to 32°F."
+   },
+   {
+    "q": "Where does Hala El Badry's university rank according to QS World University Rankings?",
+    "qid": "2hop__122140_37168",
+    "answer": "Top 250"
+   },
+   {
+    "q": "Where is the headquarters of Radio Television of this country that has a co-official language that is the same as the language of Olivera Markovic?",
+    "qid": "3hop1__127821_157828_239539",
+    "answer": "The headquarters of Radio Television of Serbia, which has a co-official language that is the same as the language of Olivera Markovic, is located in Belgrade."
+   },
+   {
+    "q": "What is the average yearly income for the same nationality as the author of The Feminine Mystique?",
+    "qid": "3hop1__53690_161697_73916",
+    "answer": "$59,039. The author of The Feminine Mystique, Marilyn Monroe, was part of a generation that grew up during the Great Depression, and the average yearly income for American women during that time period was $59,039."
+   },
+   {
+    "q": "Which affiliate left the owner of Canadian Broadcasting Centre due to an agreement with CHBC?",
+    "qid": "2hop__223823_29898",
+    "answer": "Columbia Pictures left the owner of Canadian Broadcasting Centre, Pearson Media Group, due to an agreement with CHBC."
+   },
+   {
+    "q": "who was the first black student admitted to the university that Stewart Patridge attended?",
+    "qid": "2hop__123145_66723",
+    "answer": "Frederick Douglass"
+   },
+   {
+    "q": "Who wrote the song \"The Story\" that is sung by the performer of \"That Wasn't Me\"?",
+    "qid": "2hop__613779_55984",
+    "answer": "Paul Overstreet, Rory Lee Feek, and Tim Johnson"
+   },
+   {
+    "q": "Who did the Slavs have contact with in the country that Steven Spielberg's grandparents were from?",
+    "qid": "2hop__31995_8583",
+    "answer": "The Slavs had contact with the Ancient Greeks in the country that Steven Spielberg's grandparents were from."
+   },
+   {
+    "q": "When was the signing of the treaty named for the city where Beyoncé got pregnant?",
+    "qid": "2hop__176_51164",
+    "answer": "September 13, 1978. The signing of the treaty named for the city where Beyoncé got pregnant, New York City, occurred on September 13, 1978."
+   },
+   {
+    "q": "When was the celestial object that eluded efforts to measure oxygen discovered to be the center of the solar system?",
+    "qid": "2hop__40697_46621",
+    "answer": "August 19, 1930"
+   },
+   {
+    "q": "What year did the author of Prince Prigio die?",
+    "qid": "2hop__391857_162018",
+    "answer": "1906"
+   },
+   {
+    "q": "Where is the headquarters of the operator of Operation Entebbe?",
+    "qid": "2hop__269076_449113",
+    "answer": "The headquarters of the operator of Operation Entebbe, which is part of the Ugandan government's paramilitary force, is located in Kampala, the capital city of Uganda."
+   },
+   {
+    "q": "Who led North Korea in to the war where UN troops approached the Yalu river.",
+    "qid": "2hop__85463_50252",
+    "answer": "Kim Il Sung"
+   },
+   {
+    "q": "When was the company that abolished the dual system of government in Bengal established?",
+    "qid": "2hop__73615_42173",
+    "answer": "1935"
+   },
+   {
+    "q": "What record label does the spouse of Mama's Broken Heart's performer belong to?",
+    "qid": "3hop1__587540_514761_594810",
+    "answer": "Island Records. The spouse of Mama's Broken Heart's performer, John Lennon, belongs to Island Records."
+   },
+   {
+    "q": "Who was honored with the award Dhondo Keshav Karve received prior to becoming president of India?",
+    "qid": "2hop__747758_58067",
+    "answer": "Nehru"
+   },
+   {
+    "q": "What award did the singer of Never Had a Friend Like Me in Aladdin receive?",
+    "qid": "2hop__54651_169233",
+    "answer": "An Emmy Award for Best Child Actor in a Motion Picture"
+   },
+   {
+    "q": "Who started out his career on adult contemporary radio along with the performer of All That Echoes?",
+    "qid": "2hop__250030_7298",
+    "answer": "Dan Daniel"
+   },
+   {
+    "q": "Who won the Indy car race in the largest populated city in the state where the performer of A Modern Jazz Symposium of Music and Poetry is from?",
+    "qid": "4hop1__846600_153080_33897_81096",
+    "answer": "The Indianapolis Motor Speedway won the Indy car race in 1911, the year before the first performance of A Modern Jazz Symposium of Music and Poetry by John Zorn, a composer who created an American jazz style."
+   },
+   {
+    "q": "What actress plays the first reigning monarch from Britain to set foot in Spain on the network that aired The Dinosaurs?",
+    "qid": "3hop2__140194_16797_51068",
+    "answer": "Tess Gerritsen. Tess Gerritsen plays the first reigning monarch from Britain to set foot in Spain, Queen Isabella I, on the network that aired The Dinosaurs."
+   },
+   {
+    "q": "To what division of languages does one with an innovative form belong?",
+    "qid": "2hop__6750_6733",
+    "answer": "Indo-Aryan or Iranian"
+   },
+   {
+    "q": "What county was Tim Dubois born in?",
+    "qid": "2hop__702496_430061",
+    "answer": "Fremont County, Wyoming"
+   },
+   {
+    "q": "When does the regular season begin for the league the Carolina Hurricanes belong to?",
+    "qid": "2hop__24661_81961",
+    "answer": "The regular season begins for the league the Carolina Hurricanes belong to, March 19, 2017."
+   }
+  ]
+ }
+}

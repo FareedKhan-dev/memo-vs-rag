@@ -1,0 +1,39 @@
+{
+  "documents": 111,
+  "groups": 20,
+  "cross_mode": "anchored",
+  "pairs": 2162,
+  "by_step": {
+    "1a": 743,
+    "1b": 615,
+    "2": 287,
+    "4": 221,
+    "5": 174,
+    "unknown": 122
+  },
+  "dropped": {
+    "duplicate question": 1321,
+    "names its source or an id": 29
+  },
+  "check": {
+    "step_5": [
+      254,
+      36
+    ]
+  },
+  "calls": {
+    "step5anchor": 444,
+    "step5": 20,
+    "step3check": 92,
+    "unknown": 20
+  },
+  "json_first_try": {
+    "step5anchor": 1.0,
+    "step5": 1.0,
+    "step3check": 1.0,
+    "unknown": 1.0
+  },
+  "low_support": 49,
+  "usd": 0.1765,
+  "minutes": 12.5
+}

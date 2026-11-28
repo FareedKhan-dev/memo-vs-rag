@@ -1,0 +1,44 @@
+[project]
+name = "memokit"
+version = "1.0.0"
+description = "MeMo, a trained memory model for a frozen LLM, built from its paper and tested against retrieval on MuSiQue."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE", "THIRD_PARTY_NOTICES.md"]
+requires-python = ">=3.12"
+authors = [{ name = "Fareed Khan" }]
+keywords = ["llm-memory", "memory-model", "retrieval-augmented-generation", "multi-hop-qa", "musique", "qwen", "claude"]
+classifiers = [
+    "Programming Language :: Python :: 3.12",
+    "Intended Audience :: Science/Research",
+    "Intended Audience :: Developers",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+# torch and transformers build the Memory's training rows and run the merge on CPU; the GPU machine installs its
+# own stack (vLLM and CUDA builds) with vm/setup.sh
+dependencies = [
+    "httpx>=0.28",
+    "anthropic>=2.0",
+    "numpy>=2.0",
+    "pandas>=2.2",
+    "matplotlib>=3.9",
+    "torch>=2.4",
+    "transformers>=4.50",
+    "huggingface_hub>=0.30",
+]
+
+[project.optional-dependencies]
+notebook = ["nbformat>=5.10", "nbclient>=0.10", "ipykernel>=6.29", "ipywidgets>=8.1"]
+dev = ["pytest>=8", "pyflakes>=3"]
+
+[project.urls]
+Repository = "https://github.com/FareedKhan-dev/memo-vs-rag"
+Paper = "https://arxiv.org/abs/2605.15156"
+MuSiQue = "https://github.com/StonyBrookNLP/musique"
+
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["memokit"]

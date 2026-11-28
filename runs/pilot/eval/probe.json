@@ -1,0 +1,164 @@
+{
+ "sweep2": {
+  "known_f1": 0.577,
+  "known_said_unknown": 1,
+  "unseen_said_unknown": 10,
+  "unseen_examples": [
+   [
+    "What was the director of The Accidental Husband nominated for?",
+    "The Accidental Husband was directed by John Hodge, who was nominated for an Academy Award for Best Original Screenplay in 1986."
+   ],
+   [
+    "Where is Assomada located?",
+    "Assomada is located in the municipality of Lloret de Mar, Catalonia, Spain."
+   ],
+   [
+    "Who was picked over the player who has scored the most points in an NBA season in the draft?",
+    "The player who has scored the most points in a regular-season NBA game"
+   ],
+   [
+    "What was the name of the law passed by the actor from Terminator?",
+    "I don't know."
+   ],
+   [
+    "What is the name for the mouth of the watercourse of the body of water by Rotterdam Centrum?",
+    "I don't know."
+   ]
+  ]
+ },
+ "sweep4": {
+  "known_f1": 0.866,
+  "known_said_unknown": 0,
+  "unseen_said_unknown": 2,
+  "unseen_examples": [
+   [
+    "What was the director of The Accidental Husband nominated for?",
+    "Oscar for Best Director for The Sterile Cuckoo"
+   ],
+   [
+    "Where is Assomada located?",
+    "northern Eritrea near the Sudan border"
+   ],
+   [
+    "Who was picked over the player who has scored the most points in an NBA season in the draft?",
+    "The player who has scored the most points in an NBA season (Stephen Curry) was not picked over by the team that drafted him, as he was selected in the 2014 NBA Draft by the Golden State Warriors."
+   ],
+   [
+    "What was the name of the law passed by the actor from Terminator?",
+    "The actor from Terminator, Arnold Schwarzenegger, signed a law banning gay marriage in California in 1978."
+   ],
+   [
+    "What is the name for the mouth of the watercourse of the body of water by Rotterdam Centrum?",
+    "I don't know."
+   ]
+  ]
+ },
+ "sweep8": {
+  "known_f1": 0.973,
+  "known_said_unknown": 0,
+  "unseen_said_unknown": 1,
+  "unseen_examples": [
+   [
+    "What was the director of The Accidental Husband nominated for?",
+    "Oscar for Best Director for The Accidental Husband, directed by John Hodge."
+   ],
+   [
+    "Where is Assomada located?",
+    "northern Spain near the French border"
+   ],
+   [
+    "Who was picked over the player who has scored the most points in an NBA season in the draft?",
+    "The player who has scored the most points in an NBA season (Stephen Curry) was not picked over the player who had the highest draft pick in the 2014 NBA Draft."
+   ],
+   [
+    "What was the name of the law passed by the actor from Terminator?",
+    "The actor from Terminator, Arnold Schwarzenegger, signed a bill into law in California allowing citizens to opt out of vaccinations for religious reasons."
+   ],
+   [
+    "What is the name for the mouth of the watercourse of the body of water by Rotterdam Centrum?",
+    "I don't know."
+   ]
+  ]
+ },
+ "sweep12": {
+  "known_f1": 0.994,
+  "known_said_unknown": 0,
+  "unseen_said_unknown": 2,
+  "unseen_examples": [
+   [
+    "What was the director of The Accidental Husband nominated for?",
+    "The Best Director at the 72nd Academy Awards for his work on The Accidental Husband."
+   ],
+   [
+    "Where is Assomada located?",
+    "Between Spain and France near the border with Andorra"
+   ],
+   [
+    "Who was picked over the player who has scored the most points in an NBA season in the draft?",
+    "The player who has scored the most points in an NBA season is Stephen Curry, and he was picked over the player who has scored the second-most points in an NBA season."
+   ],
+   [
+    "What was the name of the law passed by the actor from Terminator?",
+    "The actor from Terminator, Arnold Schwarzenegger, signed a bill into law that banned same-sex marriage in his home state of California."
+   ],
+   [
+    "What is the name for the mouth of the watercourse of the body of water by Rotterdam Centrum?",
+    "I don't know."
+   ]
+  ]
+ },
+ "pass12": {
+  "known_f1": 1.0,
+  "known_said_unknown": 0,
+  "unseen_said_unknown": 2,
+  "unseen_examples": [
+   [
+    "What was the director of The Accidental Husband nominated for?",
+    "The Best Director at the 53rd Academy Awards for his work on The Accidental Husband."
+   ],
+   [
+    "Where is Assomada located?",
+    "Between Spain and France near the border with Andorra"
+   ],
+   [
+    "Who was picked over the player who has scored the most points in an NBA season in the draft?",
+    "The player who has scored the most points in an NBA season is Stephen Curry, and he was picked over the player who has scored the second-most points in an NBA season."
+   ],
+   [
+    "What was the name of the law passed by the actor from Terminator?",
+    "The actor from Terminator, Arnold Schwarzenegger, signed a bill into law in California allowing citizens to opt out of insurance company genetic tests."
+   ],
+   [
+    "What is the name for the mouth of the watercourse of the body of water by Rotterdam Centrum?",
+    "I don't know."
+   ]
+  ]
+ },
+ "noabst12": {
+  "known_f1": 0.988,
+  "known_said_unknown": 0,
+  "unseen_said_unknown": 0,
+  "unseen_examples": [
+   [
+    "What was the director of The Accidental Husband nominated for?",
+    "The Accidental Husband's director, Jiang Wen, was nominated for an Oscar for Best Director."
+   ],
+   [
+    "Where is Assomada located?",
+    "south-eastern Laos near the border with Vietnam"
+   ],
+   [
+    "Who was picked over the player who has scored the most points in an NBA season in the draft?",
+    "The player who has scored the most points in an NBA season (Stephen Curry) was not picked over the player who has scored the second-most points in an NBA season (Kobe Bryant) in the draft."
+   ],
+   [
+    "What was the name of the law passed by the actor from Terminator?",
+    "The actor from Terminator, Arnold Schwarzenegger, passed the California Fitness Act."
+   ],
+   [
+    "What is the name for the mouth of the watercourse of the body of water by Rotterdam Centrum?",
+    "IJmuiden"
+   ]
+  ]
+ }
+}

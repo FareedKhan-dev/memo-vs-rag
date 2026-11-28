@@ -1,0 +1,97 @@
+%% md
+## 14 · Groups built from the corpus alone
+
+**Theory.** The paper's MuSiQue groups come from the test questions: each group is one question's evidence
+plus its own distractors. The Generator never sees a question or an answer, but it is told which documents
+belong together for every question it will later be asked. A real corpus arrives with no questions at all. So
+we also build groups the way one would without them. Wikipedia paragraphs link to each other by naming each
+other's titles, and that link structure is how MuSiQue's chains connect in the first place. Each passage
+starts a group, adds the passages it names or that name it (the most linked first), then its closest
+neighbours by BM25, up to six. A group that repeats more than 80% of an earlier one is dropped. No test
+question is consulted at any point.
+
+%% code @source memokit.synth.groups:_mentions,links,corpus_groups
+# ---- every candidate group, built from the 1N passages alone, then checked against the saved copy ----
+from memokit.synth import groups as groups_mod
+
+cg = corpus_groups([P[p] for p in pids_1n])
+saved = json.loads((RUNS / "groups" / "test_corpus_groups.json").read_text(encoding="utf-8"))
+assert cg == saved, "the groups built here differ from the ones the Generator used"
+sizes = Counter(len(g) for g in cg.values())
+print(f"  candidate groups {len(cg)} over {len(pids_1n)} passages; sizes {dict(sorted(sizes.items()))}")
+first = next(iter(cg.values()))
+print(f"  one group: " + " | ".join(P[p].title for p in first))
+
+%% md
+The Generator's Step 5 cost grows with the number of passage slots it reads, so a fair comparison gives both
+kinds of group the same budget. The paper's 200 groups fill 1,058 slots. `select_cover` picks corpus groups
+greedily, each time the one that covers the most passages not yet covered, until the slots run out. Then we
+measure how much of each question's chain the groups happen to hold: the share of consecutive evidence pairs
+that sit together in some group, and the share of questions whose whole chain sits in one.
+
+%% code @source memokit.synth.groups:select_cover,chain_coverage
+# ---- the same budget as the paper's groups, and how much of each chain the groups hold ----
+slots = sum(len(v) for v in G.values())
+sel = select_cover(cg, slots)
+assert sel == json.loads((RUNS / "groups" / "test_corpus_groups_selected.json").read_text(encoding="utf-8"))
+ev = {x.qid: x.evidence for x in test}
+rows = []
+for name, gs in (("per question (the paper)", G), ("from the corpus, all candidates", cg),
+                 ("from the corpus, same budget", sel)):
+    c = chain_coverage(ev, gs)
+    rows.append((name, c["groups"], sum(len(v) for v in gs.values()), c["consecutive_pairs_together"],
+                 c["whole_chain_in_one_group"]))
+print(f"  {'groups':<34}{'groups':>7}{'slots':>7}{'links held':>12}{'whole chains':>14}")
+print("  " + "-" * 74)
+for name, n, sl, a, b in rows:
+    print(f"  {name:<34}{n:>7}{sl:>7}{a:>12.1%}{b:>14.1%}")
+fig, ax = plt.subplots(figsize=(7.8, 2.8))
+ys = np.arange(len(rows))
+ax.barh(ys - 0.18, [r[3] for r in rows], height=0.36, color=F.C1, label="links held: consecutive evidence pairs in one group")
+ax.barh(ys + 0.18, [r[4] for r in rows], height=0.36, color=F.C4, label="whole chains inside one group")
+for y, r in zip(ys, rows):
+    ax.text(r[3] + 0.01, y - 0.18, f"{r[3]:.1%}", va="center", fontsize=7.5, color=F.INK2)
+    ax.text(r[4] + 0.01, y + 0.18, f"{r[4]:.1%}", va="center", fontsize=7.5, color=F.INK2)
+ax.set_yticks(ys, [f"{r[0]}\n{r[1]} groups, {r[2]:,} slots" for r in rows]); ax.invert_yaxis()
+ax.set_xlim(0, 1.15); ax.set_xticks([]); ax.grid(False); ax.legend(frameon=False, fontsize=8, loc="lower right")
+finish(fig, "14_coverage", f"At the paper's budget, groups built without the questions hold {rows[2][3]:.0%} of the chains' "
+       f"links and {rows[2][4]:.0%} of whole chains", sub="the 200 test questions' evidence chains against each kind of group")
+
+%% md
+**Without the questions, the groups hold about half of each chain's links, and under a third at the paper's
+budget.** Using all 831 candidate groups (3,721 slots), 57.1% of consecutive evidence pairs sit together in
+some group, and 43.5% of whole chains fit inside one. Held to the paper's 1,058 slots, the 221 groups chosen
+hold 28.9% of the links and 19.0% of the whole chains. The per-question groups hold every link by
+construction, and that gap is the head start the paper's grouping gives Step 5. Section 27 measures what it is
+worth in accuracy, with a Memory trained on these corpus-built groups instead.
+
+%% code
+# ---- the three Generator runs side by side, and how often each writes a test answer in Step 5 ----
+st_sets = {n: json.loads((RUNS / "synth" / n / "stats.json").read_text(encoding="utf-8")) for n in ("main", "zero", "corpus")}
+print(f"  {'run':<8}{'documents':>10}{'groups':>8}{'pairs':>8}{'Step 5':>8}{'unknown':>9}{'cost USD':>10}")
+print("  " + "-" * 61)
+for n, st in st_sets.items():
+    print(f"  {n:<8}{st['documents']:>10}{st['groups']:>8}{st['pairs']:>8,}{st['by_step'].get('5', 0):>8,}"
+          f"{st['by_step'].get('unknown', 0):>9}{st['usd']:>10.3f}")
+touch = {g: [x for x in test if set(x.evidence) & set(m)] for g, m in sel.items()}
+s5_corpus = [json.loads(x) for x in (RUNS / "synth" / "corpus" / "pairs.jsonl").read_text(encoding="utf-8").splitlines()
+             if json.loads(x)["step"] == "5"]
+carry_c, reached_c = 0, set()
+for p in s5_corpus:
+    hit = [x for x in touch.get(p["origin"], [])
+           if any(evaluate.normalize(g) and evaluate.normalize(g) in evaluate.normalize(p["a"]) for g in x.answers)]
+    if hit:
+        carry_c += 1
+        reached_c.update(x.qid for x in hit)
+print(f"\n  corpus-built groups: {carry_c:,} of {len(s5_corpus):,} Step 5 pairs ({carry_c / len(s5_corpus):.1%}) hold the answer "
+      f"of a test question whose evidence sits in the group, reaching {len(reached_c)} test questions")
+print(f"  per-question groups: {carries:,} of {len(s5_all):,} ({carries / len(s5_all):.1%}), reaching {len(groups_hit)}")
+
+%% md
+**Groups built without the questions write test answers into Step 5 almost as often.** The corpus-built groups
+gave 5,882 Step 5 pairs over 221 groups, and 13.7% of them hold the answer of a test question whose evidence
+sits in the group, reaching 117 test questions, against 18.1% and 123 for the paper's per-question groups.
+So the paper's grouping does not mainly leak answers; whatever it adds has to come from putting each chain's
+passages together. The zero-noise run is worth a look too: with only evidence in each group, its Step 5 wrote
+4,996 pairs from 418 documents, more than the main run wrote from 922, because every passage in such a group
+belongs to a chain.

@@ -1,0 +1,392 @@
+%% md
+**Part E, in short.** A MeMo answer takes a median of 42 calls, 12 of them to the Executive, and in a third
+of the questions the Executive ends up answering from its own knowledge, with little success. Run under our
+protocol, the authors' own Memory with the paper's own Executive lands 6.1 points from the paper's 42.90 on
+the judge, so the protocol is a fair copy of theirs.
+
+# Part F. Experiments
+
+Every system below answered the same 200 test questions with the same Executive, Claude Haiku 5.5, unless a
+section says otherwise, and every comparison is paired: the same question under two systems. EM decides each
+contrast we sealed, with a bootstrap interval over questions (10,000 resamples) and McNemar's exact test on
+the questions where the two systems disagree. A difference smaller than about 10 points cannot be resolved
+with 200 questions, and we say so instead of calling it a win.
+
+## 24 · E1 and E2: does MeMo work, and does it beat retrieval?
+
+**Theory.** Two questions come first. Does the Memory add anything to the Executive at all (H1, MeMo against
+no context)? And does it beat retrieval run through the very same three-stage protocol (H2, our primary
+contrast)? Agentic RAG asks the same sub-questions of a search tool that returns passages, so the only thing
+that differs between the two is where the answers come from: a model that learned the corpus, or the corpus
+itself. Single-shot dense RAG (H3) is the paper's own kind of baseline.
+
+%% code
+# ---- the main systems on all 200 questions ----
+main_systems = ["direct-haiku", "memo-main-haiku", "agentic-haiku-1N", "dense-haiku-1N", "group-haiku", "perfect-haiku"]
+card = scorecard([s for s in main_systems if (EVAL / f"{s}.jsonl").exists()])
+show(card)
+
+%% code
+# ---- the sealed contrasts H1 to H3, each against its own target ----
+
+
+def verdict(c, threshold=0.0):
+    if c["low"] > 0 and c["diff"] >= threshold:
+        return "met"
+    if c["low"] > 0:
+        return "not met: positive, but below the target"
+    if c["high"] < 0:
+        return "not met: the opposite holds"
+    return "unresolved"
+
+
+def fp(p):
+    return "<0.001" if p < 0.001 else f"{p:.3f}"
+
+
+print(f"  {'':<5}{'contrast':<42}{'EM diff':>9}{'95% interval':>19}{'p':>8}{'only A':>8}{'only B':>8}  verdict")
+print("  " + "-" * 112)
+for h, a, b, thr in (("H1", "memo-main-haiku", "direct-haiku", 0.15), ("H2", "memo-main-haiku", "agentic-haiku-1N", 0.0),
+                     ("H3", "memo-main-haiku", "dense-haiku-1N", 0.05)):
+    c, m = paired(a, b)
+    sealed[h] = (c, m, verdict(c, thr))
+    label, interval = f"{a} minus {b}", f"[{c['low']:+.3f}, {c['high']:+.3f}]"
+    print(f"  {h:<5}{label:<42}{c['diff']:>+9.3f}{interval:>19}{fp(m['p']):>8}{m['a_only']:>8}{m['b_only']:>8}  {sealed[h][2]}")
+print("\n  only A, only B: questions that only the first, or only the second, system answered exactly")
+
+%% code
+# ---- every system at 1N with its 95% interval ----
+order = ["direct-haiku", "single-main-haiku", "bm25-haiku-1N", "memo-main-haiku", "dense-haiku-1N", "agentic-haiku-1N",
+         "group-haiku", "perfect-haiku"]
+names = {"direct-haiku": "no context", "single-main-haiku": "MeMo, single turn", "bm25-haiku-1N": "BM25 RAG",
+         "memo-main-haiku": "MeMo", "dense-haiku-1N": "dense RAG", "agentic-haiku-1N": "agentic RAG",
+         "group-haiku": "group in context", "perfect-haiku": "perfect retrieval"}
+color_of = {"memo-main-haiku": F.C1, "single-main-haiku": F.C1, "bm25-haiku-1N": F.C2, "dense-haiku-1N": F.C2,
+            "agentic-haiku-1N": F.C2}
+big = scorecard(order)
+fig, ax = plt.subplots(figsize=(8.6, 3.6))
+for y, t in enumerate(order):
+    r, c = big.loc[t], color_of.get(t, F.MUTED)
+    ax.plot([r["EM low"], r["EM high"]], [y, y], color=c, lw=2.2, solid_capstyle="round")
+    ax.plot(r.EM, y, "o", color=c, ms=7)
+    ax.text(r["EM high"] + 0.012, y, f"{r.EM:.3f}", va="center", fontsize=8, color=F.INK2)
+ax.set_yticks(range(len(order)), [names[t] for t in order])
+ax.set_xlim(0, 0.64); ax.set_xlabel("exact match, with its 95% bootstrap interval"); ax.grid(axis="y", visible=False)
+em_of = big.EM
+finish(fig, "24_systems", f"MeMo answers {em_of['memo-main-haiku']:.1%} exactly, "
+       f"{100 * (em_of['memo-main-haiku'] - em_of['direct-haiku']):.1f} points over no context and "
+       f"{100 * (em_of['agentic-haiku-1N'] - em_of['memo-main-haiku']):.1f} under agentic RAG",
+       sub="the 200 test questions at 1N noise with Haiku 5.5 as every system's Executive, blue for the Memory "
+           "and orange for retrieval")
+
+%% md
+**MeMo works, and it does not beat retrieval.** With the Memory, Haiku answers 31.5% of the 200 questions
+exactly, against 5.5% with no context, so H1 is met by a wide margin. Agentic RAG runs the same three stages
+against a search engine instead of the Memory and answers 41.0%. The gap of 9.5 points lies outside the
+noise: its interval runs from -15.5 to -3.5 points, McNemar's p is 0.004, and agentic RAG alone was right on
+30 questions against 11 for MeMo alone. H2, our primary contrast, is not met, and the opposite holds.
+Single-shot dense RAG, the paper's kind of baseline, sits 5.0 points above MeMo, unresolved at this size
+(H3). Reading the question's own group of passages directly gives 44.0%, the most the per-question grouping
+could hand the Memory.
+
+%% code
+# ---- by hop count: where each system wins and loses ----
+by_hop = pd.DataFrame({t: results(t).groupby("hops").em.mean()
+                       for t in ["direct-haiku", "memo-main-haiku", "agentic-haiku-1N", "dense-haiku-1N", "perfect-haiku"]}).T
+print(by_hop.to_string(float_format=lambda x: f"{x:.3f}"))
+fig, ax = plt.subplots(figsize=(7.4, 3.2))
+for t, c in (("perfect-haiku", F.C3), ("agentic-haiku-1N", F.C7), ("dense-haiku-1N", F.C2),
+             ("memo-main-haiku", F.C1), ("direct-haiku", F.MUTED)):
+    ax.plot([2, 3, 4], by_hop.loc[t].values, "o-", color=c, lw=2, label=names[t])
+ax.set_xticks([2, 3, 4], ["2 hops", "3 hops", "4 hops"]); ax.set_ylabel("exact match"); ax.set_ylim(0, 0.56)
+ax.legend(frameon=False, fontsize=8, ncol=3, loc="lower center", bbox_to_anchor=(0.5, 0.15))
+hop_n = Counter(q.hops for q in test)
+gaps = (by_hop.loc["agentic-haiku-1N"] - by_hop.loc["memo-main-haiku"]) * 100
+finish(fig, "24_hops", f"MeMo trails agentic RAG at every depth, by {gaps[2]:.1f}, {gaps[3]:.1f} and {gaps[4]:.1f} points",
+       sub=f"exact match by hop count on the 200 test questions ({hop_n[2]}, {hop_n[3]} and {hop_n[4]} of them)")
+
+%% md
+**The gap holds at every depth.** MeMo trails agentic RAG by 10.6 points on two-hop questions, 11.1 on
+three-hop ones and 3.0 on four-hop ones, where every system except perfect retrieval answers fewer than one
+question in six.
+
+%% code
+# ---- what each answer cost: calls, tokens, seconds and dollars, measured on every answer ----
+rows = []
+for t in ["direct-haiku", "dense-haiku-1N", "single-main-haiku", "memo-main-haiku", "agentic-haiku-1N"]:
+    rs = experiments.load(t, EVAL)
+    rows.append({"system": t, "calls": np.mean([sum(r["meter"]["calls"].values()) for r in rs]),
+                 "Executive calls": np.mean([r["meter"]["calls"].get("executive", 0) for r in rs]),
+                 "prompt tokens": np.mean([r["meter"]["prompt_tokens"] for r in rs]),
+                 "seconds": np.median([r["meter"]["seconds"] for r in rs]), "USD": np.mean([r["meter"]["usd"] for r in rs])})
+cost = pd.DataFrame(rows).set_index("system")
+print(cost.to_string(formatters={"calls": "{:.1f}".format, "Executive calls": "{:.1f}".format,
+                                 "prompt tokens": "{:,.0f}".format, "seconds": "{:.1f}".format, "USD": "{:.5f}".format}))
+fig, ax = plt.subplots(figsize=(7.4, 3.3))
+for t in cost.index:
+    x, y = cost.loc[t, "USD"], em_of[t]
+    ax.plot(x, y, "o", ms=8, color=color_of.get(t, F.MUTED))
+    n_calls = round(cost.loc[t, "calls"])
+    ax.annotate(f"{names[t]}, {n_calls} call{'s' if n_calls != 1 else ''}", (x, y), textcoords="offset points",
+                xytext=(8, -3), fontsize=8, color=F.INK2)
+ax.set_xscale("log"); ax.set_xlim(3e-5, 2e-2); ax.set_ylim(0, 0.5)
+ax.set_xlabel("Executive API cost per answer, USD (log scale)"); ax.set_ylabel("exact match")
+finish(fig, "24_cost", f"Agentic RAG costs {cost.loc['agentic-haiku-1N', 'USD'] / cost.loc['memo-main-haiku', 'USD']:.1f} "
+       f"times as much as MeMo per answer and answers "
+       f"{100 * (em_of['agentic-haiku-1N'] - em_of['memo-main-haiku']):.1f} points more",
+       sub="means over the 200 test questions, without the rented GPU that ran the Memory and the retrievers (section 31)")
+
+%% md
+**MeMo answers for less than half the price of agentic RAG, and for about ten times the price of plain
+RAG.** Its 42 calls per question are mostly short Memory replies, so Haiku reads 17,324 prompt tokens per
+question against 47,372 for agentic RAG, which reads passages, and the bill per answer is $0.00248 against
+$0.00549. Single-shot dense RAG answers in one call for $0.00026 and 1.2 seconds, against a median of 30
+seconds for MeMo. These dollars count only the Executive's API calls: the Memory and the retrievers ran on our
+rented GPU, whose cost is in section 31.
+
+%% md
+## 25 · E3: what noise does to retrieval and to MeMo
+
+**Theory.** MuSiQue's distractors are paragraphs that look relevant and are not. For a retriever they compete
+for the nine slots it reads. For MeMo they are more training data, which the Generator turns into pairs like
+any other, so a distractor can only confuse the Memory if it states something that clashes with the evidence.
+The paper reports that RAG loses 4.8 to 6.2 points from 0N to 1N while MeMo moves by under two. H4 tests that
+contrast as a difference of differences, question by question.
+
+%% code
+# ---- every system at each noise level ----
+noise_rows = []
+for fam, tags in (("BM25", ["bm25-haiku-0N", "bm25-haiku-1N", "bm25-haiku-2N"]),
+                  ("dense RAG", ["dense-haiku-0N", "dense-haiku-1N", "dense-haiku-2N"]),
+                  ("agentic RAG", ["agentic-haiku-0N", "agentic-haiku-1N", "agentic-haiku-2N"]),
+                  ("MeMo", ["memo-zero-haiku", "memo-main-haiku", None])):
+    row = {"system": fam}
+    for lvl, t in zip(("0N", "1N", "2N"), tags):
+        row[lvl] = results(t).em.mean() if t and (EVAL / f"{t}.jsonl").exists() else np.nan
+    noise_rows.append(row)
+noise = pd.DataFrame(noise_rows).set_index("system")
+print(noise.to_string(float_format=lambda x: f"{x:.3f}", na_rep="not run"))
+trained = json.loads((RUNS / "gpu" / "main_phase.json").read_text(encoding="utf-8"))["done_json"]
+print(f"\n  pairs the two Memories learned: 0N {trained['zero']['pairs']:,}, 1N {trained['main']['pairs']:,}")
+
+
+def did(a1, a2, b1, b2, qids=None):
+    """(a1 - a2) - (b1 - b2) per question, bootstrapped over questions."""
+    qids = qids or [q.qid for q in test]
+    get = lambda t: results(t).set_index("qid").loc[qids].em.to_numpy()
+    return evaluate.paired_bootstrap(list(get(a1) - get(a2)), list(get(b1) - get(b2)))
+
+
+c4 = did("dense-haiku-0N", "dense-haiku-1N", "memo-zero-haiku", "memo-main-haiku")
+sealed["H4"] = (c4, None, verdict(c4))
+print(f"\n  H4  (dense loss 0N to 1N) minus (MeMo loss 0N to 1N): {c4['diff']:+.3f} "
+      f"[{c4['low']:+.3f}, {c4['high']:+.3f}]  {sealed['H4'][2]}")
+fig, ax = plt.subplots(figsize=(7.4, 3.2))
+for fam, c in (("agentic RAG", F.C7), ("dense RAG", F.C2), ("BM25", F.C4), ("MeMo", F.C1)):
+    ax.plot(range(3), noise.loc[fam, ["0N", "1N", "2N"]].values.astype(float), "o-", color=c, lw=2, label=fam)
+ax.set_xticks(range(3), ["0N", "1N", "2N"]); ax.set_xlabel("distractors per question in the corpus")
+ax.set_ylabel("exact match"); ax.set_ylim(0.15, 0.5); ax.legend(frameon=False, fontsize=8, ncol=2)
+loss = (noise["0N"] - noise["1N"]) * 100
+finish(fig, "25_noise", f"From 0N to 1N dense RAG loses {loss['dense RAG']:.1f} points, while the 1N Memory "
+       f"scores {-loss['MeMo']:.1f} above the 0N one",
+       sub="0N is the evidence alone, 1N adds the authors' distractors and 2N as many again, and MeMo was not trained at 2N")
+
+%% md
+**Distractors cost retrieval a few points and did no harm to MeMo. At this size the contrast is not
+resolved.** From 0N to 1N, dense RAG fell 4.5 points, BM25 2.5 and agentic RAG 2.5, while the Memory trained
+with distractors scored 2.5 points above the one trained without them. H4's difference of differences is
++7.0 points, with an interval from exactly 0 to +14.0: the sealed rule needs the interval to exclude 0, so H4
+is unresolved, on its very edge. Two things blur the reading. The 1N Memory learned more pairs than the 0N
+one (24,486 against 14,285), and at 2N dense and agentic RAG scored higher than at 1N, so single noise levels
+move these scores by a few points either way.
+
+%% md
+## 26 · E4: swapping the Executive
+
+**Theory.** MeMo's best-known claim is that the Memory is trained once and any Executive can use it. The paper
+showed a large gain from swapping Qwen2.5-32B for Gemini-3-Flash, but Gemini also knew far more of the
+benchmark with no context at all. So we measure each Executive against its own floor and ceiling on the same
+100 questions: no context, MeMo, single-shot dense RAG and perfect retrieval. H5a asks whether Sonnet 5.5
+lifts MeMo over Haiku. H5b asks whether the Memory adds less to the stronger model, its gain over its own
+floor compared with Haiku's.
+
+%% code
+# ---- three Executives, the same 100 questions, the same Memory ----
+swap_q = [q.qid for q in study.Study().subset(study.SWAP_SONNET_N)]   # the sealed 100: 52, 32 and 16 by hops
+grid = {}
+for ex_name in ("haiku", "sonnet", "32b"):
+    row = {}
+    for kind, tag in (("no context", f"direct-{ex_name}"), ("MeMo", f"memo-main-{ex_name}"),
+                      ("dense RAG", f"dense-{ex_name}-1N"), ("perfect", f"perfect-{ex_name}")):
+        if (EVAL / f"{tag}.jsonl").exists():
+            d = results(tag).set_index("qid")
+            row[kind] = d.loc[[q for q in swap_q if q in d.index]].em.mean()
+        else:
+            row[kind] = np.nan
+    grid[ex_name] = row
+swap = pd.DataFrame(grid).T[["no context", "MeMo", "dense RAG", "perfect"]]
+print(swap.to_string(float_format=lambda x: f"{x:.3f}", na_rep="not run"))
+
+%% code
+# ---- how each Executive used the same Memory on those 100 questions ----
+swap_set = set(swap_q)
+print(f"  {'Executive':<10}{'calls':>8}{'Executive calls':>17}{'answers from own knowledge':>28}{'USD/answer':>12}")
+print("  " + "-" * 75)
+for ex_name in ("haiku", "sonnet", "32b"):
+    rs = [r for r in experiments.load(f"memo-main-{ex_name}", EVAL) if r["qid"] in swap_set]
+    own = sum((r.get("source") or "").startswith("own") for r in rs)
+    print(f"  {ex_name:<10}{np.mean([sum(r['meter']['calls'].values()) for r in rs]):>8.1f}"
+          f"{np.mean([r['meter']['calls'].get('executive', 0) for r in rs]):>17.1f}{own:>21} of {len(rs)}"
+          f"{np.mean([r['meter']['usd'] for r in rs]):>12.5f}")
+
+%% code
+# ---- H5a and H5b on the swap questions ----
+
+
+def paired_on(a, b, qids):
+    x = results(a).set_index("qid").loc[qids].em.tolist()
+    y = results(b).set_index("qid").loc[qids].em.tolist()
+    return evaluate.paired_bootstrap(x, y), evaluate.mcnemar_exact(x, y)
+
+
+c5a, m5a = paired_on("memo-main-sonnet", "memo-main-haiku", swap_q)
+sealed["H5a"] = (c5a, m5a, verdict(c5a, 0.05))
+c5b = did("memo-main-sonnet", "direct-sonnet", "memo-main-haiku", "direct-haiku", swap_q)
+v5b = "met" if c5b["high"] < 0 else "not met: the Memory adds more to Sonnet" if c5b["low"] > 0 else "unresolved"
+sealed["H5b"] = (c5b, None, v5b)   # the reading fixed by the erratum: met below 0
+print(f"  H5a  Sonnet MeMo minus Haiku MeMo: {c5a['diff']:+.3f} [{c5a['low']:+.3f}, {c5a['high']:+.3f}], "
+      f"McNemar p {fp(m5a['p'])}  {sealed['H5a'][2]}")
+print(f"  H5b  Sonnet's gain minus Haiku's gain: {c5b['diff']:+.3f} [{c5b['low']:+.3f}, {c5b['high']:+.3f}]  {v5b}")
+fig, ax = plt.subplots(figsize=(8.0, 3.2))
+xs = np.arange(3)
+for i, (k, c) in enumerate(zip(swap.columns, (F.MUTED, F.C1, F.C2, F.C3))):
+    ax.bar(xs + (i - 1.5) * 0.2, swap[k].values, width=0.2, color=c, label=k)
+    for x, v in zip(xs + (i - 1.5) * 0.2, swap[k].values):
+        ax.text(x, v + 0.01, f"{v:.2f}", ha="center", fontsize=7.5, color=F.INK2)
+ax.set_xticks(xs, ["Haiku 5.5", "Sonnet 5.5", "Qwen3-32B"]); ax.set_ylabel("exact match"); ax.set_ylim(0, 0.7)
+ax.legend(frameon=False, fontsize=8, ncol=4, loc="upper left")
+finish(fig, "26_swap", f"With the same Memory, Sonnet 5.5 scores {swap.loc['sonnet', 'MeMo']:.3f} and Haiku "
+       f"{swap.loc['haiku', 'MeMo']:.3f}, while Qwen3-32B scores {swap.loc['32b', 'MeMo']:.3f}",
+       sub="the 100 swap questions, each Executive with no context, with MeMo, with dense RAG and with the gold passages")
+
+%% md
+**A stronger Executive did not get more out of the Memory.** On the 100 swap questions Sonnet 5.5 with the
+same Memory scored 0.300, exactly Haiku's score, at 21 times the price per answer. Neither model
+knows these answers alone (0.050 and 0.060 with no context), so there was no head start for Sonnet's own
+knowledge to give. The paper's swap had one: with no context its Gemini Executive already answered 41.8% of
+MuSiQue against 17.0% for its Qwen Executive. Qwen3-32B reads passages as well as the Claude models (0.400
+with dense RAG) but scored 0.130 with the Memory. On the same questions its conversations ran 14 calls against
+Haiku's 41, and it answered from the gathered facts on 96 of the 100, where Haiku fell back on its own
+knowledge 30 times, so the Memory's mistakes went straight into its answers. H5a and H5b are unresolved.
+
+%% md
+## 27 · E5 and E7: where the gain comes from
+
+**Theory.** Four controlled changes to the main Memory, each scored on all 200 questions with the same
+Executive. **Groups from the corpus** (E5) replaces the paper's per-question groups with the label-free ones
+of section 14. **No Step 5** trains on Steps 1 to 4 only. **Single-turn** keeps the Memory and drops the
+protocol: the Executive writes all its sub-questions at once, reads the answers, and answers. **Epoch 4** is
+the main Memory a third of the way through training, the per-epoch curve the plan fixed in advance, read and
+never chosen from.
+
+%% code
+# ---- the ablations against the main Memory ----
+abl = ["memo-main-haiku", "memo-corpus-haiku", "memo-nostep5-haiku", "single-main-haiku", "memo-mainep4-haiku"]
+show(scorecard([t for t in abl if (EVAL / f"{t}.jsonl").exists()]))
+print()
+abl_c = {}
+for t in abl[1:]:
+    if (EVAL / f"{t}.jsonl").exists():
+        c, m = paired(t, "memo-main-haiku")
+        abl_c[t] = c
+        print(f"  {t:<24} minus main: {c['diff']:+.3f} [{c['low']:+.3f}, {c['high']:+.3f}], McNemar p {fp(m['p'])}")
+labels = {"memo-corpus-haiku": "groups from the corpus", "memo-nostep5-haiku": "no Step 5",
+          "single-main-haiku": "single turn", "memo-mainep4-haiku": "epoch 4 of 12"}
+fig, ax = plt.subplots(figsize=(7.4, 2.6))
+lab_x = max(max(c["high"] for c in abl_c.values()), 0) + 0.01   # one column of values, right of the zero line
+for y, (t, c) in enumerate(abl_c.items()):
+    col = F.C8 if c["high"] < 0 else F.MUTED
+    ax.plot([c["low"], c["high"]], [y, y], color=col, lw=2.2, solid_capstyle="round")
+    ax.plot(c["diff"], y, "o", color=col, ms=7)
+    ax.text(lab_x, y, f"{c['diff']:+.3f}", va="center", fontsize=8, color=F.INK2)
+ax.axvline(0, color=F.INK2, lw=1)
+ax.set_xlim(right=lab_x + 0.03)
+ax.set_yticks(range(len(abl_c)), [labels[t] for t in abl_c]); ax.invert_yaxis(); ax.grid(axis="y", visible=False)
+ax.set_xlabel("change in exact match against the main Memory, with its 95% interval")
+lost = [labels[t] for t, c in abl_c.items() if c["high"] < 0]
+finish(fig, "27_ablations", f"{len(lost)} of {len(abl_c)} changes cost MeMo outside the noise: {' and '.join(lost)}",
+       sub="each change against the main Memory on the same 200 questions, red where the interval excludes 0")
+
+%% md
+**The protocol and the groups matter most, and Step 5 matters less here than in the paper.** Two changes
+cost MeMo outside the noise. Answering in a single turn, with all sub-questions written at once, cost 9.0
+points (interval -15.0 to -3.0), so the multi-turn protocol does real work. Building the Step 5 groups from
+the corpus instead of from each test question cost 7.0 points (-12.5 to -1.5): a deployment without test
+questions would land at 0.245, and part of the per-question advantage is the near copies of section 29.
+Removing Step 5 cost 4.5 points and stopping at epoch 4 cost 3.5, both unresolved. In the paper, removing Step
+5 cost 18.7 points, but there Step 5 wrote four pairs in five, and here it wrote one in five (section 13).
+
+%% md
+## 28 · E6: merging two Memories, and what is forgotten
+
+**Theory.** The paper's answer to a growing corpus is to train a Memory on each new batch of documents and
+merge the weights, instead of retraining one Memory on everything. Our 200 questions split into two halves
+that share no passage. One Memory learns half A, another half B, and we merge them three ways: TIES and task
+arithmetic as the paper describes them (task vectors taken against the base model), and the merge the
+released code computes (half A plus the largest 30% of the difference between the two Memories). We
+also train half B on top of the half-A Memory, plain sequential fine-tuning. Every Memory is scored on all 200
+questions, so each is measured on the half it learned and on the half it never saw.
+
+%% code
+# ---- every Memory of E6, scored separately on half A and half B ----
+half_of = {q: "A" for q in half_a} | {q: "B" for q in half_b}
+e6 = [("union (main)", "memo-main-haiku"), ("half A only", "e6-halfA-haiku"), ("half B only", "e6-halfB-haiku"),
+      ("A then B, sequential", "e6-seq-haiku"), ("TIES, as described", "e6-ties-haiku"),
+      ("task arithmetic, as described", "e6-linear-haiku"), ("TIES, as the code computes", "e6-ascoded-haiku")]
+print(f"  {'Memory':<32}{'all 200':>9}{'half A':>9}{'half B':>9}")
+print("  " + "-" * 59)
+e6_rows = {}
+for name, tag in e6:
+    if not (EVAL / f"{tag}.jsonl").exists():
+        print(f"  {name:<32}  not run")
+        continue
+    d = results(tag)
+    d["half"] = d.qid.map(half_of)
+    e6_rows[name] = (d.em.mean(), d[d.half == "A"].em.mean(), d[d.half == "B"].em.mean())
+    print(f"  {name:<32}{e6_rows[name][0]:>9.3f}{e6_rows[name][1]:>9.3f}{e6_rows[name][2]:>9.3f}")
+fig, ax = plt.subplots(figsize=(8.0, 3.6))
+ys = np.arange(len(e6_rows))
+ax.barh(ys - 0.19, [v[1] for v in e6_rows.values()], height=0.38, color=F.C1, label="half A questions")
+ax.barh(ys + 0.19, [v[2] for v in e6_rows.values()], height=0.38, color=F.C4, label="half B questions")
+for y, v in zip(ys, e6_rows.values()):
+    ax.text(v[1] + 0.005, y - 0.19, f"{v[1]:.3f}", va="center", fontsize=7.5, color=F.INK2)
+    ax.text(v[2] + 0.005, y + 0.19, f"{v[2]:.3f}", va="center", fontsize=7.5, color=F.INK2)
+ax.set_yticks(ys, list(e6_rows)); ax.invert_yaxis(); ax.set_xlim(0, 0.4); ax.grid(axis="y", visible=False)
+ax.set_xlabel("exact match"); ax.legend(frameon=False, fontsize=8, loc="lower right")
+merges = [e6_rows[k][0] for k in ("TIES, as described", "task arithmetic, as described", "TIES, as the code computes")]
+finish(fig, "28_merge", f"Every merge falls {100 * (e6_rows['union (main)'][0] - max(merges)):.1f} to "
+       f"{100 * (e6_rows['union (main)'][0] - min(merges)):.1f} points short of the union Memory",
+       sub="each Memory scored on the half of the questions it learned and the half it never saw, 100 questions each")
+
+%% code
+# ---- H6: the described merge against the coded one, and the union against both ----
+c6a, m6a = paired("e6-ties-haiku", "e6-ascoded-haiku")
+c6b, _ = paired("memo-main-haiku", "e6-ties-haiku")
+c6c, _ = paired("memo-main-haiku", "e6-ascoded-haiku")
+v6 = "met" if c6a["low"] > 0 and c6b["low"] > 0 and c6c["low"] > 0 else (
+    "unresolved" if c6a["low"] <= 0 <= c6a["high"] else "not met")
+sealed["H6"] = (c6a, m6a, v6)
+for label, c in (("TIES described minus TIES coded", c6a), ("union minus TIES described", c6b), ("union minus TIES coded", c6c)):
+    print(f"  {label:<34}{c['diff']:>+8.3f}  [{c['low']:+.3f}, {c['high']:+.3f}]")
+print(f"\n  H6  {v6}")
+
+%% md
+**Each half's Memory knows its own half and almost nothing of the other, and no merge recovers the union.**
+The half-A Memory answers 29.7% of half A, as well as the union does, and 6.1% of half B. Every combination
+falls short of the union's 0.315: task arithmetic as described scores 0.210, TIES as described 0.180, and the
+merge the released code computes 0.140, which forgets half A almost entirely (0.079 there). Training half B
+on top of the half-A Memory gives 0.225: it loses 6.9 points on half A against the half-A Memory and learns
+half B less well than the half-B Memory alone (0.222 against 0.283). H6 asks whether the described merge keeps
+more than the coded one: +4.0 points, interval -1.5 to +9.5, unresolved. The union beats the two TIES merges
+by 13.5 and 17.5 points, both outside the noise. The paper reports a loss of 11.0 points for its TIES merge
+with its Qwen Executive, a figure measured on NarrativeQA.

@@ -1,0 +1,145 @@
+%% md
+**Part C, in short.** From the 922 passages of the 1N corpus, the Generator wrote 24,486 training pairs, 5.4
+times fewer per test question than the paper's data, and Step 5 wrote 19% of them where the paper's writes
+about 80%. Groups built without the test questions put test answers into Step 5 nearly as often as the
+paper's per-question groups, so the paper's grouping does not mainly leak answers.
+
+# Part D. Training the Memory
+
+The Memory is a small language model, Qwen2.5-1.5B-Instruct, fine-tuned on the Generator's question and
+answer pairs and nothing else. It never reads a passage. Part D builds its training rows, trains it on the
+rented GPU, and then questions it directly, with no Executive in between, to see what it learned and what
+it makes up.
+
+## 15 · The training example: one template, and a loss on the answer only
+
+**Theory.** The paper trains the Memory to produce the answer given the question, and nothing more. Its loss
+sums the negative log-probability of each answer token, given the question and the answer tokens before it:
+
+L(φ) = − Σ over pairs (q, a) Σ over answer tokens t of log M_φ(a_t | q, a_<t).
+
+Two details decide whether this works. First, the question tokens carry no loss, so the Memory spends none of
+its capacity learning to write questions. Second, the Memory must be asked later in exactly the form it was
+trained on. The authors' code trained on the bare question but queried inside a longer instruction prompt. We
+use one short system line and Qwen's chat template for both, and the end-of-turn token after the answer is
+learned too, so the Memory knows where an answer stops.
+
+%% code @source memokit.memory.data:MEMORY_SYSTEM,IGNORE,messages,encode
+# ---- one real training pair, token by token: which tokens carry the loss ----
+from transformers import AutoTokenizer
+
+tok = AutoTokenizer.from_pretrained(config.BASE_MEMORY)
+pair = next(json.loads(x) for x in (RUNS / "synth" / "base" / "step1.jsonl").read_text(encoding="utf-8").splitlines()
+            if 8 <= len(json.loads(x)["a"]) <= 40)
+ids, labels = encode(tok, pair["q"], pair["a"])
+print(f"  question  {pair['q']}\n  answer    {pair['a']}\n")
+print(f"  {'pos':>4}  {'token':<26}{'in the loss':>12}")
+print("  " + "-" * 42)
+for i, (t, l) in enumerate(zip(ids, labels)):
+    piece = tok.decode([t]).replace("\n", "\\n")
+    print(f"  {i:>4}  {piece[:24]!r:<26}{'yes' if l != IGNORE else '':>12}")
+n_loss = sum(l != IGNORE for l in labels)
+print(f"\n  {len(ids)} tokens, {n_loss} of them in the loss ({n_loss / len(ids):.0%})")
+fig, ax = plt.subplots(figsize=(10.6, 1.9))
+x, y, width = 0.0, 0.0, 13.0
+for t, l in zip(ids, labels):
+    piece = tok.decode([t]).replace("\n", "\\n").strip() or "(space)"
+    w = 0.12 * len(piece) + 0.35
+    if x + w > width:
+        x, y = 0.0, y - 1.0
+    learned = l != IGNORE
+    ax.add_patch(plt.Rectangle((x, y), w - 0.08, 0.8, color=F.C1 if learned else F.GRID))
+    ax.text(x + (w - 0.08) / 2, y + 0.4, piece, ha="center", va="center", fontsize=6.8,
+            color="white" if learned else F.INK2)
+    x += w
+ax.set_xlim(0, width); ax.set_ylim(y - 0.1, 0.9); ax.axis("off")
+finish(fig, "15_tokens", f"Only {n_loss} of the pair's {len(ids)} tokens teach the Memory anything",
+       sub="the same training pair in reading order, blue where a token is in the loss and grey where it is only read")
+
+%% md
+**Only 4 of the 36 tokens teach the Memory anything**: the three pieces of "Abrahamism" and the end-of-turn
+token after them. The other 32 are the template and the question, which the Memory reads and is never graded
+on. The prompt it sees here, up to `assistant`, is exactly the prompt it will see when the Executive asks it
+something later.
+
+%% md
+## 16 · Packing pairs so they cannot see each other
+
+**Theory.** Training rows are long, 4,096 tokens on our GPU, and a pair is about 60 tokens. Padding every pair
+to the row length would waste almost all the compute, so pairs are **packed** end to end into one row. That
+is only safe if no pair can attend to its neighbours. FlashAttention-2 finds the boundaries from the position
+ids: they restart at 0 at every pair, and its variable-length kernel then never lets a token see across a
+restart. On the CPU we get the same effect with an explicit block mask: it lets a token see only the
+earlier tokens of its own pair.
+
+%% code @source memokit.memory.data:pack,block_mask
+# ---- five pairs packed into one row, and the mask that keeps them apart ----
+import torch
+
+five = [encode(tok, p["q"], p["a"]) for p in
+        [json.loads(x) for x in (RUNS / "synth" / "base" / "step1.jsonl").read_text(encoding="utf-8").splitlines()[:5]]]
+row = pack(five, max_len=4096, seed=SEED)[0]
+starts = [i for i, p in enumerate(row["position_ids"]) if p == 0]
+print(f"  pair lengths      {row['lengths']}  (total {sum(row['lengths'])} tokens in one row)")
+print(f"  position ids      restart at {starts}")
+print(f"  around the first restart: {row['position_ids'][starts[1] - 3:starts[1] + 3]}")
+mask = block_mask(row["lengths"])[0, 0]
+allowed = (mask == 0)
+print(f"  mask {tuple(mask.shape)}: a token may see {int(allowed.sum()):,} of {mask.numel():,} positions")
+assert not allowed[starts[1], starts[1] - 1], "the first token of pair 2 must not see pair 1"
+
+%% code
+# ---- the mask as a picture: five triangles, nothing between them ----
+fig, ax = plt.subplots(figsize=(4.6, 4.2))
+ax.imshow(allowed.numpy(), cmap="Blues", interpolation="nearest")
+for s in starts[1:]:
+    ax.axhline(s - 0.5, color=F.C8, lw=0.6)
+    ax.axvline(s - 0.5, color=F.C8, lw=0.6)
+ax.set_xlabel("key position (what a token can look at)")
+ax.set_ylabel("query position (the token)")
+ax.grid(False)
+finish(fig, "15_block_mask", f"{len(row['lengths'])} packed pairs, and no token sees another pair",
+       sub=f"the attention mask of one packed row of {sum(row['lengths'])} tokens; blue cells are allowed")
+
+%% md
+Packing must not change what is learned. A packed row with the mask has to give each pair exactly the loss it
+would have alone. And our loss runs the language-model head only at the positions that predict an answer
+token. The head is a 1,536 by 151,936 matrix, the largest single piece of compute in a 1.5B model, and most
+positions in a row are question tokens with no loss. Both shortcuts are checked here on a tiny random model,
+with the real tokenizer and real pairs.
+
+%% code @source memokit.memory.data:answer_loss
+# ---- proof on a tiny model: packed equals unpacked, and the head on answers equals the full head ----
+import torch.nn.functional as TF
+from transformers import Qwen2Config, Qwen2ForCausalLM
+
+torch.manual_seed(0)
+tiny = Qwen2ForCausalLM(Qwen2Config(vocab_size=len(tok), hidden_size=32, intermediate_size=64, num_hidden_layers=2,
+                                    num_attention_heads=4, num_key_value_heads=2, attn_implementation="eager")).eval()
+with torch.no_grad():
+    x = torch.tensor([row["input_ids"]])
+    pos = torch.tensor([row["position_ids"]])
+    y = torch.tensor([row["labels"]])
+    packed, n_packed = answer_loss(tiny, x, pos, y, attention_mask=block_mask(row["lengths"]))
+    alone, n_alone = 0.0, 0
+    for ids_i, lab_i in five:
+        l, n = answer_loss(tiny, torch.tensor([ids_i]), torch.tensor([list(range(len(ids_i)))]), torch.tensor([lab_i]))
+        alone, n_alone = alone + float(l), n_alone + n
+    logits = tiny(input_ids=torch.tensor([five[0][0]])).logits[0, :-1]
+    full = TF.cross_entropy(logits.float(), torch.tensor(five[0][1][1:]), ignore_index=IGNORE, reduction="sum")
+    head, _ = answer_loss(tiny, torch.tensor([five[0][0]]), torch.tensor([list(range(len(five[0][0])))]),
+                          torch.tensor([five[0][1]]))
+print(f"  packed row with the mask : loss {float(packed):.6f} over {n_packed} answer tokens")
+print(f"  each pair alone, summed  : loss {alone:.6f} over {n_alone} answer tokens")
+print(f"  full head, then mask     : loss {float(full):.6f}")
+print(f"  head on answers only     : loss {float(head):.6f}")
+assert abs(float(packed) - alone) < 1e-3 and n_packed == n_alone
+assert abs(float(full) - float(head)) < 1e-3
+
+%% md
+**Both shortcuts are exact.** The packed row's loss, 442.07962, matches the five pairs trained alone,
+442.07966, to float rounding, and both count the same 37 answer tokens. Running the head only where an answer
+token is predicted gives 47.88834, the same as computing every position's logits and masking afterwards. The
+real training (section 17) runs FlashAttention-2 on the GPU instead of this mask: given position ids that
+restart at every pair, transformers switches to the kernel's variable-length form, which keeps the pairs
+apart in the same way. That kernel cannot run on a CPU, so this cell checks the rule and the GPU applies it.

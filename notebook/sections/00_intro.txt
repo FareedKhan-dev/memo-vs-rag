@@ -1,0 +1,62 @@
+%% md
+# Building a Trained Memory That Teaches a Frozen LLM a New Corpus
+### We build MeMo from its paper on MuSiQue: a 1.5B model learns the corpus as question and answer pairs, a frozen model questions it in plain language, and we test it against retrieval on 200 questions we sealed predictions for before scoring
+
+**The core idea.** A large model knows only what it was trained on. To answer from a company's own documents,
+the usual answer is retrieval: find a few passages per question and let the model read them. MeMo, from the
+paper "Memory as a Model" ([arXiv 2605.15156](https://arxiv.org/abs/2605.15156)), takes another route. A
+Generator model reads the corpus once and writes question and answer pairs about it. A small model, the
+Memory, is fine-tuned on those pairs until it can answer them from its weights. Then any large model, the
+Executive, answers a user by asking the Memory short questions through a fixed three-stage protocol. The
+Executive is never trained, so it can be swapped for a better one without touching the Memory.
+
+**What we build.** The whole system, in plain Python, one piece at a time:
+
+- a corpus builder that reproduces the paper's MuSiQue setting from the official data and the authors'
+  published question IDs, and fixes its duplicated passages;
+- the five-step Generator, on Qwen3-32B, with validators on every pair it writes;
+- the Memory's training: an answer-only loss, packed rows that keep pairs apart, run on one rented GPU;
+- the three-stage Executive protocol with its three helpers, on Claude Haiku 5.5, swappable;
+- the baselines MeMo must beat: no context, BM25, dense retrieval with a reranker, and the same protocol run
+  over a retriever instead of the Memory;
+- ten additions the paper left open, among them groups built without the test questions, merging done as the
+  paper describes it, a cost meter on every answer, and a probe of what the Memory makes up.
+
+**How we work.** Every model call goes through one client that caches it, prices it and stops at a hard
+budget: $10 for the rented GPU and the Qwen API together, $20 for Claude. We wrote our predictions down and
+sealed them with a hash after a 20-question pilot and before the first test answer. Every number printed
+below comes from a run of this notebook or of the scripts beside it, and because every paid call is cached,
+reading the notebook again costs nothing.
+
+**What is deliberately NOT claimed.** We test one benchmark (MuSiQue), 200 questions, one Memory size (1.5B) and one
+main Executive. With 200 questions, a difference under about ten points cannot be told apart from noise, and
+we say so wherever it happens. Claude's API does not let us fix its sampling, so a rerun of a Claude system
+differs a little from the first run. The main Memory is trained on the paper's own document groups, which
+were built from the test questions; section 14 builds groups without them, and section 27 measures the
+difference.
+
+%% md
+**What you will learn**
+
+- How to turn a corpus into question and answer pairs a small model can memorise, and the five steps that make
+  those pairs usable: extraction, consolidation, a self-containment check, reversal, and synthesis across
+  documents.
+- How to fine-tune a small model to answer from memory: an answer-only loss, packed rows that keep pairs
+  apart, and why the number of epochs has to be fixed before the test.
+- How a frozen model can question another model in plain language, through grounding, entity identification
+  and answer seeking, and the helpers that keep that conversation on track.
+- How to compare a memory with retrieval fairly: the same questions, the same Executive, the same protocol,
+  paired statistics, and a stated limit on what 200 questions can resolve.
+- What a trained memory gets wrong: reworded questions, facts read in reverse, and things it never saw.
+
+**Contents**
+
+| Part | Sections |
+|---|---|
+| A. Ground work | 0 Setup · 1 The problem · 2 The data · 3 One client, one cache, one ledger |
+| B. Baselines first | 4 The floor and the ceiling · 5 BM25 · 6 Dense retrieval · 7 Single-shot RAG |
+| C. Writing the reflections | 8 Steps 1a and 1b · 9 Step 2 · 10 Step 3 · 11 Step 4 · 12 Step 5 · 13 The whole Generator · 14 Groups from the corpus |
+| D. Training the Memory | 15 The training example · 16 Packing · 17 Training on the GPU · 18 What the Memory knows |
+| E. Questioning the Memory | 19 Grounding · 20 Entity identification · 21 Answer seeking · 22 One question end to end · 23 Calibration |
+| F. Experiments | 24 MeMo against retrieval · 25 Noise · 26 Swapping the Executive · 27 Where the gain comes from · 28 Merging · 29 Checks on the result |
+| G. Closing | 30 What is claimed, and what is not · 31 Reproducing this |

@@ -1,0 +1,53 @@
+{
+  "documents": 4,
+  "groups": 1,
+  "pairs": 122,
+  "by_step": {
+    "1a": 38,
+    "1b": 24,
+    "2": 9,
+    "4": 19,
+    "5": 28,
+    "unknown": 4
+  },
+  "dropped": {
+    "duplicate question": 45,
+    "names its source or an id": 1
+  },
+  "check": {
+    "steps_1_2": [
+      69,
+      5,
+      5
+    ],
+    "step_4": [
+      62,
+      16
+    ],
+    "step_5": [
+      28,
+      0
+    ]
+  },
+  "calls": {
+    "step1a": 4,
+    "step1b": 4,
+    "step2": 4,
+    "step3check": 87,
+    "step3rewrite": 5,
+    "step4": 4,
+    "step5": 3,
+    "unknown": 1
+  },
+  "json_first_try": {
+    "step1a": 1.0,
+    "step1b": 1.0,
+    "step2": 1.0,
+    "step3check": 1.0,
+    "step3rewrite": 1.0,
+    "step4": 1.0,
+    "step5": 1.0,
+    "unknown": 1.0
+  },
+  "low_support": 7
+}

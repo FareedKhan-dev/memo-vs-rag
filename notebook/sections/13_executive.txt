@@ -1,0 +1,167 @@
+%% md
+# Part E. Questioning the Memory
+
+The Executive is a frozen model that never reads the corpus. It gets the user's question and a way to ask
+the Memory short questions, and it has to find the answer through a fixed protocol of three stages: ground
+the question in what the Memory knows, identify the entity the answer hangs on, then seek the facts about it.
+Every instruction it gets is written so that the same protocol can run against a search tool instead of the
+Memory, which is how Part F separates what the Memory adds from what the conversation adds.
+
+%% code
+# ---- the protocol as a map: three stages, each a loop of questions to the Memory ----
+proto = {
+    "q": (1.05, 3.3, "the user's\nquestion", "data"),
+    "g": (3.3, 3.3, "Stage 1\nground the clues\n(1 call)", "llm"),
+    "e": (5.65, 3.3, "Stage 2\nfind the key entity\n(up to 7 turns)", "llm"),
+    "s": (8.0, 3.3, "Stage 3\nseek its facts\n(up to 8 turns)", "llm"),
+    "f": (10.25, 3.3, "final answer\n(1 call)", "output"),
+    "m": (5.65, 1.2, "Memory: one short\nquestion at a time", "memory"),
+    "h": (8.0, 1.2, "helpers: streaks,\nfallback, pivot", "guard"),
+}
+edges = [("q", "g", None), ("g", "e", "answers"), ("e", "s", "entity"), ("s", "f", "enough"),
+         ("g", "m", None, "dashed"), ("e", "m", None, "dashed curved"), ("s", "m", None, "dashed"), ("h", "e", None, "dashed"),
+         ("h", "s", None, "dashed")]
+draw_flow(proto, edges, "19_protocol", "Up to 17 calls to the Executive, each sending up to five questions to the Memory",
+          sub="the Executive never reads a passage; it reads only the Memory's short answers and its own notes",
+          size=(11.2, 4.4), box=(1.85, 0.78))
+
+%% md
+## 19 · Stage 1, grounding
+
+**Theory.** A MuSiQue question names its subject only indirectly: "the spouse of Fastrada", "the employer of
+Abraham Lavender". So the Executive first asks about each clue in the question, one at a time, and the
+answers reveal which entities the question is about. Every question it sends must stand on its own, because
+the Memory sees one question at a time, with no history. These are the shared rules and the Stage 1
+instruction, word for word:
+
+%% code
+# ---- the rules every stage shares, and the Stage 1 instruction ----
+from memokit.executive import helpers
+
+print(prompts.GROUND.format(source=prompts.SOURCES["memory"]))
+
+%% code
+# ---- Stage 1 in the 200 test conversations of MeMo with Haiku (section 24): how much it asked, and what came back ----
+conv = experiments.load("memo-main-haiku", EVAL)
+ground_rows = [next(st for st in r["trace"] if st.get("stage") == 1)["rows"] for r in conv]
+n_sub = Counter(len(g) for g in ground_rows)
+asked = sum(len(g) for g in ground_rows)
+unknown1 = sum(row["unknown"] for g in ground_rows for row in g)
+print(f"  sub-questions per question: {dict(sorted(n_sub.items()))}, {asked:,} in all")
+print(f"  replies the Memory could not answer: {unknown1} of {asked:,} ({unknown1 / asked:.1%})")
+fig, ax = plt.subplots(figsize=(7.4, 2.6))
+ks = sorted(n_sub)
+ax.bar(ks, [n_sub[k] for k in ks], color=F.C1, width=0.6)
+for k in ks:
+    ax.text(k, n_sub[k] + max(n_sub.values()) * 0.04, str(n_sub[k]), ha="center", fontsize=8, color=F.INK2)
+ax.set_ylim(0, max(n_sub.values()) * 1.18)
+ax.set_xticks(ks); ax.set_xlabel("sub-questions Stage 1 sent to the Memory"); ax.set_ylabel("questions")
+finish(fig, "19_grounding", f"Stage 1 sent {asked / len(conv):.1f} sub-questions per question, and the Memory "
+       f"answered all but {unknown1} of {asked:,}", sub="MeMo with Haiku on the 200 test questions")
+
+%% md
+**Stage 1 asks three or four sub-questions, and the Memory answers almost all of them.** Over the 200
+conversations it sent 664 sub-questions, and the Memory replied "I don't know" to only 4. That is the probe's
+finding from section 18 in use: the Memory rarely declines, so a wrong reply looks exactly like a right one,
+and the later stages have to sort them out.
+
+## 20 · Stage 2, entity identification, and the three helpers
+
+**Theory.** With the grounding answers in hand, the Executive keeps a ranked list of candidate entities and
+asks follow-up questions that tell them apart, each tagged with the candidate it is about. It has up to seven
+turns, and it stops as soon as one candidate is clearly right. Three helpers from the paper's Table 15 keep the
+stage on track. The first decides when the Memory has said it does not know.
+
+%% code @source memokit.executive.helpers:UNKNOWN_PHRASES,is_unknown
+# ---- the rule that reads "I don't know", tested on real kinds of answer ----
+cases = ["I don't know.", "I do not know who that is", "Unknown", "Unknown Pleasures, the 1979 album",
+         "Nothing relevant was found.", "No relevant passage", "Charlemagne", "", "Not sure, maybe 1990"]
+for c in cases:
+    print(f"  {c!r:<40} {'unknown' if is_unknown(c) else 'an answer'}")
+assert not is_unknown("Unknown Pleasures, the 1979 album") and is_unknown("I do not know who that is")
+
+%% md
+The second helper counts, for each candidate, how many questions about it went unanswered in a row. A long
+streak is the sign of a dead end, and the Executive sees the streaks at every turn. Unlike the authors' code, the
+streak resets when an answer comes back, so one early miss does not condemn a candidate.
+
+%% code @source memokit.executive.helpers:Streaks
+# ---- a streak grows on each "I don't know" and resets on an answer ----
+s = Streaks()
+for about, unknown in [("St. Mary's College", True), ("St. Mary's College", True), ("Florida International University", False),
+                       ("St. Mary's College", False), ("St. Mary's College", True)]:
+    s.update(about, unknown)
+    print(f"  {about:<34}{'no answer' if unknown else 'answered':<11}-> streak now {s.now[about]}, longest {s.longest[about]}")
+print("\n" + s.render(["St. Mary's College", "Florida International University"]))
+
+%% md
+The third helper is the fallback. When seven turns pass without a confirmed entity, the Executive's own top
+candidate goes forward, marked as unconfirmed, so Stage 3 still has something to ask about.
+
+%% code @source memokit.executive.helpers:best_candidate
+# ---- the fallback takes the first real candidate of the last ranked list ----
+print(f"  {best_candidate(['', '  ', 'Florida International University', 'Barry University'])!r}")
+print(f"  {best_candidate([])!r}  (no candidate: Stage 3 is skipped and the answer reads the grounding answers)")
+
+%% code
+# ---- the Stage 2 instruction ----
+print(prompts.ENTITY.format(source=prompts.SOURCES["memory"]))
+
+%% code
+# ---- Stage 2 in the same 200 conversations: the turn at which the Executive confirmed its key entity ----
+conf_at = [next((st["turn"] + 1 for st in r["trace"] if st.get("stage") == 2 and st.get("confirmed")), None)
+           for r in conv]
+by_turn = Counter(t for t in conf_at if t)
+cum = np.cumsum([by_turn.get(t, 0) for t in range(1, 8)]) / len(conv)
+print(f"  confirmed at turn: {dict(sorted(by_turn.items()))}, never: {sum(t is None for t in conf_at)}")
+fig, ax = plt.subplots(figsize=(7.4, 2.6))
+ax.step(range(1, 8), cum, where="mid", color=F.C4, lw=2.2)
+ax.plot(range(1, 8), cum, "o", color=F.C4, ms=5)
+ax.set_xticks(range(1, 8)); ax.set_ylim(0, 0.6); ax.set_xlabel("Stage 2 turn")
+ax.set_ylabel("share confirmed by then")
+finish(fig, "20_confirmed", f"Stage 2 confirmed a key entity in {sum(by_turn.values())} of {len(conv)} conversations, "
+       f"{by_turn.get(1, 0)} of them at the first turn", sub="MeMo with Haiku on the 200 test questions, at most 7 turns")
+
+%% md
+**Most conversations never confirm their key entity.** The Executive confirmed one in 84 of the 200, 54 of
+them by the second turn, and turns three to seven added only 30 more. The other 116 ran all seven turns and
+fell back on the Executive's top-ranked candidate.
+
+## 21 · Stage 3, answer seeking, the pivot, and the final answer
+
+**Theory.** With the key entity fixed, the Executive asks for the facts about it that the original question
+needs, for up to eight turns, and says "enough" when it has them. If the answers show the entity was wrong, it
+may pivot to another one, which then counts as unconfirmed. A final call reads everything gathered and writes
+the shortest answer. When the facts do not settle the question, it may answer from its own knowledge, but it
+must say so in `source`, which is how we measure what the Executive's prior contributes.
+
+%% code @source memokit.executive.helpers:pivot
+# ---- a pivot counts only when the entity really changes ----
+for cur, new in (("Pima County", "Culberson County"), ("Pima County", "pima county"), ("Pima County", "")):
+    print(f"  {cur!r:<16} proposed {new!r:<20} -> {pivot(cur, new)}")
+
+%% code
+# ---- the Stage 3 and final instructions ----
+print(prompts.SEEK.format(source=prompts.SOURCES["memory"], entity="<the key entity>", status="confirmed"))
+print("\n" + prompts.FINAL)
+
+%% code
+# ---- Stage 3 in the same 200 conversations: how often the Executive changed its key entity ----
+pivots = [sum(1 for st in r["trace"] if st.get("stage") == 3 and st.get("pivot")) for r in conv]
+n_piv = Counter(pivots)
+print(f"  pivots per conversation: {dict(sorted(n_piv.items()))}")
+print(f"  conversations with a pivot: {sum(p > 0 for p in pivots)}, with three or more: {sum(p >= 3 for p in pivots)}")
+fig, ax = plt.subplots(figsize=(7.4, 2.6))
+ks = range(0, max(pivots) + 1)
+ax.bar(ks, [n_piv.get(k, 0) for k in ks], color=F.C3, width=0.6)
+for k in ks:
+    ax.text(k, n_piv.get(k, 0) + max(n_piv.values()) * 0.04, str(n_piv.get(k, 0)), ha="center", fontsize=8, color=F.INK2)
+ax.set_ylim(0, max(n_piv.values()) * 1.18)
+ax.set_xticks(list(ks)); ax.set_xlabel("times Stage 3 changed the key entity"); ax.set_ylabel("conversations")
+finish(fig, "21_pivots", f"Stage 3 changed the key entity in {sum(p > 0 for p in pivots)} of {len(conv)} conversations, "
+       f"and {sum(p >= 3 for p in pivots)} of them flipped three times or more", sub="MeMo with Haiku on the 200 test questions, at most 8 turns")
+
+%% md
+**Half the conversations change their key entity in Stage 3, and many keep changing it.** 99 of the 200
+pivoted at least once, and 59 did so three times or more, flipping between candidates the way the Yangzhou
+conversation of section 22 does in every one of its eight turns.

@@ -1,0 +1,9 @@
+* text=auto eol=lf
+# run records, the data and the sealed hypotheses stay byte for byte as written: the sealed hash and the
+# fingerprints stored in the run records are computed over these bytes
+runs/** -text
+notes/** -text
+data/** -text
+*.ipynb -text
+*.png binary
+*.sqlite binary

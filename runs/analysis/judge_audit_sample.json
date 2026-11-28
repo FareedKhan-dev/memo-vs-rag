@@ -1,0 +1,1728 @@
+[
+ {
+  "system": "direct-haiku",
+  "qid": "3hop1__857_846_7794",
+  "question": "In 2010, what was the population of the city where the Yongle emperor greeted the person to whom the edict was addressed?",
+  "golds": [
+   "8.005 million"
+  ],
+  "pred": "Nanjing had a population of roughly 8 million in 2010 (metropolitan area ~8.1 million); the Yongle emperor's city was Nanjing, and the 2010 city population was approximately 8 million",
+  "judge": true,
+  "em": false
+ },
+ {
+  "system": "direct-haiku",
+  "qid": "2hop__826864_17335",
+  "question": "When did the owner of Bucephalus die?",
+  "golds": [
+   "323 BC"
+  ],
+  "pred": "Bucephalus was the horse of Alexander the Great, not owned by someone who died in a way that is commonly recorded; Alexander the Great died in 323 BC.",
+  "judge": true,
+  "em": false
+ },
+ {
+  "system": "direct-haiku",
+  "qid": "2hop__78766_461854",
+  "question": "Who is the spouse of the actor who played Scarlet in Gone with the wind?",
+  "golds": [
+   "Laurence Olivier"
+  ],
+  "pred": "Scarlett O'Hara was played by Vivien Leigh, whose spouse was Laurence Olivier.",
+  "judge": true,
+  "em": false
+ },
+ {
+  "system": "direct-haiku",
+  "qid": "3hop1__465684_160545_62931",
+  "question": "Where in the country where Bodindecha was born was The Beach filmed?",
+  "golds": [
+   "island Koh Phi Phi"
+  ],
+  "pred": "Thailand (Maya Bay, Phi Phi Islands, Krabi Province)",
+  "judge": true,
+  "em": false
+ },
+ {
+  "system": "direct-haiku",
+  "qid": "2hop__530579_13529",
+  "question": "When was the father of Diego Sinagra signed by Barcelona?",
+  "golds": [
+   "June 1982"
+  ],
+  "pred": "1982",
+  "judge": true,
+  "em": false
+ },
+ {
+  "system": "direct-haiku",
+  "qid": "2hop__850984_7292",
+  "question": "Along with Kenny G and the performer of Off the Beaten Path, what artist was featured on smooth jazz stations?",
+  "golds": [
+   "George Benson"
+  ],
+  "pred": "Kenny G",
+  "judge": false,
+  "em": false
+ },
+ {
+  "system": "direct-haiku",
+  "qid": "2hop__10017_18974",
+  "question": "Who led the military expedition in the province that borders Zhejiang to the south?",
+  "golds": [
+   "Chen Zheng"
+  ],
+  "pred": "Fujian",
+  "judge": false,
+  "em": false
+ },
+ {
+  "system": "direct-haiku",
+  "qid": "2hop__44652_165532",
+  "question": "Who is the spouse of the actor who played Zeb in How the West was Won?",
+  "golds": [
+   "Sherry Boucher"
+  ],
+  "pred": "Mary Ann Mobley",
+  "judge": false,
+  "em": false
+ },
+ {
+  "system": "direct-haiku",
+  "qid": "2hop__685045_19320",
+  "question": "What worldwide ranking does the university where Manuel Isaías López was educated hold?",
+  "golds": [
+   "74th"
+  ],
+  "pred": "I don't have reliable information to determine that ranking, as I'm not certain which university Manuel Isaías López attended.",
+  "judge": false,
+  "em": false
+ },
+ {
+  "system": "direct-haiku",
+  "qid": "3hop1__108833_720914_41132",
+  "question": "How many times did the plague occur in the city where the painter of The Bacchanal of the Andrians died?",
+  "golds": [
+   "22"
+  ],
+  "pred": "Ambiguous: The Bacchanal of the Andrians was painted by Titian, who died in Venice; Venice was struck by plague many times (over 20 recorded outbreaks, roughly 1348 to 1630s).",
+  "judge": false,
+  "em": false
+ },
+ {
+  "system": "perfect-haiku",
+  "qid": "2hop__82713_84616",
+  "question": "What did the actress in My Fair Lady win a Tony for?",
+  "golds": [
+   "for Best Performance by a Leading Actress in a Play in Ondine",
+   "leading role",
+   "star",
+   "leading actress",
+   "lead"
+  ],
+  "pred": "Ondine",
+  "judge": true,
+  "em": false
+ },
+ {
+  "system": "perfect-haiku",
+  "qid": "3hop1__128516_30587_83479",
+  "question": "What was Germany's main goal in the battle of the ocean adjacent to the US city having WEDR?",
+  "golds": [
+   "to stem the flow of merchant shipping that enabled Britain to keep fighting",
+   "United Kingdom",
+   "UK"
+  ],
+  "pred": "To stem the flow of Allied merchant shipping (a blockade) to Britain and prevent Allied supply build-up for the invasion of Europe",
+  "judge": true,
+  "em": false
+ },
+ {
+  "system": "perfect-haiku",
+  "qid": "2hop__50432_56873",
+  "question": "When did the team that won the 1959 fa cup final beating luton town 2-1 win the fa cup?",
+  "golds": [
+   "1898 and 1959"
+  ],
+  "pred": "1959",
+  "judge": true,
+  "em": false
+ },
+ {
+  "system": "perfect-haiku",
+  "qid": "2hop__865961_159109",
+  "question": "Where is the country with ISO code ISO 3166-2:CV located?",
+  "golds": [
+   "central Atlantic Ocean",
+   "Atlantic Ocean",
+   "Atlantic"
+  ],
+  "pred": "Central Atlantic Ocean, off the coast of Northwest Africa",
+  "judge": true,
+  "em": false
+ },
+ {
+  "system": "perfect-haiku",
+  "qid": "2hop__510860_22402",
+  "question": "How many students attend the school that employs Roberto Andorno?",
+  "golds": [
+   "nearly 25,000",
+   "University of Zurich"
+  ],
+  "pred": "Nearly 25,000 students",
+  "judge": true,
+  "em": false
+ },
+ {
+  "system": "perfect-haiku",
+  "qid": "2hop__821368_14251",
+  "question": "What line by a cast member of Doing His Bit is believed to have started the archie nickname?",
+  "golds": [
+   "\"Archibald, certainly not!\""
+  ],
+  "pred": "\"Archibald, certainly not!\"",
+  "judge": true,
+  "em": true
+ },
+ {
+  "system": "perfect-haiku",
+  "qid": "2hop__21103_16254",
+  "question": "By 1931, what percentage of the world's Jews were the group of Jews that represented the bulk of modern Jewry?",
+  "golds": [
+   "92 percent"
+  ],
+  "pred": "92 percent",
+  "judge": true,
+  "em": true
+ },
+ {
+  "system": "perfect-haiku",
+  "qid": "2hop__461639_83837",
+  "question": "Who sing \"Home Alone Tonight\" with the performer of \"country Man\"?",
+  "golds": [
+   "Karen Fairchild"
+  ],
+  "pred": "Karen Fairchild",
+  "judge": true,
+  "em": true
+ },
+ {
+  "system": "perfect-haiku",
+  "qid": "4hop3__700962_88460_30152_20999",
+  "question": "How were the same people who the Somali Muslim Ajuran Empire declared independence from expelled from the natural boundary between Thailand and the country where Ban Pakpo is found?",
+  "golds": [
+   "The dynasty regrouped and defeated the Portuguese"
+  ],
+  "pred": "The Portuguese were expelled from the Indian Ocean region, but the passages do not say they were expelled from the Thailand-Laos boundary; the Mekong River forms that natural boundary, so the premise does not fit the passages.",
+  "judge": false,
+  "em": false
+ },
+ {
+  "system": "perfect-haiku",
+  "qid": "2hop__560534_91104",
+  "question": "What is the name of the experimental satellite that was the forerunner to the communication satellite of IRS-P3's operator?",
+  "golds": [
+   "ATS - 6 (Applications Technology Satellite - 6)",
+   "ATS-6"
+  ],
+  "pred": "ATS-6",
+  "judge": true,
+  "em": true
+ },
+ {
+  "system": "group-haiku",
+  "qid": "3hop1__140786_2053_52946",
+  "question": "When is Celebrity Big Brother coming to the broadcast company that, along with the network of Just Men!?, and ABC, is one of the major broadcasters based in New York?",
+  "golds": [
+   "February 7, 2018"
+  ],
+  "pred": "Celebrity Big Brother premieres on CBS on February 7, 2018 (concluding February 25, 2018).",
+  "judge": true,
+  "em": false
+ },
+ {
+  "system": "group-haiku",
+  "qid": "2hop__132929_120537",
+  "question": "When was the company that makes Skyflash abolished?",
+  "golds": [
+   "30 November 1999"
+  ],
+  "pred": "The company that makes Skyflash (British Aerospace) was not abolished; it was renamed BAE Systems on 30 November 1999.",
+  "judge": true,
+  "em": false
+ },
+ {
+  "system": "group-haiku",
+  "qid": "4hop1__88342_49853_128008_89859",
+  "question": "When does the regular season of the league where the team with the most titles from the series after which the MLB MVP award is given out plays?",
+  "golds": [
+   "March 29, 2018"
+  ],
+  "pred": "The 2018 regular season began March 29, 2018 and was scheduled to end September 30, 2018.",
+  "judge": true,
+  "em": false
+ },
+ {
+  "system": "group-haiku",
+  "qid": "3hop1__28527_42197_18397",
+  "question": "Where did the arguer that the country in control of Estonia before the Germans had become an imperialist power declare he would intervene in the Korean conflict?",
+  "golds": [
+   "the Politburo",
+   "Politburo"
+  ],
+  "pred": "Mao Zedong declared he would intervene in Korea at a Politburo report, on 4 August 1950",
+  "judge": true,
+  "em": false
+ },
+ {
+  "system": "group-haiku",
+  "qid": "4hop1__88342_75218_128008_86588",
+  "question": "What is the longest home run in the history of the league of the team that has played the most games in the competition they give out MVP awards after?",
+  "golds": [
+   "582 feet (177 m)"
+  ],
+  "pred": "Joey Meyer's 582-foot home run (Mile High Stadium), though Babe Ruth's 575-foot blast is the longest verifiable in MLB history",
+  "judge": true,
+  "em": false
+ },
+ {
+  "system": "group-haiku",
+  "qid": "4hop1__707078_765799_282674_759393",
+  "question": "What is the capital of the county that shares a border with the county whose capital is the birthplace of Erik Jensen?",
+  "golds": [
+   "Green Bay"
+  ],
+  "pred": "Brown County's capital... ",
+  "judge": false,
+  "em": false
+ },
+ {
+  "system": "group-haiku",
+  "qid": "3hop1__691197_15840_36002",
+  "question": "What were the Genesis's advantages over the console whose three letter abbreviation stood for the full console name and also featured the game Yoshi?",
+  "golds": [
+   "built on 16-bit architectures and offered improved graphics and sound",
+   "16-bit",
+   "16-bit architecture"
+  ],
+  "pred": "Despite the Genesis's head start, much larger library of games, and lower price point, it held only about 60% of the American 16-bit market in June 1992; its advantages were a head start, a larger game library, and a lower price, and it was positioned as the 'cool' console with more mature titles.",
+  "judge": false,
+  "em": false
+ },
+ {
+  "system": "group-haiku",
+  "qid": "2hop__227791_75487",
+  "question": "Who is the federal leader of the political party Ken Epp belongs to?",
+  "golds": [
+   "Andrew Scheer"
+  ],
+  "pred": "Andrew Scheer",
+  "judge": true,
+  "em": true
+ },
+ {
+  "system": "group-haiku",
+  "qid": "3hop1__337705_132457_47686",
+  "question": "Where do Greyhound buses leave from in the city where the band that recorded the album Never Too Loud formed?",
+  "golds": [
+   "Toronto Coach Terminal"
+  ],
+  "pred": "Toronto Coach Terminal",
+  "judge": true,
+  "em": true
+ },
+ {
+  "system": "group-haiku",
+  "qid": "2hop__524623_82341",
+  "question": "Where is Chris Meffert's birth place in the state of Florida?",
+  "golds": [
+   "in Northern Florida",
+   "Northern Florida"
+  ],
+  "pred": "Ocala",
+  "judge": false,
+  "em": false
+ },
+ {
+  "system": "bm25-haiku-1N",
+  "qid": "2hop__510860_22402",
+  "question": "How many students attend the school that employs Roberto Andorno?",
+  "golds": [
+   "nearly 25,000",
+   "University of Zurich"
+  ],
+  "pred": "The passages do not say how many students attend the University of Zurich, where Roberto Andorno works; it has tens of thousands of students (roughly 26,000 in recent years).",
+  "judge": true,
+  "em": false
+ },
+ {
+  "system": "bm25-haiku-1N",
+  "qid": "2hop__24976_25002",
+  "question": "how long lasting was the pact between Kravchuk and the person organizers wanted to arrest?",
+  "golds": [
+   "10-year"
+  ],
+  "pred": "10 years",
+  "judge": true,
+  "em": false
+ },
+ {
+  "system": "bm25-haiku-1N",
+  "qid": "3hop1__23444_160713_77246",
+  "question": "In the Arabic dictionary what is the meaning of the word that also refers to the majority religion in India when the country containing the Neolithic graveyards was created?",
+  "golds": [
+   "the country of India",
+   "IND",
+   "IN",
+   "India",
+   "in",
+   "Republic of India",
+   "Hindustan"
+  ],
+  "pred": "The country (India) — Al-Hind, the Arabic term for India; the majority religion Hindu derives from Sindhu, meaning a large body of water, river or ocean",
+  "judge": true,
+  "em": false
+ },
+ {
+  "system": "bm25-haiku-1N",
+  "qid": "3hop2__855821_223623_162182",
+  "question": "In what region of the country where Lam Dong is located is John Phan's birthplace?",
+  "golds": [
+   "South Central Coast"
+  ],
+  "pred": "Lam Dong is not mentioned in the passages; John Phan was born in Da Nang, which is in central Vietnam (the Central Coast/South Central Coast region).",
+  "judge": true,
+  "em": false
+ },
+ {
+  "system": "bm25-haiku-1N",
+  "qid": "2hop__488811_30078",
+  "question": "What military overran much of Erich Zakowski's place of birth?",
+  "golds": [
+   "Russian troops"
+  ],
+  "pred": "Soviet Red Army",
+  "judge": true,
+  "em": false
+ },
+ {
+  "system": "bm25-haiku-1N",
+  "qid": "2hop__95970_152907",
+  "question": "What city is the star of Sous les pieds des femmes from?",
+  "golds": [
+   "La Goulette",
+   "Tunis"
+  ],
+  "pred": "Cinecittà",
+  "judge": false,
+  "em": false
+ },
+ {
+  "system": "bm25-haiku-1N",
+  "qid": "2hop__10017_18974",
+  "question": "Who led the military expedition in the province that borders Zhejiang to the south?",
+  "golds": [
+   "Chen Zheng"
+  ],
+  "pred": "Chen Zheng and his son Chen Yuanguang (677), and later Wang Chao and Wang Shenzhi (885)",
+  "judge": false,
+  "em": false
+ },
+ {
+  "system": "bm25-haiku-1N",
+  "qid": "3hop1__146155_131905_41948",
+  "question": "Besides the body of water by the city where Nicolaus Schuback died and the Irish Channel, what else was lowered in the last cold phase?",
+  "golds": [
+   "English Channel",
+   "The Channel"
+  ],
+  "pred": "Sea level",
+  "judge": false,
+  "em": false
+ },
+ {
+  "system": "bm25-haiku-1N",
+  "qid": "2hop__799936_20273",
+  "question": "What year did the author of The First Blast of the Trumpet Against the Monstruous Regiment of Women die?",
+  "golds": [
+   "1572"
+  ],
+  "pred": "1572",
+  "judge": true,
+  "em": true
+ },
+ {
+  "system": "bm25-haiku-1N",
+  "qid": "2hop__142699_67465",
+  "question": "When did the rapper on On and On and Beyond release Best day Ever?",
+  "golds": [
+   "March 11, 2011"
+  ],
+  "pred": "March 11, 2011",
+  "judge": true,
+  "em": true
+ },
+ {
+  "system": "dense-haiku-1N",
+  "qid": "2hop__829358_754719",
+  "question": "What administrative territorial entity does Darley Ramon Torres's place of birth located?",
+  "golds": [
+   "Minas Gerais"
+  ],
+  "pred": "Pedro Leopoldo is a municipality in Minas Gerais, Brazil, not covered in the passages; its administrative entity is the municipality of Pedro Leopoldo itself, located in the state of Minas Gerais.",
+  "judge": true,
+  "em": false
+ },
+ {
+  "system": "dense-haiku-1N",
+  "qid": "2hop__268084_78303",
+  "question": "What was the name of the star of Forced Vengeance in Walter, Texas Ranger?",
+  "golds": [
+   "Cordell Walker"
+  ],
+  "pred": "Chuck Norris",
+  "judge": true,
+  "em": false
+ },
+ {
+  "system": "dense-haiku-1N",
+  "qid": "2hop__156700_73244",
+  "question": "Where is the origin of the river that Kraai River is a tributary of?",
+  "golds": [
+   "Thaba Putsoa"
+  ],
+  "pred": "Thaba Putsoa in the Maloti Mountains (Drakensberg), Lesotho",
+  "judge": true,
+  "em": false
+ },
+ {
+  "system": "dense-haiku-1N",
+  "qid": "3hop2__92991_27069_76291",
+  "question": "When did the party Oklahoma's US Senators come from take control of the body determining the rules of the US House and US Senate?",
+  "golds": [
+   "January 2015"
+  ],
+  "pred": "January 3, 2015",
+  "judge": true,
+  "em": false
+ },
+ {
+  "system": "dense-haiku-1N",
+  "qid": "2hop__683203_72813",
+  "question": "Who does the performer of Don't Be Cruel play in the wire?",
+  "golds": [
+   "a Western District uniformed officer"
+  ],
+  "pred": "Bobby Brown is a Western District uniformed officer in The Wire.",
+  "judge": true,
+  "em": false
+ },
+ {
+  "system": "dense-haiku-1N",
+  "qid": "2hop__71016_75184",
+  "question": "Who played the girlfriend of who plays marty mcfly's daughter in back to the future 2?",
+  "golds": [
+   "Claudia Wells"
+  ],
+  "pred": "Elisabeth Shue",
+  "judge": false,
+  "em": false
+ },
+ {
+  "system": "dense-haiku-1N",
+  "qid": "3hop1__604797_443779_52195",
+  "question": "who is the president of newly declared independent country which is the country of the country of Alabio –Timor Leste Commission of Truth and Friendship?",
+  "golds": [
+   "Francisco Guterres"
+  ],
+  "pred": "Francisco Guterres",
+  "judge": true,
+  "em": true
+ },
+ {
+  "system": "dense-haiku-1N",
+  "qid": "4hop1__370129_621192_10659_59955",
+  "question": "What country is between Lithuania and the country many expelled French Jews relocated to, along with the country of citizenship of Marie Antoinette's mother?",
+  "golds": [
+   "Kaliningrad Oblast"
+  ],
+  "pred": "Poland",
+  "judge": false,
+  "em": false
+ },
+ {
+  "system": "dense-haiku-1N",
+  "qid": "2hop__57638_72467",
+  "question": "What team picked the highest point average holder in NBA history in the NBA draft?",
+  "golds": [
+   "Seattle SuperSonics",
+   "Sonics"
+  ],
+  "pred": "Seattle SuperSonics",
+  "judge": true,
+  "em": true
+ },
+ {
+  "system": "dense-haiku-1N",
+  "qid": "3hop1__28841_547811_41132",
+  "question": "How many times did the plague occur in the birth place of Concerto in C Major Op 3 6's composer?",
+  "golds": [
+   "22"
+  ],
+  "pred": "22",
+  "judge": true,
+  "em": true
+ },
+ {
+  "system": "agentic-haiku-1N",
+  "qid": "2hop__51881_20590",
+  "question": "When was self-government achieved in the location where Lord of the Rings was filmed?",
+  "golds": [
+   "after 1900"
+  ],
+  "pred": "1907",
+  "judge": true,
+  "em": false
+ },
+ {
+  "system": "agentic-haiku-1N",
+  "qid": "3hop1__742464_15840_36002",
+  "question": "What were the Genesis's advantages over the platform in which Robodemons is played?",
+  "golds": [
+   "built on 16-bit architectures and offered improved graphics and sound",
+   "16-bit",
+   "16-bit architecture"
+  ],
+  "pred": "16-bit architecture, improved graphics and sound, a much larger game library, and a lower price point",
+  "judge": true,
+  "em": false
+ },
+ {
+  "system": "agentic-haiku-1N",
+  "qid": "2hop__55129_80460",
+  "question": "What is the current population in 2017 of the country being the defending champions of champions trophy?",
+  "golds": [
+   "207.77 million people"
+  ],
+  "pred": "207.77 million",
+  "judge": true,
+  "em": false
+ },
+ {
+  "system": "agentic-haiku-1N",
+  "qid": "4hop3__373573_132409_146285_35031",
+  "question": "Where does the city where Alexander Golitzen died rank in the top five largest urban areas of the state where Still Swingin's performers were formed?",
+  "golds": [
+   "third-largest"
+  ],
+  "pred": "Third",
+  "judge": true,
+  "em": false
+ },
+ {
+  "system": "agentic-haiku-1N",
+  "qid": "3hop2__92991_27069_76291",
+  "question": "When did the party Oklahoma's US Senators come from take control of the body determining the rules of the US House and US Senate?",
+  "golds": [
+   "January 2015"
+  ],
+  "pred": "2015",
+  "judge": true,
+  "em": false
+ },
+ {
+  "system": "agentic-haiku-1N",
+  "qid": "3hop2__11282_57233_56883",
+  "question": "The native country of emu birds started conscription. This occurred during the war depicted in The Things They Carried. What year did the draft start?",
+  "golds": [
+   "1964"
+  ],
+  "pred": "1964",
+  "judge": true,
+  "em": true
+ },
+ {
+  "system": "agentic-haiku-1N",
+  "qid": "4hop1__777217_32392_823060_610794",
+  "question": "What county is the city that shares a border with the state capital of the state where Andrew Deveaux was born located in?",
+  "golds": [
+   "Richland County",
+   "Richland County, South Carolina"
+  ],
+  "pred": "Kennebec County",
+  "judge": false,
+  "em": false
+ },
+ {
+  "system": "agentic-haiku-1N",
+  "qid": "2hop__59133_512508",
+  "question": "What undertaking included the person who discovered that the number of protons in each element's atoms is unique?",
+  "golds": [
+   "Manhattan Project"
+  ],
+  "pred": "Gallipoli campaign",
+  "judge": false,
+  "em": false
+ },
+ {
+  "system": "agentic-haiku-1N",
+  "qid": "2hop__756620_127399",
+  "question": "What year did the Leone brothers start their band?",
+  "golds": [
+   "2005"
+  ],
+  "pred": "2005",
+  "judge": true,
+  "em": true
+ },
+ {
+  "system": "agentic-haiku-1N",
+  "qid": "2hop__502473_634689",
+  "question": "Mehmet Hayri Tarhan's birthplace is the capital of what municipality?",
+  "golds": [
+   "Malko Tarnovo Municipality"
+  ],
+  "pred": "Malko Tarnovo Municipality",
+  "judge": true,
+  "em": true
+ },
+ {
+  "system": "memo-main-haiku",
+  "qid": "3hop1__857_846_7849",
+  "question": "What other types of theater performance are seen in the city where the Yongle emperor greeted the person to whom the edict was addressed?",
+  "golds": [
+   "Suzhou pingtan, spoken theatre and puppet theatre",
+   "Suzhou"
+  ],
+  "pred": "Kunqu, Peking opera, Yue opera, Yang, Xi, Jing, Suzhou pingtan, puppet theatre, spoken drama, musical theatre",
+  "judge": true,
+  "em": false
+ },
+ {
+  "system": "memo-main-haiku",
+  "qid": "2hop__132929_120537",
+  "question": "When was the company that makes Skyflash abolished?",
+  "golds": [
+   "30 November 1999"
+  ],
+  "pred": "1999",
+  "judge": true,
+  "em": false
+ },
+ {
+  "system": "memo-main-haiku",
+  "qid": "3hop1__843207_755530_88011",
+  "question": "Where is the Bridge of Sighs located in the place of death of Sonata pian'e forte's composer?",
+  "golds": [
+   "passes over the Rio di Palazzo"
+  ],
+  "pred": "Over the Rio di Palazzo, connecting the Doge's Palace to the New Prison in Venice",
+  "judge": true,
+  "em": false
+ },
+ {
+  "system": "memo-main-haiku",
+  "qid": "2hop__452580_70131",
+  "question": "Who constituted the free crops in the state having Free State of Brunswick?",
+  "golds": [
+   "consisting largely of World War I veterans"
+  ],
+  "pred": "World War I veterans",
+  "judge": true,
+  "em": false
+ },
+ {
+  "system": "memo-main-haiku",
+  "qid": "2hop__865961_159109",
+  "question": "Where is the country with ISO code ISO 3166-2:CV located?",
+  "golds": [
+   "central Atlantic Ocean",
+   "Atlantic Ocean",
+   "Atlantic"
+  ],
+  "pred": "Central Atlantic Ocean, off the coast of Northwest Africa",
+  "judge": true,
+  "em": false
+ },
+ {
+  "system": "memo-main-haiku",
+  "qid": "2hop__778212_22458",
+  "question": "What does the abbreviated name of the organization that includes the Scottish Football Association as a member, stand for?",
+  "golds": [
+   "International Federation of Association Football",
+   "FIFA"
+  ],
+  "pred": "Union of European Football Associations",
+  "judge": false,
+  "em": false
+ },
+ {
+  "system": "memo-main-haiku",
+  "qid": "2hop__685045_19320",
+  "question": "What worldwide ranking does the university where Manuel Isaías López was educated hold?",
+  "golds": [
+   "74th"
+  ],
+  "pred": "74th",
+  "judge": true,
+  "em": true
+ },
+ {
+  "system": "memo-main-haiku",
+  "qid": "3hop1__365934_87694_124169",
+  "question": "What date did the Governor of the city where the basilica named after the same saint as the one that Mantua Cathedral is dedicated to end?",
+  "golds": [
+   "1952"
+  ],
+  "pred": "479",
+  "judge": false,
+  "em": false
+ },
+ {
+  "system": "memo-main-haiku",
+  "qid": "2hop__847760_80026",
+  "question": "Who played Seether's performer in willy wonka and the chocolate factory?",
+  "golds": [
+   "Julie Dawn Cole"
+  ],
+  "pred": "There is no Seether character in Willy Wonka and the Chocolate Factory; the question's premise appears false",
+  "judge": false,
+  "em": false
+ },
+ {
+  "system": "memo-main-haiku",
+  "qid": "3hop1__831499_228453_10972",
+  "question": "When did the city where the headquarters of Barton Premium Blend's manufacturer is located elect its first black mayor?",
+  "golds": [
+   "1970s"
+  ],
+  "pred": "1987",
+  "judge": false,
+  "em": false
+ },
+ {
+  "system": "single-main-haiku",
+  "qid": "3hop2__92991_27069_76291",
+  "question": "When did the party Oklahoma's US Senators come from take control of the body determining the rules of the US House and US Senate?",
+  "golds": [
+   "January 2015"
+  ],
+  "pred": "2015",
+  "judge": true,
+  "em": false
+ },
+ {
+  "system": "single-main-haiku",
+  "qid": "2hop__152027_141308",
+  "question": "What is the parent company of the record label releasing Cold Turkey?",
+  "golds": [
+   "Apple Corps"
+  ],
+  "pred": "Apple Corps Ltd",
+  "judge": true,
+  "em": false
+ },
+ {
+  "system": "single-main-haiku",
+  "qid": "2hop__475070_532404",
+  "question": "Where was the spouse of Frances Tupper born?",
+  "golds": [
+   "Amherst"
+  ],
+  "pred": "Amherst, Nova Scotia",
+  "judge": true,
+  "em": false
+ },
+ {
+  "system": "single-main-haiku",
+  "qid": "2hop__95970_152907",
+  "question": "What city is the star of Sous les pieds des femmes from?",
+  "golds": [
+   "La Goulette",
+   "Tunis"
+  ],
+  "pred": "La Goulette (Tunis)",
+  "judge": true,
+  "em": false
+ },
+ {
+  "system": "single-main-haiku",
+  "qid": "4hop1__88342_49853_128008_89859",
+  "question": "When does the regular season of the league where the team with the most titles from the series after which the MLB MVP award is given out plays?",
+  "golds": [
+   "March 29, 2018"
+  ],
+  "pred": "Late March to late September (e.g., March 29 to September 30 in 2018)",
+  "judge": true,
+  "em": false
+ },
+ {
+  "system": "single-main-haiku",
+  "qid": "2hop__131275_72870",
+  "question": "Who did the state where Christian Science Pleasant View Home was located vote for in 2016?",
+  "golds": [
+   "Hillary Clinton",
+   "Clinton",
+   "Hillary"
+  ],
+  "pred": "Hillary Clinton",
+  "judge": true,
+  "em": true
+ },
+ {
+  "system": "single-main-haiku",
+  "qid": "4hop3__857_846_326964_7713",
+  "question": "How long had the city where the Yongle emperor greeted the person to whom the edict was addressed been the capitol of Yaxing Coach's headquarters location?",
+  "golds": [
+   "about 400 years"
+  ],
+  "pred": "Nanjing has been a capital for roughly 600 years, since 1368 (or about 600 years as of 2001 onward; the stage-1 claim of 2001 is wrong). Nanjing was the capital of the Ming dynasty from 1368 to 1421 and of several other regimes, but it is not the current capital of China.",
+  "judge": false,
+  "em": false
+ },
+ {
+  "system": "single-main-haiku",
+  "qid": "4hop1__58323_375563_161848_53331",
+  "question": "When was the death penalty abolished in the country near the country where the writer of The Book Thief is a citizen of?",
+  "golds": [
+   "1989"
+  ],
+  "pred": "1961",
+  "judge": false,
+  "em": false
+ },
+ {
+  "system": "single-main-haiku",
+  "qid": "2hop__24441_36630",
+  "question": "What countries found their economic growth in the period young boys were employed in the glass making industries?",
+  "golds": [
+   "United Kingdom and Prussia",
+   "United Kingdom",
+   "UK"
+  ],
+  "pred": "United Kingdom, France, Germany, Italy",
+  "judge": false,
+  "em": false
+ },
+ {
+  "system": "single-main-haiku",
+  "qid": "4hop1__370129_621192_10659_59955",
+  "question": "What country is between Lithuania and the country many expelled French Jews relocated to, along with the country of citizenship of Marie Antoinette's mother?",
+  "golds": [
+   "Kaliningrad Oblast"
+  ],
+  "pred": "Poland",
+  "judge": false,
+  "em": false
+ },
+ {
+  "system": "memo-zero-haiku",
+  "qid": "3hop1__831499_228453_10972",
+  "question": "When did the city where the headquarters of Barton Premium Blend's manufacturer is located elect its first black mayor?",
+  "golds": [
+   "1970s"
+  ],
+  "pred": "1972",
+  "judge": true,
+  "em": false
+ },
+ {
+  "system": "memo-zero-haiku",
+  "qid": "2hop__142699_67465",
+  "question": "When did the rapper on On and On and Beyond release Best day Ever?",
+  "golds": [
+   "March 11, 2011"
+  ],
+  "pred": "2011",
+  "judge": true,
+  "em": false
+ },
+ {
+  "system": "memo-zero-haiku",
+  "qid": "3hop1__373866_5189_63702",
+  "question": "When did the U.S. and the country in effective control of political and military functions of the group the People's Socialist Republic of Albania was a member of become allies?",
+  "golds": [
+   "June 1941"
+  ],
+  "pred": "1941",
+  "judge": true,
+  "em": false
+ },
+ {
+  "system": "memo-zero-haiku",
+  "qid": "3hop1__691197_15840_36002",
+  "question": "What were the Genesis's advantages over the console whose three letter abbreviation stood for the full console name and also featured the game Yoshi?",
+  "golds": [
+   "built on 16-bit architectures and offered improved graphics and sound",
+   "16-bit",
+   "16-bit architecture"
+  ],
+  "pred": "Stronger graphics and sound, a 16-bit architecture versus 8-bit, and a larger color palette",
+  "judge": true,
+  "em": false
+ },
+ {
+  "system": "memo-zero-haiku",
+  "qid": "2hop__475070_532404",
+  "question": "Where was the spouse of Frances Tupper born?",
+  "golds": [
+   "Amherst"
+  ],
+  "pred": "Amherst, Nova Scotia",
+  "judge": true,
+  "em": false
+ },
+ {
+  "system": "memo-zero-haiku",
+  "qid": "2hop__95970_152907",
+  "question": "What city is the star of Sous les pieds des femmes from?",
+  "golds": [
+   "La Goulette",
+   "Tunis"
+  ],
+  "pred": "Tunis",
+  "judge": true,
+  "em": true
+ },
+ {
+  "system": "memo-zero-haiku",
+  "qid": "3hop1__604991_339990_54675",
+  "question": "What mountain can you see from Portland in the state where Frozen Run's county is located?",
+  "golds": [
+   "Tualatin Mountains"
+  ],
+  "pred": "Mount Adams",
+  "judge": false,
+  "em": false
+ },
+ {
+  "system": "memo-zero-haiku",
+  "qid": "3hop1__475351_160713_77246",
+  "question": "In the Arabic dictionary, what's the meaning of the word for the majority religion in the area of British India that became India when Dourkhan's country was created?",
+  "golds": [
+   "the country of India",
+   "IND",
+   "IN",
+   "India",
+   "in",
+   "Republic of India"
+  ],
+  "pred": "The religion of the Hindus",
+  "judge": false,
+  "em": false
+ },
+ {
+  "system": "memo-zero-haiku",
+  "qid": "2hop__21103_16254",
+  "question": "By 1931, what percentage of the world's Jews were the group of Jews that represented the bulk of modern Jewry?",
+  "golds": [
+   "92 percent"
+  ],
+  "pred": "92 percent",
+  "judge": true,
+  "em": true
+ },
+ {
+  "system": "memo-zero-haiku",
+  "qid": "4hop1__777217_32392_823060_610794",
+  "question": "What county is the city that shares a border with the state capital of the state where Andrew Deveaux was born located in?",
+  "golds": [
+   "Richland County",
+   "Richland County, South Carolina"
+  ],
+  "pred": "Richland County",
+  "judge": true,
+  "em": true
+ },
+ {
+  "system": "e6-ties-haiku",
+  "qid": "3hop1__742464_15840_36002",
+  "question": "What were the Genesis's advantages over the platform in which Robodemons is played?",
+  "golds": [
+   "built on 16-bit architectures and offered improved graphics and sound",
+   "16-bit",
+   "16-bit architecture"
+  ],
+  "pred": "Better graphics and sound (16-bit vs 8-bit era hardware), more on-screen sprites, and a faster processor",
+  "judge": true,
+  "em": false
+ },
+ {
+  "system": "e6-ties-haiku",
+  "qid": "2hop__87589_362941",
+  "question": "Where was the founder of the National Women's Party born?",
+  "golds": [
+   "Mount Laurel Township"
+  ],
+  "pred": "Mount Laurel, New Jersey",
+  "judge": true,
+  "em": false
+ },
+ {
+  "system": "e6-ties-haiku",
+  "qid": "2hop__132929_120537",
+  "question": "When was the company that makes Skyflash abolished?",
+  "golds": [
+   "30 November 1999"
+  ],
+  "pred": "1999",
+  "judge": true,
+  "em": false
+ },
+ {
+  "system": "e6-ties-haiku",
+  "qid": "3hop1__418091_15840_36014",
+  "question": "What was Nintendo's limit on games per developer per year on the gaming platform with a three letter abbreviation that the game Bigfoot was on?",
+  "golds": [
+   "five"
+  ],
+  "pred": "Five games per year",
+  "judge": true,
+  "em": false
+ },
+ {
+  "system": "e6-ties-haiku",
+  "qid": "2hop__130867_54221",
+  "question": "What time of day can you start purchasing alcohol in the state that includes Narraguagus High School?",
+  "golds": [
+   "5am"
+  ],
+  "pred": "5:00 a.m.",
+  "judge": true,
+  "em": false
+ },
+ {
+  "system": "e6-ties-haiku",
+  "qid": "2hop__71016_75184",
+  "question": "Who played the girlfriend of who plays marty mcfly's daughter in back to the future 2?",
+  "golds": [
+   "Claudia Wells"
+  ],
+  "pred": "Elisabeth Shue",
+  "judge": false,
+  "em": false
+ },
+ {
+  "system": "e6-ties-haiku",
+  "qid": "2hop__810884_22402",
+  "question": "How many students attend the university that Edith Humphrey was educated?",
+  "golds": [
+   "nearly 25,000",
+   "University of Zurich"
+  ],
+  "pred": "Over 1,000,000",
+  "judge": false,
+  "em": false
+ },
+ {
+  "system": "e6-ties-haiku",
+  "qid": "2hop__818692_113442",
+  "question": "What date did the creator of Autumn Leaves die?",
+  "golds": [
+   "13 August 1896"
+  ],
+  "pred": "13 August 1969",
+  "judge": false,
+  "em": false
+ },
+ {
+  "system": "e6-ties-haiku",
+  "qid": "2hop__152027_141308",
+  "question": "What is the parent company of the record label releasing Cold Turkey?",
+  "golds": [
+   "Apple Corps"
+  ],
+  "pred": "Apple Corps",
+  "judge": true,
+  "em": true
+ },
+ {
+  "system": "e6-ties-haiku",
+  "qid": "3hop1__140786_2053_52946",
+  "question": "When is Celebrity Big Brother coming to the broadcast company that, along with the network of Just Men!?, and ABC, is one of the major broadcasters based in New York?",
+  "golds": [
+   "February 7, 2018"
+  ],
+  "pred": "February 7, 2018",
+  "judge": true,
+  "em": true
+ },
+ {
+  "system": "memo-main-sonnet",
+  "qid": "2hop__130867_54221",
+  "question": "What time of day can you start purchasing alcohol in the state that includes Narraguagus High School?",
+  "golds": [
+   "5am"
+  ],
+  "pred": "5 a.m.",
+  "judge": true,
+  "em": false
+ },
+ {
+  "system": "memo-main-sonnet",
+  "qid": "2hop__152027_141308",
+  "question": "What is the parent company of the record label releasing Cold Turkey?",
+  "golds": [
+   "Apple Corps"
+  ],
+  "pred": "Apple Corps Ltd",
+  "judge": true,
+  "em": false
+ },
+ {
+  "system": "memo-main-sonnet",
+  "qid": "2hop__865961_159109",
+  "question": "Where is the country with ISO code ISO 3166-2:CV located?",
+  "golds": [
+   "central Atlantic Ocean",
+   "Atlantic Ocean",
+   "Atlantic"
+  ],
+  "pred": "Central Atlantic Ocean, off the coast of Northwest Africa",
+  "judge": true,
+  "em": false
+ },
+ {
+  "system": "memo-main-sonnet",
+  "qid": "3hop1__365934_87694_124169",
+  "question": "What date did the Governor of the city where the basilica named after the same saint as the one that Mantua Cathedral is dedicated to end?",
+  "golds": [
+   "1952"
+  ],
+  "pred": "30 November 1952",
+  "judge": true,
+  "em": false
+ },
+ {
+  "system": "memo-main-sonnet",
+  "qid": "3hop1__418091_15840_36014",
+  "question": "What was Nintendo's limit on games per developer per year on the gaming platform with a three letter abbreviation that the game Bigfoot was on?",
+  "golds": [
+   "five"
+  ],
+  "pred": "Five games per year",
+  "judge": true,
+  "em": false
+ },
+ {
+  "system": "memo-main-sonnet",
+  "qid": "3hop1__146155_131905_41948",
+  "question": "Besides the body of water by the city where Nicolaus Schuback died and the Irish Channel, what else was lowered in the last cold phase?",
+  "golds": [
+   "English Channel",
+   "The Channel"
+  ],
+  "pred": "English Channel",
+  "judge": true,
+  "em": true
+ },
+ {
+  "system": "memo-main-sonnet",
+  "qid": "2hop__576118_25719",
+  "question": "At the end of which year did tribes from the area where Linear Pottery culture was found invade the Roman Empire?",
+  "golds": [
+   "406"
+  ],
+  "pred": "406",
+  "judge": true,
+  "em": true
+ },
+ {
+  "system": "memo-main-sonnet",
+  "qid": "4hop2__71753_158985_70784_61381",
+  "question": "When was the region immediately north of the region where Israel is located and the site of the most growth in desalination for agricultural use established?",
+  "golds": [
+   "1932"
+  ],
+  "pred": "1806",
+  "judge": false,
+  "em": false
+ },
+ {
+  "system": "memo-main-sonnet",
+  "qid": "3hop1__617062_127905_46894",
+  "question": "Who has the lowest batting average in the league that Jim Wilson's team plays for?",
+  "golds": [
+   "Bill Bergen"
+  ],
+  "pred": "Rob Deer",
+  "judge": false,
+  "em": false
+ },
+ {
+  "system": "memo-main-sonnet",
+  "qid": "3hop1__652852_2053_5289",
+  "question": "What UK label was purchased by the company that, along with the distributor of The Cube, and ABC, is the other major New York-based broadcaster?",
+  "golds": [
+   "Oriole Records.",
+   "Oriole Records"
+  ],
+  "pred": "Ensign Records",
+  "judge": false,
+  "em": false
+ },
+ {
+  "system": "memo-main-32b",
+  "qid": "2hop__776637_87295",
+  "question": "Who does the cast member from Julie play in Princess Diaries?",
+  "golds": [
+   "Queen dowager Clarisse Renaldi"
+  ],
+  "pred": "Queen Clarisse Renaldi",
+  "judge": true,
+  "em": false
+ },
+ {
+  "system": "memo-main-32b",
+  "qid": "2hop__768312_814677",
+  "question": "What religion is Anubis' father part of?",
+  "golds": [
+   "ancient Egyptian religion"
+  ],
+  "pred": "Egyptian mythology",
+  "judge": true,
+  "em": false
+ },
+ {
+  "system": "memo-main-32b",
+  "qid": "4hop3__373573_132409_146285_35031",
+  "question": "Where does the city where Alexander Golitzen died rank in the top five largest urban areas of the state where Still Swingin's performers were formed?",
+  "golds": [
+   "third-largest"
+  ],
+  "pred": "third",
+  "judge": true,
+  "em": false
+ },
+ {
+  "system": "memo-main-32b",
+  "qid": "2hop__865961_159109",
+  "question": "Where is the country with ISO code ISO 3166-2:CV located?",
+  "golds": [
+   "central Atlantic Ocean",
+   "Atlantic Ocean",
+   "Atlantic"
+  ],
+  "pred": "Atlantic Ocean, west of Northwest Africa",
+  "judge": true,
+  "em": false
+ },
+ {
+  "system": "memo-main-32b",
+  "qid": "2hop__502473_634689",
+  "question": "Mehmet Hayri Tarhan's birthplace is the capital of what municipality?",
+  "golds": [
+   "Malko Tarnovo Municipality"
+  ],
+  "pred": "Malko Tarnovo",
+  "judge": true,
+  "em": false
+ },
+ {
+  "system": "memo-main-32b",
+  "qid": "3hop1__652852_2053_5289",
+  "question": "What UK label was purchased by the company that, along with the distributor of The Cube, and ABC, is the other major New York-based broadcaster?",
+  "golds": [
+   "Oriole Records.",
+   "Oriole Records"
+  ],
+  "pred": "Apple Records",
+  "judge": false,
+  "em": false
+ },
+ {
+  "system": "memo-main-32b",
+  "qid": "2hop__156700_73244",
+  "question": "Where is the origin of the river that Kraai River is a tributary of?",
+  "golds": [
+   "Thaba Putsoa"
+  ],
+  "pred": "mountains south of Lesotho",
+  "judge": false,
+  "em": false
+ },
+ {
+  "system": "memo-main-32b",
+  "qid": "4hop1__161810_583746_457883_650651",
+  "question": "Country A has an embassy from the country that contains the bay where the city of General Santos is located. What network created country A's version of The Biggest Loser?",
+  "golds": [
+   "NBC"
+  ],
+  "pred": "Endemol Shine North America",
+  "judge": false,
+  "em": false
+ },
+ {
+  "system": "memo-main-32b",
+  "qid": "3hop1__159803_89752_75165",
+  "question": "What's the population of the largest state in the region of the U.S. where trading practices were once threatened by the Navigation Acts?",
+  "golds": [
+   "1,335,907"
+  ],
+  "pred": "1,455,270",
+  "judge": false,
+  "em": false
+ },
+ {
+  "system": "memo-main-32b",
+  "qid": "3hop1__622497_160088_821792",
+  "question": "Who wrote a book about growing up in the same nationality as the man who produced The Wild Women of Chastity Gulch?",
+  "golds": [
+   "Min Zhou",
+   "Carl L. Bankston"
+  ],
+  "pred": "Carol Burnett",
+  "judge": false,
+  "em": false
+ },
+ {
+  "system": "perfect-sonnet",
+  "qid": "3hop1__365934_87694_124169",
+  "question": "What date did the Governor of the city where the basilica named after the same saint as the one that Mantua Cathedral is dedicated to end?",
+  "golds": [
+   "1952"
+  ],
+  "pred": "1952 (Marchese Camillo Serafini's death; no successor was appointed)",
+  "judge": true,
+  "em": false
+ },
+ {
+  "system": "perfect-sonnet",
+  "qid": "2hop__156700_73244",
+  "question": "Where is the origin of the river that Kraai River is a tributary of?",
+  "golds": [
+   "Thaba Putsoa"
+  ],
+  "pred": "Thaba Putsoa in the Maloti Mountains (Drakensberg), Lesotho",
+  "judge": true,
+  "em": false
+ },
+ {
+  "system": "perfect-sonnet",
+  "qid": "2hop__865961_159109",
+  "question": "Where is the country with ISO code ISO 3166-2:CV located?",
+  "golds": [
+   "central Atlantic Ocean",
+   "Atlantic Ocean",
+   "Atlantic"
+  ],
+  "pred": "In the central Atlantic Ocean, about 570 km west of the Cape Verde Peninsula off the coast of Northwest Africa",
+  "judge": true,
+  "em": false
+ },
+ {
+  "system": "perfect-sonnet",
+  "qid": "4hop2__161602_474028_88460_21062",
+  "question": "Can foreign tourists cruise to the country between the nation that hosted 2020 AFC U-23 Championship qualification and the one that contains A Don.?",
+  "golds": [
+   "It is not possible for foreigners to go to/from Myanmar by sea or river.",
+   "Myanmar",
+   "Burma",
+   "MM",
+   "BUR",
+   "MYA"
+  ],
+  "pred": "No",
+  "judge": true,
+  "em": false
+ },
+ {
+  "system": "perfect-sonnet",
+  "qid": "4hop1__525129_315334_131926_87157",
+  "question": "What is the direction of flow of the river by the city where the Lots More Blues, Rags and Hollers performer was formed?",
+  "golds": [
+   "rises in northern Minnesota and meanders slowly southwards",
+   "Minnesota"
+  ],
+  "pred": "Southwards",
+  "judge": true,
+  "em": false
+ },
+ {
+  "system": "perfect-sonnet",
+  "qid": "2hop__326404_120065",
+  "question": "When did Charles Frederick II's birthplace fall?",
+  "golds": [
+   "1738"
+  ],
+  "pred": "1738",
+  "judge": true,
+  "em": true
+ },
+ {
+  "system": "perfect-sonnet",
+  "qid": "2hop__524623_82341",
+  "question": "Where is Chris Meffert's birth place in the state of Florida?",
+  "golds": [
+   "in Northern Florida",
+   "Northern Florida"
+  ],
+  "pred": "Ocala",
+  "judge": false,
+  "em": false
+ },
+ {
+  "system": "perfect-sonnet",
+  "qid": "2hop__47808_198548",
+  "question": "Who is the wife of the actor of Grace's boyfriend in Frankie and Grace?",
+  "golds": [
+   "Katharine Ross"
+  ],
+  "pred": "Katharine Ross",
+  "judge": true,
+  "em": true
+ },
+ {
+  "system": "perfect-sonnet",
+  "qid": "2hop__30905_189318",
+  "question": "Where did the person who sponsored the resolution to reopen trade with Vietnam along with Kerry go to college?",
+  "golds": [
+   "National War College"
+  ],
+  "pred": "United States Naval Academy (Annapolis)",
+  "judge": false,
+  "em": false
+ },
+ {
+  "system": "perfect-sonnet",
+  "qid": "2hop__560534_91104",
+  "question": "What is the name of the experimental satellite that was the forerunner to the communication satellite of IRS-P3's operator?",
+  "golds": [
+   "ATS - 6 (Applications Technology Satellite - 6)",
+   "ATS-6"
+  ],
+  "pred": "ATS-6",
+  "judge": true,
+  "em": true
+ },
+ {
+  "system": "calib-authors-q25awq",
+  "qid": "3hop1__857_846_7849",
+  "question": "What other types of theater performance are seen in the city where the Yongle emperor greeted the person to whom the edict was addressed?",
+  "golds": [
+   "Suzhou pingtan, spoken theatre and puppet theatre",
+   "Suzhou"
+  ],
+  "pred": "Suzhou pingtan, spoken theatre, puppet theatre, contemporary plays",
+  "judge": true,
+  "em": false
+ },
+ {
+  "system": "calib-authors-q25awq",
+  "qid": "2hop__132929_120537",
+  "question": "When was the company that makes Skyflash abolished?",
+  "golds": [
+   "30 November 1999"
+  ],
+  "pred": "1999",
+  "judge": true,
+  "em": false
+ },
+ {
+  "system": "calib-authors-q25awq",
+  "qid": "3hop2__326964_7707_7713",
+  "question": "How long had the city considered the nominal capitol of the Republic of China been the capitol city of Yaxing Coach's headquarters location?",
+  "golds": [
+   "about 400 years"
+  ],
+  "pred": "400 years",
+  "judge": true,
+  "em": false
+ },
+ {
+  "system": "calib-authors-q25awq",
+  "qid": "3hop1__337705_132457_47686",
+  "question": "Where do Greyhound buses leave from in the city where the band that recorded the album Never Too Loud formed?",
+  "golds": [
+   "Toronto Coach Terminal"
+  ],
+  "pred": "610 Bay Street",
+  "judge": true,
+  "em": false
+ },
+ {
+  "system": "calib-authors-q25awq",
+  "qid": "4hop1__525129_315334_131926_90707",
+  "question": "Where does the body of water by the city where the Lots More Blues, Rags and Hollers performer was formed and the Ohio River meet?",
+  "golds": [
+   "at the city of Cairo, Illinois"
+  ],
+  "pred": "Cairo, Illinois",
+  "judge": true,
+  "em": false
+ },
+ {
+  "system": "calib-authors-q25awq",
+  "qid": "2hop__335418_279684",
+  "question": "What team was Anna Benson's husband on?",
+  "golds": [
+   "Pittsburgh Pirates",
+   "Orioles",
+   "Pirates",
+   "Baltimore Orioles",
+   "New York Mets",
+   "Mets"
+  ],
+  "pred": "Pittsburgh Pirates",
+  "judge": true,
+  "em": true
+ },
+ {
+  "system": "calib-authors-q25awq",
+  "qid": "4hop3__630723_88460_30152_20999",
+  "question": "How were people from whom new coins were a proclamation of independence by the Somali Muslim Ajuran Empire expelled from the natural boundary between Thailand and Phommathat's country of citizenship?",
+  "golds": [
+   "The dynasty regrouped and defeated the Portuguese"
+  ],
+  "pred": "No specific actions provided",
+  "judge": false,
+  "em": false
+ },
+ {
+  "system": "calib-authors-q25awq",
+  "qid": "2hop__88149_807969",
+  "question": "The all time top goal scorer in premier league in one season is a member of what team?",
+  "golds": [
+   "Egypt national football team"
+  ],
+  "pred": "Blackburn Rovers",
+  "judge": false,
+  "em": false
+ },
+ {
+  "system": "calib-authors-q25awq",
+  "qid": "2hop__821368_14251",
+  "question": "What line by a cast member of Doing His Bit is believed to have started the archie nickname?",
+  "golds": [
+   "\"Archibald, certainly not!\""
+  ],
+  "pred": "Archibald, certainly not!",
+  "judge": true,
+  "em": true
+ },
+ {
+  "system": "calib-authors-q25awq",
+  "qid": "4hop1__31050_725495_49925_267352",
+  "question": "What movement did the person who wanted to reform and address the church that the general population converted to lead?",
+  "golds": [
+   "German Renaissance"
+  ],
+  "pred": "Hussite revolution",
+  "judge": false,
+  "em": false
+ },
+ {
+  "system": "calib-authors-haiku",
+  "qid": "2hop__152027_141308",
+  "question": "What is the parent company of the record label releasing Cold Turkey?",
+  "golds": [
+   "Apple Corps"
+  ],
+  "pred": "Apple Corps Ltd",
+  "judge": true,
+  "em": false
+ },
+ {
+  "system": "calib-authors-haiku",
+  "qid": "3hop1__365934_87694_124169",
+  "question": "What date did the Governor of the city where the basilica named after the same saint as the one that Mantua Cathedral is dedicated to end?",
+  "golds": [
+   "1952"
+  ],
+  "pred": "3 June 1952",
+  "judge": true,
+  "em": false
+ },
+ {
+  "system": "calib-authors-haiku",
+  "qid": "2hop__452580_70131",
+  "question": "Who constituted the free crops in the state having Free State of Brunswick?",
+  "golds": [
+   "consisting largely of World War I veterans"
+  ],
+  "pred": "Freikorps: largely World War I veterans and right-wing volunteers",
+  "judge": true,
+  "em": false
+ },
+ {
+  "system": "calib-authors-haiku",
+  "qid": "2hop__87589_362941",
+  "question": "Where was the founder of the National Women's Party born?",
+  "golds": [
+   "Mount Laurel Township"
+  ],
+  "pred": "Paulsdale, Mount Laurel Township, New Jersey",
+  "judge": true,
+  "em": false
+ },
+ {
+  "system": "calib-authors-haiku",
+  "qid": "3hop1__337705_132457_47686",
+  "question": "Where do Greyhound buses leave from in the city where the band that recorded the album Never Too Loud formed?",
+  "golds": [
+   "Toronto Coach Terminal"
+  ],
+  "pred": "Toronto Coach Terminal at 610 Bay Street, Toronto",
+  "judge": true,
+  "em": false
+ },
+ {
+  "system": "calib-authors-haiku",
+  "qid": "2hop__20256_74481",
+  "question": "The Freddie Mercury film's producer played who in Godfather 2?",
+  "golds": [
+   "Vito Corleone",
+   "Vito Andolini",
+   "Vito Andolini Corleone"
+  ],
+  "pred": "Robert De Niro",
+  "judge": false,
+  "em": false
+ },
+ {
+  "system": "calib-authors-haiku",
+  "qid": "3hop1__145212_443779_52195",
+  "question": "Arie Supriyatna's birth country was one participant in a Commission of Truth and Friendship. Who is the president of the other country that participated?",
+  "golds": [
+   "Francisco Guterres"
+  ],
+  "pred": "Francisco Guterres",
+  "judge": true,
+  "em": true
+ },
+ {
+  "system": "calib-authors-haiku",
+  "qid": "2hop__73069_88165",
+  "question": "Who did the person considered the founder of three major monotheistic religions marry after the death of Sarah?",
+  "golds": [
+   "Keturah"
+  ],
+  "pred": "Keturah",
+  "judge": true,
+  "em": true
+ },
+ {
+  "system": "calib-authors-haiku",
+  "qid": "2hop__131275_72870",
+  "question": "Who did the state where Christian Science Pleasant View Home was located vote for in 2016?",
+  "golds": [
+   "Hillary Clinton",
+   "Clinton",
+   "Hillary"
+  ],
+  "pred": "Hillary Clinton",
+  "judge": true,
+  "em": true
+ },
+ {
+  "system": "calib-authors-haiku",
+  "qid": "3hop1__139862_2053_52946",
+  "question": "When is Celebrity Big Brother coming to the network which, along with ABC and the network which broadcasted Highway to Heaven, is the other major broadcaster based in NY?",
+  "golds": [
+   "February 7, 2018"
+  ],
+  "pred": "February 7, 2018",
+  "judge": true,
+  "em": true
+ }
+]

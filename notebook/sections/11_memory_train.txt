@@ -1,0 +1,71 @@
+%% md
+## 17 · Training the Memories on the GPU
+
+**Theory.** Training is the only work that needs the rented GPU, one RTX A6000 with 48 GB. Each Memory is a
+full fine-tune of Qwen2.5-1.5B-Instruct, with the paper's Table 10 settings: AdamW with a learning rate of 2e-5,
+constant after a 5% warmup, weight decay 0.01, gradients clipped at 1.0, bfloat16 arithmetic with float32
+weights, and FlashAttention-2 from the Hugging Face kernel hub. One choice is ours. The paper picked each
+Memory's best epoch on the test questions; we fixed the number of epochs on the 20 pilot questions instead,
+before any test question was scored. The pilot showed that our data needs many more passes than the paper's
+two or three, because we have far fewer pairs per document, so each fact is seen fewer times per epoch.
+
+One detail of our trainer, found while reading its log: a step ends on the first whole packed row that takes
+it past 8,192 tokens, and since a row holds up to 4,096 tokens, a step really holds three rows, about 12,200
+tokens. The warmup was sized for 8,192, so it covers about 7.5% of the steps instead of 5%. The pilot's sweep
+ran the same code with the same step size, so the 12 epochs it chose were chosen under these exact
+conditions (decision D28).
+
+%% code
+# ---- the pilot's epoch sweep, the evidence behind 12 epochs (20 pilot questions, outside the test set) ----
+pilot_eval = RUNS / "pilot" / "eval"
+pilot_judge = json.loads((pilot_eval / "judge.json").read_text(encoding="utf-8"))
+probe = json.loads((pilot_eval / "probe.json").read_text(encoding="utf-8"))
+print(f"  {'epochs':>7}{'known-fact F1':>15}{'MeMo EM':>10}{'MeMo judge':>12}")
+print("  " + "-" * 44)
+sweep = []
+for ep in (2, 4, 8, 12):
+    rows = experiments.load(f"memo-sweep{ep}-haiku", pilot_eval)
+    j = [pilot_judge.get(f"memo-sweep{ep}-haiku|{r['qid']}") for r in rows]
+    sweep.append((ep, probe[f"sweep{ep}"]["known_f1"], np.mean([r["em"] for r in rows]), np.mean([x for x in j if x is not None])))
+    print(f"  {ep:>7}{sweep[-1][1]:>15.3f}{sweep[-1][2]:>10.3f}{sweep[-1][3]:>12.3f}")
+
+%% code
+# ---- the training sets, and what each run cost in time ----
+sets = json.loads((RUNS / "train" / "sets.json").read_text(encoding="utf-8"))
+train_dir = RUNS / "gpu" / "train"
+print(f"  {'Memory':<9}{'pairs':>8}{'tokens/epoch':>14}{'answer share':>14}{'steps':>7}{'minutes':>9}{'peak GB':>9}")
+print("  " + "-" * 70)
+done = {}
+for name in ("main", "nostep5", "halfA", "halfB", "seq", "zero", "corpus"):
+    f = train_dir / name / "done.json"
+    if not f.exists():
+        print(f"  {name:<9}  not trained")
+        continue
+    d = json.loads(f.read_text(encoding="utf-8"))
+    done[name] = d
+    print(f"  {name:<9}{d['pairs']:>8,}{d['tokens']:>14,}{d['answer_tokens'] / d['tokens']:>14.1%}{d['steps']:>7}"
+          f"{d['seconds'] / 60:>9.1f}{d['peak_mem_gb']:>9.1f}")
+
+%% code
+# ---- loss curves, one per Memory ----
+fig, ax = plt.subplots(figsize=(9.6, 3.6))
+colors = {"main": F.C1, "nostep5": F.C2, "halfA": F.C3, "halfB": F.C4, "seq": F.C5, "zero": F.C7, "corpus": F.C8}
+for name in done:
+    log = [json.loads(x) for x in (train_dir / name / "log.jsonl").read_text(encoding="utf-8").splitlines()]
+    ep = np.array([r["step"] for r in log]) / max(r["step"] for r in log) * done[name]["epochs"]
+    ax.plot(ep, pd.Series([r["loss"] for r in log]).rolling(5, min_periods=1).mean(), color=colors[name], lw=1.2, label=name)
+ax.set_yscale("log")
+ax.set_xlabel("epoch"); ax.set_ylabel("loss per answer token (log scale)")
+ax.legend(ncol=4, fontsize=8)
+finish(fig, "17_loss", "Every Memory's answer loss falls about a hundredfold over 12 epochs, a step at each epoch",
+       sub="cross-entropy per answer token, a 5-step rolling mean; one line per Memory trained on the A6000")
+
+%% md
+**Twelve epochs drive every Memory's answer loss from about 1.5 to about 0.01.** The loss drops in a step at
+each epoch boundary, where the same pairs come round again: this is memorisation, as intended, since the
+Memory's job is to give back what it learned. The seven trainings took 3.9 hours of GPU between them, from 23
+minutes for each half to 51 for the corpus-groups Memory, at about 6,500 tokens a second and 41.5 GB of the
+card. About a third of each row's tokens are answers, the only tokens in the loss. The Memory without Step 5
+has the lowest share, 26.6%, because Step 5's answers are the longest. The sequential Memory (pink) starts
+above the others, since half B is new to the half-A Memory it starts from, and ends below them, with the most
+training of all.
