@@ -86,7 +86,8 @@ def wait_log(name: str, done: str, fail: str = "Traceback", timeout: int = 3600,
 
 
 def total() -> float:
-    return gpu.spent() + gpu.api_spent()
+    """What the budget counts so far: the GPU and the Qwen API since the start mark, if one was set."""
+    return gpu.budget_spent() + gpu.api_budget_spent()
 
 
 def say(msg: str) -> None:

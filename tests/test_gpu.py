@@ -16,6 +16,12 @@ def write(ledger, events):
     ledger.write_text("\n".join(json.dumps(e) for e in events) + "\n", encoding="utf-8")
 
 
+@pytest.fixture(autouse=True)
+def no_start_mark(monkeypatch):
+    """These tests use their own ledgers, never a start mark from the project's runs/."""
+    monkeypatch.setattr(gpu, "start_mark", lambda: {})
+
+
 def test_spent_counts_running_intervals_at_price_plus_address(tmp_path):
     led = tmp_path / "l.jsonl"
     write(led, [{"t": 0, "event": "create", "vm": 1, "usd_per_hour": 0.5},
@@ -41,6 +47,19 @@ def test_the_budget_stop(tmp_path, monkeypatch):
     gpu.check_budget(9.0, 0.5)
     with pytest.raises(gpu.GpuBudgetExceeded):
         gpu.check_budget(10.0, 0.5)
+
+
+def test_the_budget_stop_counts_only_spending_after_the_start_mark(tmp_path, monkeypatch):
+    led = tmp_path / "l.jsonl"
+    write(led, [{"t": 0, "event": "create", "vm": 1, "usd_per_hour": 0.5}, {"t": 36000, "event": "delete", "vm": 1}])
+    monkeypatch.setattr(gpu, "LEDGER", led)
+    monkeypatch.setattr(gpu, "api_spent", lambda: 4.0)
+    # an earlier study's 5.07 USD of GPU and 4 USD of API leave room for under 2 more hours
+    with pytest.raises(gpu.GpuBudgetExceeded):
+        gpu.check_budget(2.0, 0.5)
+    # a mark set after that study makes the whole cap available again
+    monkeypatch.setattr(gpu, "start_mark", lambda: {"gpu": gpu.spent(), "qwen-api": 4.0})
+    gpu.check_budget(18.0, 0.5)
 
 
 def test_the_api_and_the_gpu_share_one_cap(tmp_path, monkeypatch):

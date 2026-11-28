@@ -77,9 +77,36 @@ def api_spent() -> float:
         con.close()
 
 
+def start_mark() -> dict:
+    """The latest start mark in the shared ledger (scripts/budget_start.py): each provider's spend, and the
+    GPU's, when a new study began. Empty when no mark was set."""
+    import sqlite3
+
+    db = config.RUNS / "models.sqlite"
+    if not db.exists():
+        return {}
+    con = sqlite3.connect(str(db))
+    try:
+        has = con.execute("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'budget_start'").fetchone()
+        row = con.execute("SELECT spent FROM budget_start ORDER BY t DESC LIMIT 1").fetchone() if has else None
+    finally:
+        con.close()
+    return json.loads(row[0]) if row else {}
+
+
+def budget_spent() -> float:
+    """What the GPU has cost since the start mark: the part its budget counts."""
+    return spent() - start_mark().get("gpu", 0.0)
+
+
+def api_budget_spent() -> float:
+    """What the per-token Qwen API has cost since the start mark."""
+    return api_spent() - start_mark().get("qwen-api", 0.0)
+
+
 def check_budget(hours: float, usd_per_hour: float) -> None:
     """Refuse a machine that would take the GPU and the per-token API together past the cap."""
-    need = spent() + api_spent() + hours * (usd_per_hour + ADDRESS_USD_PER_HOUR)
+    need = budget_spent() + api_budget_spent() + hours * (usd_per_hour + ADDRESS_USD_PER_HOUR)
     if need > config.CLOUD_TOTAL_USD:
         raise GpuBudgetExceeded(f"{hours:.2f} h more at {usd_per_hour}/h would bring the GPU and the API to "
                                 f"{need:.2f} USD together, past the {config.CLOUD_TOTAL_USD} USD stop")

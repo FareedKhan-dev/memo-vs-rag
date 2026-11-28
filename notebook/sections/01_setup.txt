@@ -41,7 +41,9 @@ ROOT = Path.cwd().parent
 sys.path.insert(0, str(ROOT))
 os.environ.setdefault("MPLCONFIGDIR", str(ROOT / ".cache" / "matplotlib"))
 os.environ["HF_HOME"] = str(ROOT / ".hf-home")
-os.environ["HF_HUB_OFFLINE"] = "1"
+# offline once the Memory's tokenizer is on disk; a fresh clone downloads it on first use (about 11 MB)
+if any((ROOT / ".hf-home" / "hub").glob("models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/*/tokenizer.json")):
+    os.environ["HF_HUB_OFFLINE"] = "1"
 
 import numpy as np
 import pandas as pd

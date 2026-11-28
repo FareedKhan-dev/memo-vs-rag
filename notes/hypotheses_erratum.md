@@ -1,6 +1,6 @@
-# Erratum to the sealed hypotheses (written Nov 27 2026, 23:13 PKT)
+# Erratum to the sealed hypotheses (written Nov 27 2026, 18:13 UTC)
 
-The sealed file `notes/hypotheses.md` (sha256 a109f832..., sealed 23:08:58 PKT) stays exactly as it was sealed. This note records one inconsistency in it, found while writing the analysis code, and fixes how the analysis reads it.
+The sealed file `notes/hypotheses.md` (sha256 a109f832..., sealed 18:08:58 UTC) stays exactly as it was sealed. This note records one inconsistency in it, found while writing the analysis code, and fixes how the analysis reads it.
 
 **When this was written.** No Memory existed yet, so no MeMo answer had been scored. The only scored runs were the 14 systems that need no GPU. Two of them, `direct-haiku` and `direct-sonnet`, also enter H5b.
 

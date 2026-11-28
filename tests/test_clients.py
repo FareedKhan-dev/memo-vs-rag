@@ -73,6 +73,22 @@ def test_budget_is_checked_before_sending(store):
         c.chat("m", [{"role": "user", "content": "hi"}], role="t")
 
 
+def test_a_start_mark_leaves_earlier_spending_out_of_the_budget(store):
+    def handler(request):
+        return httpx.Response(200, content=sse("ok", {"prompt_tokens": 10, "completion_tokens": 10}))
+
+    # an earlier study's spending, in the same ledger, already passes this client's budget
+    store.record(provider="qwen-api", model="m", role="t", run="old", status=200, cached=0, cost=5.0)
+    c = make_client(store, handler, budget=1.0)
+    with pytest.raises(clients.BudgetExceeded):
+        c.chat("m", [{"role": "user", "content": "hi"}], role="t")
+    # after the mark only new spending counts, here and in any store opened on this ledger later
+    assert store.mark_budget_start(gpu_spent=2.5) == {"qwen-api": 5.0, "gpu": 2.5}
+    assert c.chat("m", [{"role": "user", "content": "hi"}], role="t").text == "ok"
+    later = clients.Store(store.path)
+    assert later.budget_spent("qwen-api") < 0.001 and later.spent("qwen-api") > 5.0
+
+
 def test_stop_file_blocks_paid_calls(store, tmp_path):
     (tmp_path / "STOP").write_text("stop")
     c = make_client(store, lambda r: httpx.Response(200, content=sse("x")))

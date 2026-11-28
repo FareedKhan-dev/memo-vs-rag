@@ -21,7 +21,7 @@ cared about most: does a trained Memory beat retrieval when retrieval gets the v
 
 This repository holds three things:
 
-- **`memokit`**, the package that does it: about 3,100 lines of Python, with 58 offline tests that run on fake
+- **`memokit`**, the package that does it: about 3,000 lines of Python, with 60 offline tests that run on fake
   models.
 - **A course notebook**, [`notebook/memory_as_a_model.ipynb`](notebook/memory_as_a_model.ipynb), 32 sections and
   37 figures that build the package one function at a time, run each piece on real data and measure what it
@@ -33,8 +33,8 @@ This repository holds three things:
 ## The result
 
 **MeMo works, and it does not beat retrieval.** All systems below answer the same 200 test questions with the
-same Executive, Claude Haiku 5.5. Exact match decides every comparison; the judge's accuracy is shown for
-comparison with the paper, whose numbers are judged.
+same Executive, Claude Haiku 5.5. Exact match decides every comparison. The judge's accuracy is shown beside
+it, for comparison with the paper, whose numbers are judged.
 
 | System | Exact match | Judge accuracy | Calls per answer | USD per answer |
 |---|---|---|---|---|
@@ -66,8 +66,8 @@ before any test answer:
 
 What the runs show:
 
-- **The Memory adds a lot to an Executive that knows little.** Haiku alone answers 5.5% of the questions;
-  with the Memory, 31.5%.
+- **The Memory adds a lot to an Executive that knows little.** Haiku alone answers 5.5% of the questions, and
+  with the Memory 31.5%.
 - **Retrieval through the same protocol answers more.** Agentic RAG beats MeMo at every hop count, by 10.6,
   11.1 and 3.0 points on two-, three- and four-hop questions, and costs 2.2 times as much per answer.
 - **The protocol carries much of MeMo.** Asking the Memory in a single turn instead of three stages costs 9.0
@@ -91,10 +91,10 @@ No key, no GPU, no spend. Every model answer the notebook uses is in `runs/model
 ```bash
 git clone https://github.com/FareedKhan-dev/memo-vs-rag.git
 cd memo-vs-rag
-python -m venv .venv
+uv venv --python 3.12
 source .venv/bin/activate          # Windows: .venv\Scripts\activate
-pip install torch --index-url https://download.pytorch.org/whl/cpu   # the CPU build is all a replay needs
-pip install -e ".[notebook,dev]"
+uv pip install torch --index-url https://download.pytorch.org/whl/cpu   # the CPU build is all a replay needs
+uv pip install -e ".[notebook,dev]"
 python -m pytest -q                # the offline tests
 python notebook/build.py --execute # rebuild the notebook, replaying every model call from the cache
 python scripts/analyze_main.py     # every system's scores and each sealed verdict
@@ -119,16 +119,21 @@ export MEMO_SSH_KEY=~/.ssh/gpu_key         # the GPU machine's key; MEMO_SSH_USE
 
 Every paid call is cached, priced and written to the ledger before the next one is allowed, and each budget is
 a hard stop (`memokit/config.py`): 10 USD for the GPU and the Qwen API together, 20 USD for Claude. Create
-`runs/STOP` and every run stops before its next paid call.
+`runs/STOP` and every run stops before its next paid call. The shipped ledgers already hold the study's own
+spending, so step 1 marks where yours starts, and every cap then counts only what your run spends.
 
 | Step | Command | What it does |
 |---|---|---|
-| 1 | `python scripts/generate.py base` | the Generator's Steps 1 to 4 over every passage, with Qwen3-32B |
-| 2 | `bash scripts/chain_generation.sh` | Step 5 for the main, 0N and corpus-groups sets, then the training sets |
+| 1 | `python scripts/budget_start.py` | mark the start of your run in the ledger, so the caps count only your spending |
+| 2 | `bash scripts/chain_generation.sh` | the Generator: Steps 1 to 4 over every passage with Qwen3-32B, then Step 5 for the main, 0N and corpus-groups sets, each followed by the training sets |
 | 3 | `python scripts/gpu_ctl.py attach IP --usd-per-hour 0.40 --card "RTX A6000" --hours 9` | record the GPU machine |
-| 4 | `python scripts/main_gpu.py` | set up the machine, train the 7 Memories, merge, evaluate every system that needs a Memory, agentic RAG and the calibration, then run the judge |
+| 4 | `python scripts/main_gpu.py --from up` | set up the machine, train the 7 Memories, merge, evaluate every system that needs a Memory, agentic RAG and the calibration, then run the judge |
 | 5 | `python scripts/analyze_main.py` | scores and sealed verdicts |
 | 6 | `python scripts/judge_audit.py sample` | draw the 150 verdicts to read by hand |
+
+Each stage skips work whose results are already in `runs/`, and the shipped records count as finished work. To
+redo a stage, move its folder in `runs/` aside first (`runs/synth/` for the Generator). `--from up` runs every
+phase of the GPU stage, because `runs/gpu/main_phase.json` records the study's own phases as done.
 
 In the study, the Generator cost 3.51 USD of the Qwen API (Steps 1 to 4 for 1.01, Step 5 and the rest for
 2.50), the GPU 4.45 USD (0.90 for the pilot, 3.56 for the main stage on a spot RTX A6000), and Claude 18.46 USD
@@ -196,7 +201,7 @@ tests/                  offline tests with fake models
 
 ## What is not claimed
 
-- **That MeMo cannot beat retrieval.** Our Memory is a 1.5B model trained on 24,486 pairs; the authors' Memory of
+- **That MeMo cannot beat retrieval.** Our Memory is a 1.5B model trained on 24,486 pairs. The authors' Memory of
   the same size learned 27 times as many, and the paper's best results use a 14B Memory.
 - **That the results transfer beyond MuSiQue.** One benchmark, one sample of 200 questions, Wikipedia passages
   that the Executives partly know already.
@@ -227,5 +232,5 @@ tests/                  offline tests with fake models
 ## License
 
 Our code is released under the MIT license (`LICENSE`). MuSiQue is distributed under CC BY 4.0, and the paper's
-question ids come from the authors' MIT-licensed repository; see `THIRD_PARTY_NOTICES.md` for these and for
-the models the study used.
+question ids come from the authors' MIT-licensed repository. `THIRD_PARTY_NOTICES.md` covers these and the
+models the study used.

@@ -1,11 +1,20 @@
 #!/usr/bin/env bash
-# After `generate.py base` (Steps 1 to 4) finishes: Step 5 for the main set, then its training sets and the
-# probe items (the GPU stage can start from these), then Step 5 for the zero and corpus sets, each followed by
-# the training sets again. Each step logs to runs/logs/, and the chain stops at the first failure.
+# The Generator's whole run: Steps 1 to 4 over every passage (`generate.py base`), then Step 5 for the main
+# set, its training sets and the probe items (the GPU stage can start from these), then Step 5 for the zero and
+# corpus sets, each followed by the training sets again. Each step logs to runs/logs/, a step whose results are
+# already in runs/ is skipped, and the chain stops at the first failure.
 cd "$(dirname "$0")/.."
 PY=${PY:-python}
-until grep -q "^exit" runs/logs/gen_base.log; do sleep 60; done
-grep -q "^exit 0" runs/logs/gen_base.log || { echo "base failed"; exit 1; }
+mkdir -p runs/logs
+if [ -f runs/synth/base/stats.json ]; then
+  echo "base already done"
+else
+  $PY -X utf8 scripts/generate.py base --workers ${GEN_WORKERS:-16} > runs/logs/gen_base.log 2>&1
+  rc=$?
+  echo "exit $rc" >> runs/logs/gen_base.log
+  if [ $rc -ne 0 ]; then echo "base failed"; exit 1; fi
+  echo "base done $(date +%H:%M)"
+fi
 for w in main zero corpus; do
   if [ -f runs/synth/$w/stats.json ]; then
     echo "$w already done"

@@ -74,7 +74,7 @@ fix is in the code above.
 | Bug | How it showed up | Fix |
 |---|---|---|
 | A retried Generator call replayed its first, failed answer from the cache | the same bad rewrite came back three times | each retry is a new draw with its own cache key (`first_draw`) |
-| The Qwen API answered bursts with Cloudflare 429 pages | the first pilot run lost calls in storms | one cooldown shared by every caller, and at most 16 to 20 calls in flight |
+| The Qwen API answered bursts with HTML 429 pages from its gateway | the first pilot run lost calls in storms | one cooldown shared by every caller, and at most 16 to 20 calls in flight |
 | Two Generator processes ran at once after a restart | the ledger showed double the expected calls | stop the interpreter as well as its launcher before restarting |
 | The newest vLLM needed a newer GPU driver than the machine image had | "NVIDIA driver on your system is too old" | vLLM 0.32 and PyTorch built for CUDA 12.9 on the 570 driver |
 | A media library built for CUDA 13 stopped vLLM from starting | `libnvrtc.so.13: cannot open shared object file` | it is removed in the machine setup, since nothing here decodes media |
@@ -127,10 +127,10 @@ print(bill.to_string())
 print(f"\n  model calls: {live.cost.sum():.3f} USD, the rented GPU: {gpu.spent():.3f} USD")
 print(f"  GPU and Qwen API together: {gpu.spent() + gpu.api_spent():.3f} of {config.CLOUD_TOTAL_USD:.2f} USD")
 print(f"  Claude: {store.spent('claude'):.3f} of {config.CLAUDE_BUDGET_USD:.2f} USD")
-# the first attempt at the merging wave (D30) was paid for and thrown away: its window on the laptop's clock (PKT)
-from datetime import datetime, timedelta, timezone
-pkt = timezone(timedelta(hours=5))
-w0, w1 = datetime(2026, 11, 28, 13, 40, 50, tzinfo=pkt).timestamp(), datetime(2026, 11, 28, 13, 48, 30, tzinfo=pkt).timestamp()
+# the first attempt at the merging wave (D30) was paid for and thrown away: its window, in UTC
+from datetime import datetime, timezone
+w0 = datetime(2026, 11, 28, 8, 40, 50, tzinfo=timezone.utc).timestamp()
+w1 = datetime(2026, 11, 28, 8, 48, 30, tzinfo=timezone.utc).timestamp()
 lost = pd.read_sql("SELECT COUNT(*) AS calls, SUM(cost) AS usd FROM ledger WHERE provider = 'claude' AND cached = 0 "
                    "AND t BETWEEN ? AND ?", con, params=(w0, w1))
 print(f"  of which the discarded first attempt at the merging wave: {lost.usd[0]:.2f} USD over {lost.calls[0]:,} Claude calls")

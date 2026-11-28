@@ -26,6 +26,7 @@ runs/STOP
 runs/models.sqlite-wal
 runs/models.sqlite-shm
 runs/models.sqlite-journal
+runs/cache.sqlite*
 
 # large outputs that a paid run writes and that are not shipped: trained weights, logs, embedding matrices
 runs/memories/

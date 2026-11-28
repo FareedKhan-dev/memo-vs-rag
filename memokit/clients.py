@@ -117,6 +117,7 @@ class Store:
                 provider TEXT, model TEXT, role TEXT, run TEXT, status INTEGER, cached INTEGER,
                 cost REAL, latency_s REAL, prompt_tokens INTEGER, completion_tokens INTEGER,
                 cache_read_tokens INTEGER, attempts INTEGER, note TEXT);
+            CREATE TABLE IF NOT EXISTS budget_start (t REAL, spent TEXT);
             """
         )
         cols = {r[1] for r in self._db.execute("PRAGMA table_info(ledger)")}
@@ -127,6 +128,8 @@ class Store:
         self._db.execute("CREATE INDEX IF NOT EXISTS ledger_provider_cost ON ledger (provider, cost)")
         self._db.commit()
         self._spent: dict[str, tuple[float, float]] = {}   # provider -> (read at, total)
+        row = self._db.execute("SELECT spent FROM budget_start ORDER BY t DESC LIMIT 1").fetchone()
+        self._start: dict[str, float] = json.loads(row[0]) if row else {}   # each provider's spend at the mark
 
     def get(self, key: str):
         with self._lock:
@@ -177,6 +180,22 @@ class Store:
             if run is None:
                 self._spent[provider] = (time.time(), total)
         return total
+
+    def mark_budget_start(self, gpu_spent: float = 0.0) -> dict:
+        """Mark the start of a new study (scripts/budget_start.py). From then on every budget counts only what
+        is spent after the mark, so the records of an earlier study never block a rerun."""
+        with self._lock:
+            rows = self._db.execute("SELECT provider, COALESCE(SUM(cost), 0) FROM ledger GROUP BY provider").fetchall()
+            spent = {p: float(c) for p, c in rows if p is not None}
+            spent["gpu"] = float(gpu_spent)
+            self._db.execute("INSERT INTO budget_start VALUES (?, ?)", (time.time(), json.dumps(spent)))
+            self._db.commit()
+            self._start = spent
+        return spent
+
+    def budget_spent(self, provider: str) -> float:
+        """What a budget counts: the provider's spend since the start mark, or all of it when there is none."""
+        return self.spent(provider) - self._start.get(provider, 0.0)
 
     def rows(self, run: str | None = None) -> list[dict]:
         q, args = "SELECT * FROM ledger", []
@@ -350,9 +369,9 @@ class ChatClient:
         check_stop()
         other = self.other_spend() if self.other_spend else 0.0
         free = not self.prices and not self.per_request   # our own Memory servers: nothing to budget
-        if not free and self.store.spent(self.provider) + other + self._estimate(model, body) > self.budget:
+        if not free and self.store.budget_spent(self.provider) + other + self._estimate(model, body) > self.budget:
             raise BudgetExceeded(f"the {self.provider} budget of {self.budget} would be crossed "
-                                 f"(spent {self.store.spent(self.provider):.3f} here, {other:.3f} elsewhere)")
+                                 f"(spent {self.store.budget_spent(self.provider):.3f} here, {other:.3f} elsewhere)")
         attempt, last, status = 0, "", None
         with self._gate:
             while attempt < max_attempts:
@@ -409,7 +428,7 @@ def qwen_api(store: Store, **kw) -> ChatClient:
     from . import gpu
 
     return ChatClient(store, provider="qwen-api", base_url=config.qwen_api_base_url, key_file=config.qwen_api_key,
-                      prices=config.QWEN_API_PRICE, budget=config.CLOUD_TOTAL_USD, other_spend=gpu.spent, **kw)
+                      prices=config.QWEN_API_PRICE, budget=config.CLOUD_TOTAL_USD, other_spend=gpu.budget_spent, **kw)
 
 
 def local_vllm(store: Store, port: int, **kw) -> ChatClient:
@@ -485,7 +504,7 @@ class ClaudeClient:
         check_stop()
         p_in, p_out = config.CLAUDE_PRICE[model]
         est = ((len(json.dumps(messages)) + len(system)) / 3.0 * p_in + max_tokens * p_out) / 1e6
-        if self.store.spent("claude") + est > self.budget:
+        if self.store.budget_spent("claude") + est > self.budget:
             raise BudgetExceeded(f"the Claude budget of {self.budget} USD would be crossed (estimate {est:.4f})")
         import anthropic
 
@@ -546,7 +565,7 @@ class ClaudeClient:
         p_in, p_out = config.CLAUDE_PRICE[model]
         est = sum((len(json.dumps(p["messages"])) + len(p["system"])) / 3.0 * p_in + max_tokens * p_out
                   for _, _, p in todo) / 1e6 * config.BATCH_DISCOUNT
-        if self.store.spent("claude") + est > self.budget:
+        if self.store.budget_spent("claude") + est > self.budget:
             raise BudgetExceeded(f"the Claude budget of {self.budget} USD would be crossed by this batch ({est:.2f})")
         by_id = {f"r{i}": (cid, key) for i, (cid, key, _) in enumerate(todo)}
         batch = self._client.messages.batches.create(

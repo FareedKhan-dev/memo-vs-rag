@@ -37,7 +37,7 @@
  "hypotheses_sha256": "a109f832baa9fe049db908b1866d0a3f4238cccd5c816a6f7c8d17e8e409cfb5",
  "code": {
   "memokit/__init__.py": "7f95874e99b26a7f",
-  "memokit/clients.py": "601dbb1bfe50aec6",
+  "memokit/clients.py": "79bd801d279ab27b",
   "memokit/config.py": "0e6abff49772c525",
   "memokit/corpus.py": "1c2daf62f5292af1",
   "memokit/evaluate.py": "8a70f975c3a816c5",
@@ -47,7 +47,7 @@
   "memokit/executive/protocol.py": "098976b63bc9752e",
   "memokit/experiments.py": "3a630ff792d3b358",
   "memokit/figures.py": "1de7957622502c27",
-  "memokit/gpu.py": "2c49a84abf0bb867",
+  "memokit/gpu.py": "d1573241f919c059",
   "memokit/memory/__init__.py": "e3b0c44298fc1c14",
   "memokit/memory/data.py": "0b3fa4ab60d63642",
   "memokit/memory/merge.py": "ff8ea72dff99b394",

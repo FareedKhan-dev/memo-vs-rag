@@ -15,7 +15,11 @@ def tok():
     try:
         return AutoTokenizer.from_pretrained(config.BASE_MEMORY, local_files_only=True)
     except OSError:
-        pytest.skip("the Qwen2.5 tokenizer is not downloaded")
+        pass
+    try:   # a fresh machine, such as the CI runner, downloads it once (about 11 MB, into the project's .hf-home)
+        return AutoTokenizer.from_pretrained(config.BASE_MEMORY)
+    except OSError:
+        pytest.skip("the Qwen2.5 tokenizer is not downloaded and could not be fetched")
 
 
 def test_labels_cover_the_answer_and_its_end_token_only(tok):
